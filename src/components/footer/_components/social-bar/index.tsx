@@ -1,61 +1,83 @@
-import Link from "@components/link"
-import Heading from "@components/typography/heading"
-import { FaFacebook, FaInstagram, FaTwitter } from "react-icons/fa6"
-import { SocialMedia } from "../../types"
+"use client"
+
+import Tooltip from "@components/tooltip"
+import { FaFacebook, FaInstagram, FaXTwitter, FaYoutube } from "react-icons/fa6"
+
+import type { SocialMedia } from "../../types"
+
 import s from "./style.module.css"
 
+/**
+ * The footer's social links, each icon wrapped in a Radix tooltip so the
+ * platform name is available on hover and focus.
+ * @param props.socialMedia - The club's social URLs from ForgeCMS.
+ * @returns The social row, or null when no URL is set.
+ */
 export default function SocialLinks({
   socialMedia,
 }: {
   socialMedia: SocialMedia
 }) {
+  const items = [
+    {
+      key: "facebook",
+      label: "Facebook",
+      ariaLabel: "Facebook",
+      href: socialMedia.facebook,
+      Icon: FaFacebook,
+    },
+    {
+      key: "instagram",
+      label: "Instagram",
+      ariaLabel: "Instagram",
+      href: socialMedia.instagram,
+      Icon: FaInstagram,
+    },
+    {
+      key: "twitter",
+      label: "X",
+      ariaLabel: "X (formerly Twitter)",
+      href: socialMedia.twitter,
+      Icon: FaXTwitter,
+    },
+    {
+      key: "youtube",
+      label: "YouTube",
+      ariaLabel: "YouTube",
+      href: socialMedia.youtube,
+      Icon: FaYoutube,
+    },
+  ].filter((item) => Boolean(item.href))
+
+  if (items.length === 0) return null
+
   return (
-    <div className={s.social}>
-      <Heading level="h3" className={s.socialHeading}>
-        Find us on Social Media:
-      </Heading>
-      <ul className={s.socialLinks}>
-        {socialMedia && (
-          <>
-            {socialMedia.facebook && (
-              <li>
-                <Link
-                  href={socialMedia.facebook}
+    <Tooltip.Provider delayDuration={200}>
+      <ul className={s.socialLinks} aria-label="Social media">
+        {items.map(({ key, label, ariaLabel, href, Icon }) => (
+          <li key={key}>
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <a
+                  href={href}
                   target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={ariaLabel}
                   className={s.socialLink}
                 >
-                  <FaFacebook size={32} className={`${s.icon} ${s.facebook}`} />
-                </Link>
-              </li>
-            )}
-            {socialMedia.instagram && (
-              <li>
-                <Link
-                  href={socialMedia.instagram}
-                  target="_blank"
-                  className={s.socialLink}
-                >
-                  <FaInstagram
-                    size={32}
-                    className={`${s.icon} ${s.instagram}`}
-                  />
-                </Link>
-              </li>
-            )}
-            {socialMedia.twitter && (
-              <li>
-                <Link
-                  href={socialMedia.twitter}
-                  target="_blank"
-                  className={s.socialLink}
-                >
-                  <FaTwitter size={32} className={`${s.icon} ${s.twitter}`} />
-                </Link>
-              </li>
-            )}
-          </>
-        )}
+                  <Icon size={22} />
+                </a>
+              </Tooltip.Trigger>
+              <Tooltip.Portal>
+                <Tooltip.Content sideOffset={6}>
+                  {label}
+                  <Tooltip.Arrow />
+                </Tooltip.Content>
+              </Tooltip.Portal>
+            </Tooltip.Root>
+          </li>
+        ))}
       </ul>
-    </div>
+    </Tooltip.Provider>
   )
 }

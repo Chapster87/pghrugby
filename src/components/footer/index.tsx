@@ -10,6 +10,14 @@ import {
 } from "@/lib/forgecms/chrome.query"
 import { SocialMedia } from "./types"
 
+/**
+ * The current calendar year for the copyright line.
+ * @returns The four-digit year.
+ */
+function currentYear(): number {
+  return new Date().getFullYear()
+}
+
 export default async function Footer() {
   const [{ site_navigation }, { socialSettings }] = await Promise.all([
     executeQuery(siteNavigationQuery),
@@ -31,6 +39,7 @@ export default async function Footer() {
       sponsorBar={<SponsorBar />}
       socialMedia={socialMedia}
       formattedNavData={formattedNavData}
+      year={currentYear()}
     />
   )
 }
