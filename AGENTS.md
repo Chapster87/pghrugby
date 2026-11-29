@@ -61,9 +61,14 @@ Two operational consequences:
   blank line between third-party and local groups; CSS imports always last.
 - **Styling**: CSS Modules (`style.module.css`, aliased `s`) for component
   styles; CSS variables for colors/fonts (see `src/styles/variables.css`);
-  px units for layout and font sizes; 8px grid spacing; global styles in
-  `src/styles` used sparingly; nested media queries for mobile-first, using
-  the custom-media vars in `src/styles/custom-media.css`.
+  global styles in `src/styles` used sparingly.
+- **CSS authoring**: nest children, states, and breakpoints inside the rule they
+  modify — one selector, one block — instead of repeating class names at the top
+  level. Mobile-first, using the custom-media vars in
+  `src/styles/custom-media.css`. Font sizes, spacing, borders, and radii are px
+  on an 8px grid; relative units only where the value is inherently relative
+  (`ch` measures, unitless `line-height`, `%`/`aspect-ratio` for full-bleed
+  media, `em` for tracking).
 - **Types**: global types in `src/types`.
 - **Optimization**: only optimize when a unit test exceeds 100ms; otherwise
   favor readability and existing patterns.

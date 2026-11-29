@@ -1,0 +1,36 @@
+.brand {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.crest {
+  width: 88px;
+  height: auto;
+}
+
+.brandText {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.name {
+  margin: 0;
+  color: var(--color-white);
+}
+
+.line {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--font-noto-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cfc9bd;
+}
+
+.contact {
+  justify-self: start;
+  margin-top: 4px;
+}

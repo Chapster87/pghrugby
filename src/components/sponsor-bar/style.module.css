@@ -3,33 +3,47 @@
 }
 
 .sponsorRow {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  padding: 20px;
+  gap: 24px;
+  padding: 24px;
+
+  @media (--viewport-sm-up) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 32px 40px;
+  }
 
   @media (--viewport-lg-up) {
-    justify-content: space-between;
+    display: flex;
     flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px 56px;
   }
 }
 
+/* Grow with the row on desktop so each mark uses its cell instead of leaving
+   dead space inside a fixed slot. */
 .sponsorLink {
   display: flex;
-  justify-content: center;
+  flex: 1 1 0;
   align-items: center;
-  flex-grow: 1;
+  justify-content: center;
+  min-width: 0;
 }
 
-/* Both dimensions auto so the logo keeps its aspect ratio; the caps preserve the
-   intended 100x50 slot. */
 .logoSlot {
   position: relative;
   display: block;
-  width: 100px;
-  height: 50px;
+  width: 100%;
+  max-width: 220px;
+  height: 96px;
+
+  @media (--viewport-sm-up) {
+    height: 120px;
+  }
 }
 
 .logo {

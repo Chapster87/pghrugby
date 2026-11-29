@@ -1,109 +1,76 @@
 .footer {
-  --color-skyline-1: var(--color-grey-400);
-  --color-skyline-2: var(--color-grey-500);
-  --color-skyline-3: var(--color-grey-600);
-  --color-skyline-4: var(--color-grey-800);
+  /* Solid tones mixed against the footer ground. Opaque fills keep the depth
+     layers readable where polygons overlap; alpha would stack and flatten them. */
+  --color-skyline-1: #2a2620;
+  --color-skyline-2: #35301f;
+  --color-skyline-3: #443b23;
+  --color-skyline-4: #55492a;
 
   position: relative;
-  background-color: var(--color-gold);
-  background-image: url("/images/low-contrast-linen.png");
-  background-repeat: repeat;
-  /* background-blend-mode: difference; */
-  border-top: 1px solid var(--color-border-base);
   width: 100%;
+  overflow: hidden;
+  background: var(--color-grey-900);
+  color: var(--color-white);
+  border-top: 2px solid var(--color-gold);
+}
+
+/* The artwork has a tower at its top edge, so it is never cropped: the band is
+   the skyline's own 760:176 aspect ratio, full bleed. */
+.skylineWrap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  aspect-ratio: 760 / 176;
+  pointer-events: none;
 }
 
 .skyline {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+  display: block;
   width: 100%;
-  height: auto;
-  z-index: 1;
+  height: 100%;
 }
 
 .footerInner {
   composes: siteContainer from "@/styles/content.module.css";
   position: relative;
-  z-index: 2;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  padding: 16px 12px;
+  gap: 40px;
+  /* 23.15% of the footer width is the skyline band's height, so the content
+     always clears the tallest tower. */
+  padding: 56px 24px calc(20% + 40px);
+}
+
+.footerTop {
+  display: grid;
+  gap: 40px;
+
+  @media (--viewport-lg-up) {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 64px;
+  }
+}
+
+.footerBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid #3a3f44;
 
   @media (--viewport-md-up) {
-    grid-template-columns: 1fr 3fr;
-  }
-}
-
-.footerInnerOLD {
-  composes: siteContainer from "@/styles/content.module.css";
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-top: 16px;
-  padding-bottom: 16px;
-
-  @media (--viewport-xs) {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
+    gap: 24px;
   }
 }
 
-.footerLinkGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footerLinkHeading {
-  font-size: 14px;
-  color: var(--color-ui-fg-base);
-}
-
-.footerLinkList {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  color: var(--color-ui-fg-subtle);
-  font-size: 12px;
-}
-
-.footerLinkListItem {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footerLink {
-  color: var(--color-ui-fg-subtle);
-
-  &:hover {
-    color: var(--color-ui-fg-base);
-  }
-}
-
-.footerLinkLarge {
-  font-size: 16px;
-}
-
-.footerLinkSubList {
-  display: grid;
-  grid-template-columns: 1fr;
-  margin-left: 12px;
-  gap: 8px;
-}
-
-.footerCopyright {
-  display: flex;
-  width: 100%;
-  margin-bottom: 64px;
-  justify-content: space-between;
-  color: var(--color-ui-fg-muted);
-  font-size: 11px;
-}
-
-.txtCompactSmall {
-  font-size: 11px;
+.copyright {
+  margin: 0;
+  font-family: var(--font-noto-sans);
+  font-size: 13px;
+  color: #9a958c;
 }

@@ -32,7 +32,7 @@ export default async function SponsorBar() {
                 src={logoUrl}
                 alt={sponsor.name}
                 fill
-                sizes="100px"
+                sizes="(max-width: 640px) 160px, 220px"
                 className={s.logo}
               />
             </span>

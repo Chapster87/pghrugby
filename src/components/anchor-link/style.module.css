@@ -1,0 +1,75 @@
+.anchorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid currentColor;
+  font-family: var(--font-oswald);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  &:hover .iconAfter,
+  &:focus-visible .iconAfter {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    & .iconAfter {
+      transition: none;
+    }
+
+    &:hover .iconAfter,
+    &:focus-visible .iconAfter {
+      transform: none;
+    }
+  }
+}
+
+.primary {
+  color: var(--color-gold);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-gold-400);
+  }
+}
+
+.secondary {
+  color: var(--color-white);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-gold);
+  }
+}
+
+.default {
+  font-size: 14px;
+}
+
+.large {
+  font-size: 18px;
+}
+
+.iconBefore,
+.iconAfter {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconAfter {
+  transition: transform 0.2s ease;
+}
