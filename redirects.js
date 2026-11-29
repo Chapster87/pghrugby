@@ -1,13 +1,16 @@
 // Permanent (308) redirects, kept out of `next.config.js` so the routing table
 // reads as data rather than being buried among the other config blocks.
 //
-// Two families:
+// Three families:
 //
 //   1. `/product/{flowSlug}` -> `/{flowSlug}` — the legacy in-app PDP URL for
 //      each clean URL. Derived from `flows[].slug` because the same list drives
 //      the rewrites: a slug added there must get both, or the clean URL 404s.
 //   2. `/product/{wcSlug}` -> `/{pdp}` — retired WordPress WooCommerce product
 //      URLs. Hand-maintained on purpose (see `legacyProductRedirects`).
+//   3. `/blog/{yyyy}/{mm}/{dd}/{slug}` -> `/post/{slug}` — legacy WordPress post
+//      URLs. The date segments were a WordPress artifact; the new post slug is
+//      unique, so the date is dropped.
 //
 // Every other `/product/*` falls through to the storefront route and 404s
 // (no page).
@@ -34,6 +37,11 @@ function getRedirects(catalog) {
     {
       source: "/home",
       destination: "/",
+      permanent: true,
+    },
+    {
+      source: "/blog/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug",
+      destination: "/post/:slug",
       permanent: true,
     },
     {

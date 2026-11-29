@@ -60,6 +60,9 @@ describe("redirects", () => {
   it("points every destination at a route that exists", () => {
     const unknown = redirects
       .map((row) => row.destination)
+      // Dynamic destinations (e.g. `/post/:slug`) resolve against a dynamic
+      // route whose reachable set lives in DatoCMS; skip them here.
+      .filter((destination) => !destination.includes(":"))
       .filter((destination) => !knownDestinations.has(destination))
     expect(unknown).toEqual([])
   })
