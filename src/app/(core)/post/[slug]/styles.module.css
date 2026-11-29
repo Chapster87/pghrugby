@@ -3,7 +3,11 @@
 }
 
 .header {
-  margin-bottom: 32px;
+  margin-bottom: 16px;
+
+  @media (--viewport-lg-up) {
+    margin-bottom: 32px;
+  }
 }
 
 .excerpt {

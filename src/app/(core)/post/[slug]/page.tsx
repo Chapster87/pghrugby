@@ -131,12 +131,6 @@ export default async function PostPage({ params }: PostProps) {
           <header className={s.header}>
             <Heading level="h1">{article.title}</Heading>
 
-            {excerpt && (
-              <p className={s.excerpt}>
-                <Text size="lg">{excerpt}</Text>
-              </p>
-            )}
-
             <div className={s.meta}>
               {article.creationDate && (
                 <time dateTime={toIsoDate(article.creationDate)}>

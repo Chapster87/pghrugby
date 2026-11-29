@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react"
 import Text from "@/components/typography/text"
+import clsx from "clsx"
 import s from "./style.module.css"
 
 interface ShareBarProps {
@@ -41,7 +42,7 @@ export const ShareBar: React.FC<ShareBarProps> = ({ url, title }) => {
   return (
     <div className={s.shareBar}>
       <Text className={s.label}>Share this page:</Text>
-      <div ref={fbRef}>
+      <div ref={fbRef} className={clsx(s.shareBtn, s.shareFb)}>
         <div
           className="fb-share-button"
           data-href={url}
@@ -49,7 +50,7 @@ export const ShareBar: React.FC<ShareBarProps> = ({ url, title }) => {
           data-size="large"
         ></div>
       </div>
-      <div ref={twRef}>
+      <div ref={twRef} className={clsx(s.shareBtn, s.shareX)}>
         <a
           href={`https://twitter.com/share?ref_src=twsrc%5Etfw`}
           className="twitter-share-button"

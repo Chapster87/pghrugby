@@ -4,6 +4,11 @@
   padding: 8px;
   border-radius: 4px;
   background-color: var(--color-grey-200);
+
+  @media (--viewport-lg-up) {
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
 }
 
 .image {
