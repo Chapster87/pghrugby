@@ -3,7 +3,6 @@ import { notFound } from "next/navigation"
 
 import ShareBar from "@/components/share-bar"
 import Heading from "@/components/typography/heading"
-import Text from "@/components/typography/text"
 import { toMetaImageUrl, toRichText } from "@/content/datocms/adapter"
 import { formatDate, toIsoDate } from "@/content/formatters/date"
 import { toPlainText } from "@/content/formatters/plain-text"
@@ -123,54 +122,33 @@ export default async function Page({ params }: PageProps) {
     <SidebarLayout>
       <article className={`${contentStyles.contentBlock} ${s.pageContent}`}>
         <div className="prose">
-          {/* Featured image with proper alt text */}
-          {/* {(page.featuredImage as CloudinaryImage) && (
-            <div className={s.featuredImageWrapper}>
-              <Image
-                src={(page.featuredImage as CloudinaryImage).secure_url}
-                alt={page.title || "Featured image"}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                priority
-                className={s.featuredImage}
-              />
-            </div>
-          )} */}
-
           <header className={s.header}>
-            <Heading level="h1">{page.title}</Heading>
+            <Heading level="h1" className={s.title}>
+              {page.title}
+            </Heading>
 
-            <div className={s.meta}>
-              {page.creationDate && (
-                <time dateTime={toIsoDate(page.creationDate)}>
-                  <Text variant="span" size="sm">
-                    Published: {formatDate(page.creationDate)}
-                  </Text>
-                </time>
-              )}
-
-              {page._updatedAt && page.creationDate && (
-                <time dateTime={toIsoDate(page._updatedAt)}>
-                  <Text variant="span" size="sm">
-                    Updated: {formatDate(page._updatedAt)}
-                  </Text>
-                </time>
-              )}
-
+            <div className={s.byline}>
               {page.author?.name && (
-                <address>
-                  <Text variant="span" size="sm">
-                    By: {page.author.name}
-                  </Text>
-                </address>
+                <span className={s.author}>By {page.author.name}</span>
               )}
+              <span className={s.dateline}>
+                {page._updatedAt ? (
+                  <time dateTime={toIsoDate(page._updatedAt)}>
+                    Updated {formatDate(page._updatedAt)}
+                  </time>
+                ) : page.creationDate ? (
+                  <time dateTime={toIsoDate(page.creationDate)}>
+                    Published {formatDate(page.creationDate)}
+                  </time>
+                ) : null}
+              </span>
             </div>
           </header>
 
           <RenderContent content={toRichText(page.content)} />
-
-          <ShareBar url={shareUrl} title={shareTitle} />
         </div>
+
+        <ShareBar url={shareUrl} title={shareTitle} />
       </article>
     </SidebarLayout>
   )
