@@ -40,12 +40,6 @@
   font-size: 14px;
 }
 
-.dateline > * + *::before {
-  content: "·";
-  margin-right: 8px;
-  color: var(--color-grey-400);
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
