@@ -1,0 +1,8 @@
+# synced_from_name: datocms-feedback
+# synced_from_description_sha256: ffa69a7a21315c87a0434864d26df9ef43a844548cb559f982c6b56859689b4b
+interface:
+  display_name: "DatoCMS Feedback"
+  short_description: "Build a prefilled DatoCMS support link for stuck workflows"
+  default_prompt: "Use $datocms-feedback to build a prefilled DatoCMS support URL about a stuck skills or MCP workflow."
+policy:
+  allow_implicit_invocation: true
