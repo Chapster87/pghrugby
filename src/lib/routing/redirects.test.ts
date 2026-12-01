@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -16,12 +16,15 @@ import { getRedirects, LEGACY_PRODUCT_REDIRECTS } from "../../../redirects.js"
  * are cheap to check offline, so they are checked here rather than discovered in
  * production.
  *
- * Known destinations are the PDP clean URLs (`flows[].slug`) plus every static
- * route under `src/app`. Dynamic routes (`[slug]`, `[demo]`) are skipped: their
- * reachable set lives in DatoCMS, so it can't be validated without a query.
+ * Known destinations are the PDP clean URLs (`flows[].slug`), every static route
+ * under `src/app`, and every new-site URL in the committed audit snapshot — the
+ * CMS-backed pages (`[slug]`) that can't be enumerated from the filesystem.
  */
 
 const APP_DIR = fileURLToPath(new URL("../../app", import.meta.url))
+const SNAPSHOT_PATH = fileURLToPath(
+  new URL("../../app/(core)/workbench/audit/snapshot.json", import.meta.url)
+)
 
 /** Every static route the App Router serves, e.g. `/links`, `/matches/all`. */
 function staticRoutes(dir = APP_DIR, prefix = ""): string[] {
@@ -44,11 +47,25 @@ function staticRoutes(dir = APP_DIR, prefix = ""): string[] {
   return routes
 }
 
+/**
+ * New-site URLs the filesystem can't reveal: DatoCMS pages served by `[slug]`,
+ * ForgeCMS standings/schedules, and PDPs. The audit snapshot is the committed
+ * record of that route set, so a destination that isn't in it is a typo.
+ */
+function snapshotRoutes(): string[] {
+  if (!existsSync(SNAPSHOT_PATH)) return []
+  const snapshot = JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8")) as {
+    rows: { side: string; url: string }[]
+  }
+  return snapshot.rows.filter((row) => row.side === "new").map((row) => row.url)
+}
+
 const redirects = getRedirects(storefrontCatalog)
 const flowSlugs = storefrontCatalog.flows.map((flow) => flow.slug)
 const knownDestinations = new Set([
   ...flowSlugs.map((slug) => `/${slug}`),
   ...staticRoutes(),
+  ...snapshotRoutes(),
 ])
 
 describe("redirects", () => {

@@ -419,7 +419,9 @@ function buildMatcher(datocms, newSiteRows) {
     "/sitemap.html": "/sitemap",
     "/player/mens-player": "/mens-player",
     "/player/womens-player": "/womens-player",
-    "/womens-standings/womens-standing-archive": "/womens-standing-archive",
+    "/mens-standings/mens-standings-archive": "/mens-standings-archive",
+    "/mens-schedule/mens-schedules-archive": "/mens-schedules-archive",
+    "/womens-standings/womens-standing-archive": "/womens-standings-archive",
     "/womens-schedule/womens-schedules-archive": "/womens-schedules-archive",
   }
 

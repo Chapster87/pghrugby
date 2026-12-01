@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T04:10:26.822Z",
+  "updatedAt": "2026-12-01T04:47:58.142Z",
   "rows": {
     "new:datocms:page:womens-club": {
       "status": "todo"
@@ -38,11 +38,8 @@
     "new:datocms:page:womens-player": {
       "status": "todo"
     },
-    "new:datocms:page:womens-standing-archive": {
-      "status": "todo"
-    },
-    "new:datocms:page:minutes": {
-      "status": "won't-migrate"
+    "new:datocms:page:womens-standings-archive": {
+      "status": "attention-needed"
     },
     "new:datocms:page:merchandise": {
       "status": "todo"
@@ -51,7 +48,7 @@
       "status": "todo"
     },
     "new:datocms:page:womens-schedules-archive": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:datocms:page:style-guide": {
       "status": "done"
@@ -66,13 +63,13 @@
       "status": "done"
     },
     "new:datocms:post:forge-men-announce-steve-walsh-as-head-d2-coach": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-men-announce-allan-murray-as-assistant-d3-coach": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:pittsburgh-celebrates-forge-day": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:pittsburgh-forge-partners-with-essmc": {
       "status": "done"
@@ -81,7 +78,7 @@
       "status": "done"
     },
     "new:datocms:post:mhk-supports-the-pittsburgh-forge": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:steel-city-7s-recap": {
       "status": "done"
@@ -96,10 +93,10 @@
       "status": "done"
     },
     "new:datocms:post:forge-men-look-forward-to-first-league-season": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-men-dominate-in-week-one": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:pittsburgh-forge-women-debut-in-columbus-with-a-strong-win": {
       "status": "done"
@@ -111,7 +108,7 @@
       "status": "done"
     },
     "new:datocms:post:forge-women-earn-first-win-over-south-buffalo": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-d2-drop-heartbreaker-in-cleveland": {
       "status": "done"
@@ -138,7 +135,7 @@
       "status": "done"
     },
     "new:datocms:post:men-split-results-on-forge-day": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:d2-men-keep-playoff-hopes-alive-at-home": {
       "status": "done"
@@ -147,10 +144,10 @@
       "status": "done"
     },
     "new:datocms:post:help-the-forge-go-to-playoffs": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:the-forge-elects-inaugural-board-of-directors": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-men-play-up-to-d1-competition-this-spring": {
       "status": "done"
@@ -195,7 +192,7 @@
       "status": "done"
     },
     "new:datocms:post:forge-welcomes-new-directors": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-men-announce-qualifying-7s-program": {
       "status": "done"
@@ -210,16 +207,16 @@
       "status": "done"
     },
     "new:datocms:post:forge-men-bolster-coaching-staff-for-fall-2021": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-women-division-1-playoffs-2021": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-men-form-u23-academy": {
       "status": "done"
     },
     "new:datocms:post:forge-rugby-announces-2022-scholarship-winners": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:forge-mens-u23-announces-fall-2022-fixture": {
       "status": "done"
@@ -228,7 +225,7 @@
       "status": "done"
     },
     "new:datocms:post:forge-rugby-announces-2023-scholarship-winners": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:pittsburgh-forge-looking-to-hire-assistant-coaches": {
       "status": "done"
@@ -237,13 +234,13 @@
       "status": "done"
     },
     "new:datocms:post:forge-rugby-announces-2024-scholarship-winners": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:pittsburgh-forge-womens-rugby-team-the-road-to-nationals-2024": {
       "status": "done"
     },
     "new:datocms:post:scholarship-recipients-for-2025-announced-by-pittsburgh-forge": {
-      "status": "in-review"
+      "status": "done"
     },
     "new:datocms:post:seeking-coaches": {
       "status": "done"
@@ -306,19 +303,19 @@
       "status": "done"
     },
     "new:forgecms:/matches/all": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:forgecms:/mens-schedule": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:forgecms:/womens-schedule": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:forgecms:/mens-standings": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:forgecms:/womens-standings": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:forgecms:/calendar": {
       "status": "done"
@@ -327,13 +324,13 @@
       "status": "done"
     },
     "wp:page:/womens-schedule/womens-schedules-archive": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/inclusivity": {
       "status": "todo"
     },
     "wp:page:/mens-schedule/mens-schedules-archive": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/merchandise": {
       "status": "todo"
@@ -343,10 +340,11 @@
       "decision": "404"
     },
     "wp:page:/womens-standings/womens-standing-archive": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/mens-standings/mens-standings-archive": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:page:/player/womens-player": {
       "status": "todo"
@@ -375,16 +373,16 @@
       "decision": "404"
     },
     "wp:page:/womens-standings": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/mens-standings": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/womens-schedule": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/mens-schedule": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/thank-you-tournament-entry": {
       "status": "done",
@@ -1215,268 +1213,356 @@
       "status": "todo"
     },
     "wp:table:/blog/table/league-table": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/chicago-north-shore": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/columbus-coyotes": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-harlequins": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/grand-rapids-growlers": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/metropolis-valkyries": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/st-louis-bombers": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/ypsilanti-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/south-buffalo-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/uticuse-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/north-buffalo-ninjas": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/rochester-renegades": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/utah-vipers": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/tbd": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/findlay-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/canton-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/westside-outcasts": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/columbus-castaways-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/dayton-area-rugby-club-women": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/dayton-area-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/columbus-in-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/marysville-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/greensburg-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cleveland-rovers-rfc-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cleveland-rovers-rfc-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/south-pittsburgh-hooligans-rfc-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/south-pittsburgh-hooligans-rfc-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/erie-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/presque-isle-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/akron-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/columbus-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/queen-city-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/kent-state-womens-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cleveland-iron-maidens": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/harrisburg-rugby-club/harrisburg-rugby-club-men-women": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/harrisburg-rugby-club/harrisburg-rugby-club-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/harrisburg-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/detroit-tradesmen-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/detroit-tradesmen-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cincinnati-wolfhounds": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/chicago-lions/chicago-lions-women-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/chicago-lions/chicago-lions-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/detroit-rugby-football-club-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/detroit-rugby-football-club-womens": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cincinnati-kelts": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cincinnati-kelts-womens-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/columbus-womens-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/chicago-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-forge-d2-women": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/ucwrfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-forge-women-gold": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/buffalo-womens-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-forge-d4-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-forge-d3-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-forge-d1-women": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-forge-d2-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/indianapolis-impalas-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/indianapolis-impalas-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/indianapolis-impalas-d2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/pittsburgh-forge-d1-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cleveland-crusaders-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:team:/blog/team/cleveland-crusaders-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:player:/blog/player/billy-gordon": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:player:/blog/player/kyle-franklin": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:player:/blog/player/andy-chapman": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:staff:/blog/staff/steve-walsh": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:venue:/blog/venue/phillip-murray-field": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:venue:/blog/venue/red-lobster-stadium": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:venue:/blog/venue/round-rock-multipurpose-complex": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-playoffs-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-mens-d2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-mens-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-playoffs-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-mens-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-playoffs-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-premiership-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-premiership-women": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-womens-d1-d2-hybrid": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-playoffs-women-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-womens-d2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/midwest-womens-d2-playoffs": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/nationals-womens-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:league:/blog/league/womens-friendly": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:season:/blog/season/2022-fall": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:season:/blog/season/2023-fall": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:season:/blog/season/2024-fall": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:season:/blog/season/2024-spring": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:season:/blog/season/2025-fall": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:calendar:/blog/calendar/pittsburgh-forge-mens-rugby-schedule": {
       "status": "done",
@@ -1676,6 +1762,12 @@
     },
     "wp:other:/product-tag/tournament": {
       "status": "todo"
+    },
+    "new:datocms:page:mens-standings-archive": {
+      "status": "attention-needed"
+    },
+    "new:datocms:page:mens-schedules-archive": {
+      "status": "attention-needed"
     }
   }
 }

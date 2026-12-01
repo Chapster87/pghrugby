@@ -35,11 +35,6 @@ function getRedirects(catalog) {
     })),
     ...legacyProductRedirects,
     {
-      source: "/home",
-      destination: "/",
-      permanent: true,
-    },
-    {
       source: "/blog/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug",
       destination: "/post/:slug",
       permanent: true,
@@ -50,6 +45,21 @@ function getRedirects(catalog) {
       permanent: true,
     },
     {
+      source: "/home",
+      destination: "/",
+      permanent: true,
+    },
+    {
+      source: "/mens-schedule/mens-schedules-archive",
+      destination: "/mens-schedules-archive",
+      permanent: true,
+    },
+    {
+      source: "/mens-standings/mens-standings-archive",
+      destination: "/mens-standings-archive",
+      permanent: true,
+    },
+    {
       source: "/social-links",
       destination: "/links",
       permanent: true,
@@ -57,6 +67,16 @@ function getRedirects(catalog) {
     {
       source: "/style-guide",
       destination: "/styleguide",
+      permanent: true,
+    },
+    {
+      source: "/womens-schedule/womens-schedules-archive",
+      destination: "/womens-schedules-archive",
+      permanent: true,
+    },
+    {
+      source: "/womens-standings/womens-standing-archive",
+      destination: "/womens-standings-archive",
       permanent: true,
     },
   ]

@@ -8,7 +8,13 @@ import type { Decision, Source, Status, WorkbenchRow } from "@/lib/audit/types"
 
 import s from "../style.module.css"
 
-const STATUSES: Status[] = ["todo", "in-review", "done", "won't-migrate"]
+const STATUSES: Status[] = [
+  "todo",
+  "in-review",
+  "attention-needed",
+  "done",
+  "won't-migrate",
+]
 const DECISIONS: Decision[] = [
   "keep",
   "redirect",
@@ -36,6 +42,8 @@ const statusClass = (status: Status) => {
   switch (status) {
     case "in-review":
       return s.rowInReview
+    case "attention-needed":
+      return s.rowAttention
     case "done":
       return s.rowDone
     case "won't-migrate":
@@ -69,13 +77,16 @@ const sectionOf = (row: WorkbenchRow): Section => {
   if (row.type === "calendar" || row.url.startsWith("/calendar")) {
     return "calendar"
   }
+  // "standing" is matched as a stem on purpose: it covers /womens-standings as
+  // well as /womens-standing-archive, whose singular slug never matches the
+  // plural prefix.
   if (
     COMPETITION_TYPES.has(row.type) ||
     row.url.startsWith("/matches") ||
     row.url.startsWith("/mens-schedule") ||
+    row.url.startsWith("/mens-standing") ||
     row.url.startsWith("/womens-schedule") ||
-    row.url.startsWith("/mens-standings") ||
-    row.url.startsWith("/womens-standings")
+    row.url.startsWith("/womens-standing")
   ) {
     return "competition"
   }
@@ -216,6 +227,7 @@ export default function AuditTable({
       new: rows.filter((r) => r.side === "new").length,
       wp: rows.filter((r) => r.side === "wordpress").length,
       undecided: rows.filter((r) => r.decision === "undecided").length,
+      attention: rows.filter((r) => r.status === "attention-needed").length,
       complete: rows.filter(
         (r) => r.status === "done" || r.status === "won't-migrate"
       ).length,
@@ -269,8 +281,8 @@ export default function AuditTable({
         <h1 className={s.title}>Page audit</h1>
         <p className={s.subtitle}>
           {counts.total} rows · {counts.new} new-site · {counts.wp} WordPress ·{" "}
-          {counts.undecided} undecided · {counts.complete} complete · generated{" "}
-          {generatedAtLabel}
+          {counts.undecided} undecided · {counts.attention} attention ·{" "}
+          {counts.complete} complete · generated {generatedAtLabel}
         </p>
       </header>
 

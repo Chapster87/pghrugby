@@ -123,6 +123,11 @@
   background: #fff7e0;
 }
 
+/* Tint of --color-red over white, alongside the in-review and done tints. */
+.rowAttention {
+  background: #f7dde2;
+}
+
 .rowDone {
   background: #e6f7ee;
 }
