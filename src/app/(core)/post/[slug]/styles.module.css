@@ -12,7 +12,7 @@
 
   .title {
     margin: 0 0 16px;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   .byline {
