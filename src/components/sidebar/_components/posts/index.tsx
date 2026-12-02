@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import Heading from "@components/typography/heading"
 import sidebarStyles from "../../sidebar.module.css"
 
@@ -12,10 +14,10 @@ export default function SidebarPosts({ posts }: { posts: SidebarPost[] }) {
       <Heading level="h3" className={sidebarStyles.sidebarHeader}>
         Latest Posts
       </Heading>
-      <ul className={`light ${sidebarStyles.sidebarList}`}>
+      <ul className={sidebarStyles.sidebarList}>
         {posts.map((post) => (
           <li key={post.slug}>
-            <a href={`/post/${post.slug}`}>{post.title}</a>
+            <Link href={`/post/${post.slug}`}>{post.title}</Link>
           </li>
         ))}
       </ul>

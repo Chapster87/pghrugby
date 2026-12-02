@@ -91,12 +91,14 @@ export default async function LinksPage() {
   })
 
   return (
-    <div className={`${contentStyles.contentBlock} ${s.linktreeMain}`}>
-      <h1 className={s.linktreeTitle}>Pittsburgh Rugby Links</h1>
-      <ul className={s.linkList}>
-        <LinkGroup heading="Top Links:" links={linkTreeData?.top_links} />
-        <LinkGroup heading="Club Info:" links={linkTreeData?.club_info} />
-      </ul>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.linktreeMain}`}>
+        <h1 className={s.linktreeTitle}>Pittsburgh Rugby Links</h1>
+        <ul className={s.linkList}>
+          <LinkGroup heading="Top Links:" links={linkTreeData?.top_links} />
+          <LinkGroup heading="Club Info:" links={linkTreeData?.club_info} />
+        </ul>
+      </div>
     </div>
   )
 }

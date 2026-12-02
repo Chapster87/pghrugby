@@ -2,6 +2,8 @@ import CalendarClient from "./calendar.client"
 import type { Metadata, ResolvingMetadata } from "next"
 import axios from "axios"
 
+import contentStyles from "@/styles/content.module.css"
+
 /**
  * Generate metadata for the page.
  */
@@ -162,5 +164,9 @@ export default async function Calendar() {
     console.error("Error fetching events:", error)
   }
 
-  return <CalendarClient events={events} />
+  return (
+    <div className={contentStyles.main}>
+      <CalendarClient events={events} />
+    </div>
+  )
 }

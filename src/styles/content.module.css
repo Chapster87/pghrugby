@@ -1,12 +1,33 @@
 .mainWithSidebar {
   display: grid;
   grid-template-columns: 1fr;
+  padding: 0 24px;
 
   @media (--viewport-lg-up) {
     max-width: var(--container-max-width);
     width: 100%;
-    grid-template-columns: 4fr 1fr;
+    grid-template-columns: minmax(0, 1fr) 320px;
     gap: 24px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* The post template uses a narrower measure than the generic content pages. */
+.mainWithSidebarNarrow {
+  @media (--viewport-lg-up) {
+    max-width: 1120px;
+  }
+}
+
+/* A route with no sidebar: the same measure as the sidebar layout, without the
+   grid. */
+.main {
+  padding: 0 24px;
+
+  @media (--viewport-lg-up) {
+    max-width: var(--container-max-width);
+    width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
@@ -24,13 +45,6 @@
   padding: 20px 16px 16px;
   background-color: var(--color-white);
   box-shadow: 0 0 0.5rem 0 #000;
-
-  @media (--viewport-2xl-up) {
-    max-width: var(--container-max-width);
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-  }
 
   mark {
     background-color: inherit;

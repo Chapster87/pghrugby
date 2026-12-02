@@ -115,26 +115,28 @@ export default async function MensSchedule() {
   )
 
   return (
-    <div className={`${contentStyles.contentBlock} ${s.mensScheduleMain}`}>
-      <Heading level="h1">All Pittsburgh Forge Rugby Club Matches</Heading>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.mensScheduleMain}`}>
+        <Heading level="h1">All Pittsburgh Forge Rugby Club Matches</Heading>
 
-      <MatchCountdown match={mensCountdownMatch} />
-      <MatchCountdown match={womensCountdownMatch} />
+        <MatchCountdown match={mensCountdownMatch} />
+        <MatchCountdown match={womensCountdownMatch} />
 
-      <ul>
-        {formattedSchedule.map((match) => (
-          <li key={match.id}>
-            <strong>{match.eventDateTime}</strong>: {match.name} (
-            {match.homeTeam} vs {match.awayTeam}) - {match.league},{" "}
-            {match.division}, {match.season}
-            <br />
-            <strong>Result:</strong> {match.homeTeamScore} -{" "}
-            {match.awayTeamScore}
-            <br />
-            <strong>Winner:</strong> {match.winningTeam}
-          </li>
-        ))}
-      </ul>
+        <ul>
+          {formattedSchedule.map((match) => (
+            <li key={match.id}>
+              <strong>{match.eventDateTime}</strong>: {match.name} (
+              {match.homeTeam} vs {match.awayTeam}) - {match.league},{" "}
+              {match.division}, {match.season}
+              <br />
+              <strong>Result:</strong> {match.homeTeamScore} -{" "}
+              {match.awayTeamScore}
+              <br />
+              <strong>Winner:</strong> {match.winningTeam}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }

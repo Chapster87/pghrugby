@@ -123,6 +123,11 @@
   background: #fff7e0;
 }
 
+/* Tint of --color-red over white, alongside the in-review and done tints. */
+.rowAttention {
+  background: #f7dde2;
+}
+
 .rowDone {
   background: #e6f7ee;
 }
@@ -137,6 +142,16 @@
   font-size: 0.75rem;
   color: var(--proto-text-muted);
   word-break: break-all;
+}
+
+.urlLink {
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+.urlLink:hover,
+.urlLink:focus-visible {
+  text-decoration: underline;
 }
 
 .muted {

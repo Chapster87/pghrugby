@@ -3,7 +3,6 @@ import { notFound } from "next/navigation"
 
 import ShareBar from "@/components/share-bar"
 import Heading from "@/components/typography/heading"
-import Text from "@/components/typography/text"
 import { toMetaImageUrl, toRichText } from "@/content/datocms/adapter"
 import { formatDate, toIsoDate } from "@/content/formatters/date"
 import { toPlainText } from "@/content/formatters/plain-text"
@@ -121,76 +120,48 @@ export default async function PostPage({ params }: PostProps) {
     ? article.metaTitle
     : `${article.title ?? ""} | Pittsburgh Forge Rugby Club`
 
-  const excerpt = toPlainText(article.wpexcerpt)
   const tags = Array.isArray(article.tags) ? (article.tags as string[]) : []
 
   return (
-    <SidebarLayout>
+    <SidebarLayout className={contentStyles.mainWithSidebarNarrow}>
       <article className={`${contentStyles.contentBlock} ${s.pageContent}`}>
-        <div className="prose">
-          <header className={s.header}>
-            <Heading level="h1">{article.title}</Heading>
+        <div className={s.body}>
+          <div className="prose">
+            <header className={s.header}>
+              <Heading level="h1" className={s.title}>
+                {article.title}
+              </Heading>
 
-            {excerpt && (
-              <p className={s.excerpt}>
-                <Text size="lg">{excerpt}</Text>
-              </p>
-            )}
-
-            <div className={s.meta}>
-              {article.creationDate && (
-                <time dateTime={toIsoDate(article.creationDate)}>
-                  <Text variant="span" size="sm">
-                    Published: {formatDate(article.creationDate)}
-                  </Text>
-                </time>
-              )}
-
-              {article._updatedAt && article.creationDate && (
-                <time dateTime={toIsoDate(article._updatedAt)}>
-                  <Text variant="span" size="sm">
-                    Updated: {formatDate(article._updatedAt)}
-                  </Text>
-                </time>
-              )}
-
-              {article.author?.name && (
-                <address>
-                  <Text variant="span" size="sm">
-                    By: {article.author.name}
-                  </Text>
-                </address>
-              )}
-            </div>
-
-            {article.categories.length > 0 && (
-              <div className={s.meta}>
-                <Text variant="span" size="sm">
-                  Categories:
-                </Text>
-                {article.categories.map((category) => (
-                  <Text key={category.name} variant="span" size="sm">
-                    {category.name}
-                  </Text>
-                ))}
+              <div className={s.byline}>
+                {article.author?.name && (
+                  <span className={s.author}>By {article.author.name}</span>
+                )}
+                <span className={s.dateline}>
+                  {article._updatedAt ? (
+                    <time dateTime={toIsoDate(article._updatedAt)}>
+                      Updated {formatDate(article._updatedAt)}
+                    </time>
+                  ) : article.creationDate ? (
+                    <time dateTime={toIsoDate(article.creationDate)}>
+                      Published {formatDate(article.creationDate)}
+                    </time>
+                  ) : null}
+                </span>
               </div>
-            )}
+            </header>
 
-            {tags.length > 0 && (
-              <div className={s.meta}>
-                <Text variant="span" size="sm">
-                  Tags:
-                </Text>
-                {tags.map((tag) => (
-                  <Text key={tag} variant="span" size="sm">
-                    {tag}
-                  </Text>
-                ))}
-              </div>
-            )}
-          </header>
+            <RenderContent content={toRichText(article.content)} />
+          </div>
 
-          <RenderContent content={toRichText(article.content)} />
+          {tags.length > 0 && (
+            <ul className={s.tags} aria-label="Tags">
+              {tags.map((tag) => (
+                <li key={tag} className={s.tag}>
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
 
           <ShareBar url={shareUrl} title={shareTitle} />
         </div>

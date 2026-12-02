@@ -53,16 +53,18 @@ export default async function WorkbenchDemoPage({
   }
 
   return (
-    <div className={`${contentStyles.contentBlock} ${s.workbench}`}>
-      <nav className={s.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/workbench" className={s.breadcrumbLink}>
-          ← Workbench
-        </Link>
-      </nav>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.workbench}`}>
+        <nav className={s.breadcrumb} aria-label="Breadcrumb">
+          <Link href="/workbench" className={s.breadcrumbLink}>
+            ← Workbench
+          </Link>
+        </nav>
 
-      <Section title={entry.title} description={entry.description}>
-        {entry.render()}
-      </Section>
+        <Section title={entry.title} description={entry.description}>
+          {entry.render()}
+        </Section>
+      </div>
     </div>
   )
 }

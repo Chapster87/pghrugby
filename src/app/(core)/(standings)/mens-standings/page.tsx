@@ -30,16 +30,17 @@ export async function generateMetadata(
 
 export default function MensStandings() {
   return (
-    <div className={`${contentStyles.contentBlock} ${s.mensStandingsMain}`}>
-      <Heading level="h1">Men&apos;s Rugby Season Standings</Heading>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.mensStandingsMain}`}>
+        <Heading level="h1">Men&apos;s Rugby Season Standings</Heading>
 
-      <StandingsTable
-        leagueSlug="midwest-mens-rugby"
-        divisionSlug="div_1"
-        seasonYear={2025}
-        seasonName="Fall"
-      />
-      {/* <StandingsTable
+        <StandingsTable
+          leagueSlug="midwest-mens-rugby"
+          divisionSlug="div_1"
+          seasonYear={2025}
+          seasonName="Fall"
+        />
+        {/* <StandingsTable
         leagueSlug="midwest_mens_rugby"
         divisionSlug="D3"
         seasonYear={2025}
@@ -51,6 +52,7 @@ export default function MensStandings() {
         seasonYear={2025}
         seasonName="Fall"
       /> */}
+      </div>
     </div>
   )
 }

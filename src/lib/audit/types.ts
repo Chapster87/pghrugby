@@ -3,7 +3,12 @@
 export type Side = "new" | "wordpress"
 export type Source = "datocms" | "forgecms" | "nextjs" | "wordpress"
 export type Decision = "keep" | "redirect" | "new-page" | "404" | "undecided"
-export type Status = "todo" | "in-review" | "done" | "won't-migrate"
+export type Status =
+  | "todo"
+  | "in-review"
+  | "attention-needed"
+  | "done"
+  | "won't-migrate"
 
 export type SnapshotRow = {
   id: string

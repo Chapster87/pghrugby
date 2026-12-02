@@ -30,27 +30,29 @@ export async function generateMetadata(
 
 export default function MensSchedule() {
   return (
-    <div className={`${contentStyles.contentBlock} ${s.mensScheduleMain}`}>
-      <Heading level="h1">Men&apos;s Rugby Season Schedules</Heading>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.mensScheduleMain}`}>
+        <Heading level="h1">Men&apos;s Rugby Season Schedules</Heading>
 
-      <ScheduleTable
-        league="Men's"
-        division="D1"
-        seasonYear={2025}
-        seasonName="Fall"
-      />
-      <ScheduleTable
-        league="Men's"
-        division="D3"
-        seasonYear={2025}
-        seasonName="Fall"
-      />
-      <ScheduleTable
-        league="Men's"
-        division="D4"
-        seasonYear={2025}
-        seasonName="Fall"
-      />
+        <ScheduleTable
+          league="Men's"
+          division="D1"
+          seasonYear={2025}
+          seasonName="Fall"
+        />
+        <ScheduleTable
+          league="Men's"
+          division="D3"
+          seasonYear={2025}
+          seasonName="Fall"
+        />
+        <ScheduleTable
+          league="Men's"
+          division="D4"
+          seasonYear={2025}
+          seasonName="Fall"
+        />
+      </div>
     </div>
   )
 }

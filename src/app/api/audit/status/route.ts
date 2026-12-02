@@ -10,7 +10,13 @@ const STATUS_PATH = join(
   "src/app/(core)/workbench/audit/status.json"
 )
 
-const STATUSES: Status[] = ["todo", "in-review", "done", "won't-migrate"]
+const STATUSES: Status[] = [
+  "todo",
+  "in-review",
+  "attention-needed",
+  "done",
+  "won't-migrate",
+]
 const DECISIONS: Decision[] = [
   "keep",
   "redirect",
