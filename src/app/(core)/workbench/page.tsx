@@ -31,36 +31,42 @@ export default function WorkbenchPage() {
   }
 
   return (
-    <div className={`${contentStyles.contentBlock} ${s.workbench}`}>
-      <header className={s.intro}>
-        <Heading level="h1">Workbench</Heading>
-        <Text className={s.introText}>
-          A development-only hub for exercising our shared UI components. Each
-          component has its own demo page; register a new demo and it appears
-          here.
-        </Text>
-      </header>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.workbench}`}>
+        <header className={s.intro}>
+          <Heading level="h1">Workbench</Heading>
+          <Text className={s.introText}>
+            A development-only hub for exercising our shared UI components. Each
+            component has its own demo page; register a new demo and it appears
+            here.
+          </Text>
+        </header>
 
-      <nav className={s.grid} aria-label="Component demos">
-        {demos.map((demo) => (
-          <Link key={demo.id} href={`/workbench/${demo.id}`} className={s.card}>
-            <span className={s.cardTitle}>{demo.title}</span>
-            {demo.description && (
-              <span className={s.cardDescription}>{demo.description}</span>
-            )}
-          </Link>
-        ))}
-      </nav>
+        <nav className={s.grid} aria-label="Component demos">
+          {demos.map((demo) => (
+            <Link
+              key={demo.id}
+              href={`/workbench/${demo.id}`}
+              className={s.card}
+            >
+              <span className={s.cardTitle}>{demo.title}</span>
+              {demo.description && (
+                <span className={s.cardDescription}>{demo.description}</span>
+              )}
+            </Link>
+          ))}
+        </nav>
 
-      <footer className={s.footer}>
-        <Text>
-          For the design brief, see the{" "}
-          <Link href="/styleguide" className={s.inlineLink}>
-            styleguide
-          </Link>
-          .
-        </Text>
-      </footer>
+        <footer className={s.footer}>
+          <Text>
+            For the design brief, see the{" "}
+            <Link href="/styleguide" className={s.inlineLink}>
+              styleguide
+            </Link>
+            .
+          </Text>
+        </footer>
+      </div>
     </div>
   )
 }

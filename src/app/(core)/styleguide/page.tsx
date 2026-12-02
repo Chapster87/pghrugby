@@ -39,34 +39,36 @@ export async function generateMetadata(
  */
 export default function StyleGuidePage() {
   return (
-    <div className={`${contentStyles.contentBlock} ${s.styleguide}`}>
-      <header className={s.intro}>
-        <Heading level="h1">Style Guide</Heading>
-        <Text className={s.introText}>
-          The design brief for Pittsburgh Forge Rugby Club: the colors, logos,
-          and typography that keep our brand consistent across the site.
-        </Text>
-      </header>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.styleguide}`}>
+        <header className={s.intro}>
+          <Heading level="h1">Style Guide</Heading>
+          <Text className={s.introText}>
+            The design brief for Pittsburgh Forge Rugby Club: the colors, logos,
+            and typography that keep our brand consistent across the site.
+          </Text>
+        </header>
 
-      <nav className={s.index} aria-label="Section index">
-        {sections.map((section) => (
-          <a key={section.id} className={s.indexLink} href={`#${section.id}`}>
-            {section.title}
-          </a>
-        ))}
-      </nav>
+        <nav className={s.index} aria-label="Section index">
+          {sections.map((section) => (
+            <a key={section.id} className={s.indexLink} href={`#${section.id}`}>
+              {section.title}
+            </a>
+          ))}
+        </nav>
 
-      <div className={s.sections}>
-        {sections.map((section) => (
-          <Section
-            key={section.id}
-            id={section.id}
-            title={section.title}
-            description={section.description}
-          >
-            {section.render()}
-          </Section>
-        ))}
+        <div className={s.sections}>
+          {sections.map((section) => (
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              description={section.description}
+            >
+              {section.render()}
+            </Section>
+          ))}
+        </div>
       </div>
     </div>
   )

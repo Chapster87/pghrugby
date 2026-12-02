@@ -4,6 +4,7 @@ import { join } from "node:path"
 import { notFound } from "next/navigation"
 
 import type { Snapshot, StatusFile, WorkbenchRow } from "@/lib/audit/types"
+import contentStyles from "@/styles/content.module.css"
 
 import AuditTable from "./_components/audit-table"
 
@@ -57,9 +58,11 @@ export default async function AuditPage() {
   })
 
   return (
-    <AuditTable
-      rows={rows}
-      generatedAtLabel={new Date(snapshot.generatedAt).toLocaleString()}
-    />
+    <div className={contentStyles.main}>
+      <AuditTable
+        rows={rows}
+        generatedAtLabel={new Date(snapshot.generatedAt).toLocaleString()}
+      />
+    </div>
   )
 }

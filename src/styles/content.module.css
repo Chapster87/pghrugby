@@ -20,6 +20,19 @@
   }
 }
 
+/* A route with no sidebar: the same measure as the sidebar layout, without the
+   grid. */
+.main {
+  padding: 0 24px;
+
+  @media (--viewport-lg-up) {
+    max-width: var(--container-max-width);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 .primary,
 .secondary {
   display: block;

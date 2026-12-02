@@ -30,21 +30,23 @@ export async function generateMetadata(
 
 export default function WomensStandings() {
   return (
-    <div className={`${contentStyles.contentBlock} ${s.mensStandingsMain}`}>
-      <Heading level="h1">Women&apos;s Rugby Season Standings</Heading>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.mensStandingsMain}`}>
+        <Heading level="h1">Women&apos;s Rugby Season Standings</Heading>
 
-      <StandingsTable
-        leagueSlug="midwest-womens-rugby"
-        divisionSlug="div_1"
-        seasonYear={2025}
-        seasonName="Fall"
-      />
-      <StandingsTable
-        leagueSlug="midwest-womens-rugby"
-        divisionSlug="div_2"
-        seasonYear={2025}
-        seasonName="Fall"
-      />
+        <StandingsTable
+          leagueSlug="midwest-womens-rugby"
+          divisionSlug="div_1"
+          seasonYear={2025}
+          seasonName="Fall"
+        />
+        <StandingsTable
+          leagueSlug="midwest-womens-rugby"
+          divisionSlug="div_2"
+          seasonYear={2025}
+          seasonName="Fall"
+        />
+      </div>
     </div>
   )
 }

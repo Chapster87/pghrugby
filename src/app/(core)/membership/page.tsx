@@ -92,76 +92,78 @@ export default async function Membership() {
   }
 
   return (
-    <div className={`${contentStyles.contentBlock} ${s.membershipPage}`}>
-      <div className="prose">
-        <h1 className={s.pageTitle}>{page.title}</h1>
-        <RenderContent content={toRichText(page.content)} />
-      </div>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.membershipPage}`}>
+        <div className="prose">
+          <h1 className={s.pageTitle}>{page.title}</h1>
+          <RenderContent content={toRichText(page.content)} />
+        </div>
 
-      <div className={s.membershipDetails}>
-        <h2>Membership Tiers</h2>
-        <TierTable
-          hostedBtnId={"L7AR7NVRAN8YJ"}
-          tierName={"Diamond Club Membership"}
-          annualDonation={"$250/month or $2,500/year"}
-          benefits={[
-            "Spotlight media feature",
-            "Name engraved on NEW plaque at Ruggers Pub",
-            "Complementary reserved seating for FOUR at Annual Awards Gala",
-            "SC7s Field Naming Rights",
-          ]}
-          subscriptions={[
-            { label: "Month : $250.00 USD - monthly", value: "Month" },
-            { label: "Year : $2,500.00 USD - yearly", value: "Year" },
-          ]}
-        />
-        <TierTable
-          hostedBtnId={"GWYMGW3F6AH9C"}
-          tierName={"Platinum Club Membership"}
-          annualDonation={"$100/month or $1,000/year"}
-          benefits={[
-            "Spotlight media feature",
-            "Golf Outing Signage Recognition",
-            "Name engraved on plaque at Ruggers",
-          ]}
-          subscriptions={[
-            { label: "Month : $100.00 USD - monthly", value: "Month" },
-            { label: "Year : $1,000.00 USD - yearly", value: "Year" },
-          ]}
-        />
-        <TierTable
-          hostedBtnId={"7G6PKQ4VKZCAW"}
-          tierName={"Gold Club Membership"}
-          annualDonation={"$50/month or $500/year"}
-          benefits={[
-            "Newsletter recognition",
-            "Complementary reserved seats for TWO at Annual Awards Gala",
-          ]}
-          subscriptions={[
-            { label: "Month : $50.00 USD - monthly", value: "Month" },
-            { label: "Year : $500.00 USD - yearly", value: "Year" },
-          ]}
-        />
-        <TierTable
-          hostedBtnId={"FE3GE9UXNR46E"}
-          tierName={"Silver Club Membership"}
-          annualDonation={"$25/month or $250/year"}
-          benefits={["Newsletter recognition"]}
-          subscriptions={[
-            { label: "Month : $25.00 USD - monthly", value: "Month" },
-            { label: "Year : $250.00 USD - yearly", value: "Year" },
-          ]}
-        />
-        <TierTable
-          hostedBtnId={"S3QE9J6LTWR3N"}
-          tierName={"Bronze Club Membership"}
-          annualDonation={"$15/month or $150/year"}
-          benefits={["Newsletter recognition"]}
-          subscriptions={[
-            { label: "Month : $15.00 USD - monthly", value: "Month" },
-            { label: "Year : $150.00 USD - yearly", value: "Year" },
-          ]}
-        />
+        <div className={s.membershipDetails}>
+          <h2>Membership Tiers</h2>
+          <TierTable
+            hostedBtnId={"L7AR7NVRAN8YJ"}
+            tierName={"Diamond Club Membership"}
+            annualDonation={"$250/month or $2,500/year"}
+            benefits={[
+              "Spotlight media feature",
+              "Name engraved on NEW plaque at Ruggers Pub",
+              "Complementary reserved seating for FOUR at Annual Awards Gala",
+              "SC7s Field Naming Rights",
+            ]}
+            subscriptions={[
+              { label: "Month : $250.00 USD - monthly", value: "Month" },
+              { label: "Year : $2,500.00 USD - yearly", value: "Year" },
+            ]}
+          />
+          <TierTable
+            hostedBtnId={"GWYMGW3F6AH9C"}
+            tierName={"Platinum Club Membership"}
+            annualDonation={"$100/month or $1,000/year"}
+            benefits={[
+              "Spotlight media feature",
+              "Golf Outing Signage Recognition",
+              "Name engraved on plaque at Ruggers",
+            ]}
+            subscriptions={[
+              { label: "Month : $100.00 USD - monthly", value: "Month" },
+              { label: "Year : $1,000.00 USD - yearly", value: "Year" },
+            ]}
+          />
+          <TierTable
+            hostedBtnId={"7G6PKQ4VKZCAW"}
+            tierName={"Gold Club Membership"}
+            annualDonation={"$50/month or $500/year"}
+            benefits={[
+              "Newsletter recognition",
+              "Complementary reserved seats for TWO at Annual Awards Gala",
+            ]}
+            subscriptions={[
+              { label: "Month : $50.00 USD - monthly", value: "Month" },
+              { label: "Year : $500.00 USD - yearly", value: "Year" },
+            ]}
+          />
+          <TierTable
+            hostedBtnId={"FE3GE9UXNR46E"}
+            tierName={"Silver Club Membership"}
+            annualDonation={"$25/month or $250/year"}
+            benefits={["Newsletter recognition"]}
+            subscriptions={[
+              { label: "Month : $25.00 USD - monthly", value: "Month" },
+              { label: "Year : $250.00 USD - yearly", value: "Year" },
+            ]}
+          />
+          <TierTable
+            hostedBtnId={"S3QE9J6LTWR3N"}
+            tierName={"Bronze Club Membership"}
+            annualDonation={"$15/month or $150/year"}
+            benefits={["Newsletter recognition"]}
+            subscriptions={[
+              { label: "Month : $15.00 USD - monthly", value: "Month" },
+              { label: "Year : $150.00 USD - yearly", value: "Year" },
+            ]}
+          />
+        </div>
       </div>
     </div>
   )
