@@ -83,6 +83,16 @@ Project-specific rules live in `.agents/rules/`:
 Component styling, agent architecture, and completion checks are shared global
 rules (see `~/.agents/rules/`).
 
+### Git safety
+
+- **Never use `git stash --all` (`-a`).** It includes ignored files and _removes
+  them from the working tree_: `.env.local`, `.netlify/production.env`,
+  `node_modules`, and `.local/` all vanish, and the app stops building. Use
+  `git stash --include-untracked` (`-u`) when untracked files must be included,
+  or scope the stash to explicit paths.
+- After any stash, checkout, or rebase, confirm `.env.local` and `node_modules`
+  still exist before running the app or tests.
+
 ## Agent skills
 
 ### Issue tracker
