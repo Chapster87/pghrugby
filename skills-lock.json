@@ -1,23 +1,86 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
+    "datocms-cda": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-cda/SKILL.md",
+      "computedHash": "d08d70bc61ce8b1b4a2d87ab32ec5751c672ce3a24d2907bb88449eeeb2439a9"
+    },
+    "datocms-cli": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-cli/SKILL.md",
+      "computedHash": "9560f8156a565f1350a3a5a8e7dd1f4a9af20bf5d23848592f1abfd66c0bb0b5"
+    },
+    "datocms-cma": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-cma/SKILL.md",
+      "computedHash": "f2aa9116c8121f942fcc2effa73f9e8c37765a96812b3b8eb157159a900f2c40"
+    },
+    "datocms-content-modeling": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-content-modeling/SKILL.md",
+      "computedHash": "4956395f9fb72e50d15b15e2522d8ce88729ed0b355fbb5ef3847106371bab8d"
+    },
+    "datocms-feedback": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-feedback/SKILL.md",
+      "computedHash": "0363ff57fd3936833d29a5a6c62b13de56182035cbd65467bf106bbe37b38725"
+    },
+    "datocms-frontend-integrations": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-frontend-integrations/SKILL.md",
+      "computedHash": "3fc600fca8d4cc8669cfd6d70c11f8e26c4d1882ad0dd7e59b951d069ac8a122"
+    },
+    "datocms-plugin": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-plugin/SKILL.md",
+      "computedHash": "9d9665b3c5d2093668139ad8440584f736faff33b102a62bc436e1e6498f562a"
+    },
+    "datocms-setup": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-setup/SKILL.md",
+      "computedHash": "a5fc042bf963999d46f16165a14d60b1752247ddb6b83f65397af55ce7265616"
+    },
+    "datocms-structured-text": {
+      "source": "datocms/agent-skills",
+      "commit": "66e2842334afbb0b94a5e4291fe1547f375ab59d",
+      "sourceType": "github",
+      "skillPath": "skills/datocms-structured-text/SKILL.md",
+      "computedHash": "371a56593af24c5d5759d1b18054fcb02038c99dec074d3e8f5e1a50e2ca60ae"
+    },
     "teach": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/teach/SKILL.md",
-      "computedHash": "25bf44a1302ef009772c8e66d14a705672897562659c43650b1468012baa4f8d"
+      "computedHash": ""
     },
     "to-spec": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "computedHash": "71b6e4dd625e894073e11e1e8057fe473d93d32956d9ada2370259c6497f4fcd"
+      "computedHash": ""
     },
     "to-tickets": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "computedHash": "8b9330e8ecec09a21b9b32e27a2d2475366c0afd993baf2477777cb5565f8111"
+      "computedHash": ""
     }
   }
 }

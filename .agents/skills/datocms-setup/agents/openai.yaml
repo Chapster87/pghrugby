@@ -1,0 +1,8 @@
+# synced_from_name: datocms-setup
+# synced_from_description_sha256: dfec7027638a694c3839c3ca0571109c875d5d4904eb6080061661c8ac0df080
+interface:
+  display_name: "DatoCMS Setup"
+  short_description: "Guided DatoCMS setup: plan first, then build"
+  default_prompt: "Use $datocms-setup to plan and set up DatoCMS in this project step by step: previews, content, migrations, search, imports or webhooks."
+policy:
+  allow_implicit_invocation: true

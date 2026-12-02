@@ -1,0 +1,8 @@
+# synced_from_name: datocms-cda
+# synced_from_description_sha256: 2f304fa447bcfdcfbb7a4198ec3f3fd8859f85fd359e755de5a535ee99112f91
+interface:
+  display_name: "DatoCMS CDA"
+  short_description: "Query DatoCMS GraphQL reads, media, and SEO"
+  default_prompt: "Use $datocms-cda to build, type or debug a DatoCMS GraphQL read: content, images, SEO, localization, draft reads, reading cache tags, or why responses miss the CDN cache or hit rate limits."
+policy:
+  allow_implicit_invocation: true
