@@ -9,13 +9,18 @@ import { X } from "lucide-react"
 import dialogStyles from "@/styles/components/dialog.module.css"
 import s from "./style.module.css"
 
+/**
+ * The Venmo alternative to Stripe: a dialog walking a donor through the club's
+ * Venmo account (`@pghrugby`), including the QR code and the recurring-payment
+ * schedule.
+ */
 export default function VenmoDialog() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
-      <Dialog.Trigger>
-        <Button unstyled>
+      <Dialog.Trigger asChild>
+        <Button unstyled aria-label="Pay with Venmo">
           <Image
             className={s.venmoLogo}
             src="/images/venmo/venmo-logo.webp"
@@ -45,23 +50,27 @@ export default function VenmoDialog() {
             </Text>
             <ol>
               <li>
-                <div className="d-flex flex-column">
-                  <p className="mb-2">
+                <div className={s.step}>
+                  <p className={s.stepText}>
                     <a
-                      className="link-secondary"
                       href="https://venmo.com/pghrugby"
                       target="_blank"
+                      rel="noopener noreferrer"
                     >
                       Open Venmo by clicking here
                     </a>
                     , or scanning the following QR code:
                   </p>
                   <div className={s.venmoQr}>
-                    <a href="https://venmo.com/pghrugby" target="_blank">
+                    <a
+                      href="https://venmo.com/pghrugby"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <Image
                         className={s.venmoQrImg}
                         src="/images/venmo/venmo-qr.png"
-                        alt="Venmo Logo"
+                        alt="Venmo QR code for @pghrugby"
                         width={300}
                         height={367}
                       />
@@ -71,10 +80,10 @@ export default function VenmoDialog() {
               </li>
               <li>Verify that @pghrugby is the recipient</li>
               <li>
-                <div className="d-flex flex-column">
-                  <p className="mb-2">
+                <div className={s.step}>
+                  <p className={s.stepText}>
                     Enter the donation amount you wish to contribute and the
-                    reason for payment: i.e.
+                    reason for payment: i.e.{" "}
                     <strong>Club Membership - Reward Tier</strong>
                   </p>
                   <div className={s.venmoAmount}>
@@ -89,8 +98,8 @@ export default function VenmoDialog() {
                 </div>
               </li>
               <li>
-                <div className="d-flex flex-column">
-                  <p className="mb-2">
+                <div className={s.step}>
+                  <p className={s.stepText}>
                     If you would like to make a recurring payment, tap the
                     &quot;Schedule&quot; button in the bottom left. Then choose
                     a frequency &amp; occurs date. Tap &quot;Save&quot; when
