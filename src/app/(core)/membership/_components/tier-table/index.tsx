@@ -1,26 +1,45 @@
+import Heading from "@/components/typography/heading"
 import Text from "@/components/typography/text"
+import StripeBuyButton from "../stripe-buy-button"
 import VenmoDialog from "../venmo-dialog"
 import s from "./style.module.css"
 
+/**
+ * One membership tier: its donation rate, its benefits, and the ways to pay.
+ *
+ * Payment offers Stripe first (a monthly and a yearly Buy Button), with Venmo as
+ * the alternative. The Stripe buttons are skipped when no publishable key is
+ * configured, leaving Venmo alone rather than a dead button.
+ *
+ * @param tierName - Tier title, e.g. "Diamond Membership"
+ * @param annualDonation - Rate spelled out, e.g. "$250/month or $2,500/year"
+ * @param benefits - Privileges the tier conveys
+ * @param buyButtonIds - Stripe Buy Button ids for the monthly and yearly price
+ * @param publishableKey - Publishable key of the account owning those buttons
+ */
 export default function TierTable({
-  hostedBtnId,
   tierName,
   annualDonation,
   benefits,
-  subscriptions,
+  buyButtonIds,
+  publishableKey,
 }: {
-  hostedBtnId: string
-  tierName?: string
-  annualDonation?: string
-  benefits?: string[]
-  subscriptions?: { label: string; value: string }[]
+  tierName: string
+  annualDonation: string
+  benefits: string[]
+  buyButtonIds: { monthly: string; yearly: string }
+  publishableKey?: string
 }) {
   return (
-    <table className={`${s.membershipTable}`}>
+    <table>
       <thead>
         <tr>
           <th colSpan={3}>
-            <Text>{tierName}</Text>
+            {/* An h2 keeps the outline intact under the page's h1 while showing
+                at title size, as the live page's tier headings do. */}
+            <Heading level="h2" display="h3">
+              {tierName}
+            </Heading>
           </th>
         </tr>
       </thead>
@@ -38,63 +57,27 @@ export default function TierTable({
               <strong>Benefits:</strong>
             </Text>
             <ul>
-              {benefits &&
-                benefits.map((benefit, index) => (
-                  <li key={index}>
-                    <Text>{benefit}</Text>
-                  </li>
-                ))}
+              {benefits.map((benefit, index) => (
+                <li key={index}>
+                  <Text>{benefit}</Text>
+                </li>
+              ))}
             </ul>
           </td>
-          <td align="center" className={`${s.tierCell} ${s.paymentOptions}`}>
-            <form
-              action="https://www.paypal.com/cgi-bin/webscr"
-              method="post"
-              target="_top"
-              className={s.paypalForm}
-            >
-              <input name="cmd" type="hidden" value="_s-xclick" />
-              <input
-                name="hosted_button_id"
-                type="hidden"
-                value={hostedBtnId}
-              />
-              <input name="on0" type="hidden" value={tierName} />
-              <div className={s.tierLabel}>
-                <strong>{tierName}</strong>
+          <td className={`${s.tierCell} ${s.paymentOptions}`}>
+            {publishableKey && (
+              <div className={s.stripeButtons}>
+                <StripeBuyButton
+                  buyButtonId={buyButtonIds.monthly}
+                  publishableKey={publishableKey}
+                />
+                <StripeBuyButton
+                  buyButtonId={buyButtonIds.yearly}
+                  publishableKey={publishableKey}
+                />
               </div>
-              <div className={s.paypalSubPicker}>
-                {Array.isArray(subscriptions) && (
-                  <select name="os0" className={s.select}>
-                    {subscriptions.map((sub, index) => (
-                      <option key={index} value={sub.value}>
-                        {sub.label}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </div>
-              <input name="currency_code" type="hidden" value="USD" />
-              <input
-                className={s.paypalButton}
-                alt="PayPal - The safer, easier way to pay online!"
-                name="submit"
-                src="/images/venmo/donate-paypal.webp"
-                type="image"
-              />
-              {/* PayPal's tracking pixel is a 1x1 beacon, not content, so it must
-                  stay a raw <img>. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif"
-                alt=""
-                width="1"
-                height="1"
-              />
-            </form>
-            <div className="w-100 text-center">
-              <span className="">OR</span>
-            </div>
+            )}
+            <div className={s.divider}>OR</div>
             <VenmoDialog />
           </td>
         </tr>

@@ -1,10 +1,4 @@
-.paypalTable {
-  border: none;
-
-  tr {
-    border: none;
-  }
-}
+/* Tier table: one row per tier, stacked into blocks until a table row fits. */
 
 .tierRow {
   display: flex;
@@ -40,31 +34,6 @@
   }
 }
 
-.paypalForm {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.select {
-  width: 100%;
-  max-width: 420px;
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: var(--color-white);
-  color: var(--color-grey-900);
-  color-scheme: light;
-  font-size: 1rem;
-  line-height: 1.5;
-  cursor: pointer;
-}
-
-.paypalButton {
-  max-width: 250px;
-}
-
 .annualDonation {
   @media (--viewport-lg-up) {
     width: 25%;
@@ -79,8 +48,22 @@
 
 .paymentOptions {
   width: 100%;
+  text-align: center;
 
   @media (--viewport-lg-up) {
     width: 33.33333%;
   }
+}
+
+/* Stripe renders each Buy Button into an iframe sized by the Dashboard, so the
+   group only needs to stack and centre them. */
+.stripeButtons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.divider {
+  padding: 16px 0;
 }

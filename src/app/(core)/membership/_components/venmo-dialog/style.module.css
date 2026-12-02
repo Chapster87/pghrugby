@@ -6,6 +6,16 @@
   margin-bottom: 8px;
 }
 
+/* One numbered step: its copy above its screenshots. */
+.step {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepText {
+  margin-bottom: 8px;
+}
+
 .venmoQr {
   display: flex;
   justify-content: center;
