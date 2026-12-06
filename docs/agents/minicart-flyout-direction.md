@@ -79,6 +79,9 @@ dropping a named row.
 
 - Footer: `Subtotal` and a full-width **Checkout** CTA.
 - Empty: a dashed placeholder card and a "Keep browsing" action.
+- The same grouped cards and footer also render as the standalone **`/cart`**
+  page (§8), without the sheet chrome, so a deep-linked or bookmarked visitor
+  gets the whole cart rather than an empty shell behind a drawer.
 
 ## 8. Global components to extract
 
@@ -87,8 +90,11 @@ global wrapper components rather than copying the prototype:
 
 - a **Sheet/Drawer** wrapper around `@components/dialog` (the flyout's
   positioning + slide), and
-- a **cart-line card** component (the grouped-card design), so the flyout, a
-  future `/cart` page, and order summaries stay consistent.
+- a **cart-line card** component (the grouped-card design), so the flyout, the
+  `/cart` page, and order summaries stay consistent, and
+- a **cart-summary** component (subtotal, discount, promotion code, refusals,
+  Checkout), shared by the flyout footer and the `/cart` page so their totals
+  and checkout path cannot drift.
 
 `QuantitySelector` is already global.
 

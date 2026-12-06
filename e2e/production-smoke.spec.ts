@@ -7,9 +7,10 @@ import { expect, test as base, type TestInfo } from "@playwright/test"
  * What it proves
  *   - The key pages render: the home page and at least one product detail page
  *     (a clean-URL PDP such as `/dues`, which rewrites to `/product/[slug]`).
- *   - `/cart` boots and its client JavaScript actually ran. The minicart flyout
- *     is opened by a mount effect (`setOpen(true)` in a `useEffect`), so the
- *     dialog appearing after load is proof of hydration, not server markup.
+ *   - `/cart` boots and its client JavaScript actually ran. Clicking the header
+ *     Cart button opens the minicart flyout only once the client JS is live, so
+ *     the dialog appearing after the click is proof of hydration, not server
+ *     markup.
  *   - No errors originate from the site's own origin (console errors and
  *     uncaught exceptions are collected on every test, not a dedicated one).
  *   - Nothing reaches Stripe or Supabase with a mutating method.
@@ -195,16 +196,14 @@ test.describe("production smoke", () => {
       `GET /cart returned ${response?.status()}`
     ).toBeTruthy()
 
-    // Rendered state: the route's own heading, from the server HTML. It is a
-    // plain locator rather than a role query because the flyout's modal marks
-    // the rest of the page `aria-hidden`, hiding it from the accessibility tree
-    // while it stays visually present.
-    await expect(page.locator("h1", { hasText: "Cart" })).toBeVisible()
+    // Rendered state: the page's own heading and empty state, from the server
+    // HTML. A fresh context has an empty cart.
+    await expect(page.locator("h1", { hasText: "Your cart" })).toBeVisible()
+    await expect(page.getByText("Nothing here yet")).toBeVisible()
 
-    // Proof that client JS ran: the minicart flyout is opened by the page's
-    // mount effect, so its dialog only exists in the DOM after hydration — it
-    // is absent from the raw server HTML. A fresh context has an empty cart, so
-    // the flyout shows its empty state.
+    // Proof that client JS ran: the header Cart button opens the minicart
+    // flyout, which only works once its click handler is live after hydration.
+    await page.getByTestId("nav-cart-link").click()
     const flyout = page.getByRole("dialog", { name: "Your cart" })
     await expect(flyout).toBeVisible()
     await expect(flyout.getByText("Nothing here yet")).toBeVisible()

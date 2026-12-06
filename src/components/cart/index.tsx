@@ -19,6 +19,12 @@ import { CartContext, type CartContextValue } from "./context"
 
 export { useCart } from "./context"
 export { default as CartTrigger } from "./_components/cart-trigger"
+export { default as CartLineCard } from "./_components/cart-line-card"
+export { default as CartSummary } from "./_components/cart-summary"
+export { default as CartEditPanel } from "./_components/edit-panel"
+export { useLinePricing } from "./_hooks/use-line-pricing"
+export { useLineThumbnails } from "./_hooks/use-line-thumbnails"
+export { useCartDiscount } from "./_hooks/use-cart-discount"
 
 /**
  * The browser-held cart — the storefront's cart feature.
