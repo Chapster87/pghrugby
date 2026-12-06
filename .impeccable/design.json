@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-24T00:00:00.000Z",
+  "generatedAt": "2026-12-06T21:10:54.529Z",
   "title": "Design System: Pittsburgh Forge Rugby Club",
   "extensions": {
     "colorMeta": {
@@ -8,54 +8,230 @@
         "role": "primary",
         "displayName": "Stadium Gold",
         "canonical": "#ffb81c",
-        "tonalRamp": ["#3d2a00", "#6b4a00", "#9a6b00", "#c98c00", "#f0a800", "#ffb81c", "#ffd75e", "#fff0c2"]
+        "tonalRamp": [
+          "#3d2a00",
+          "#6b4a00",
+          "#9a6b00",
+          "#c98c00",
+          "#f0a800",
+          "#ffb81c",
+          "#ffd75e",
+          "#fff0c2"
+        ]
       },
       "stadium-gold-light": {
         "role": "primary",
         "displayName": "Stadium Gold Light",
         "canonical": "#ffd75e",
-        "tonalRamp": ["#4a3600", "#7a5900", "#ab7d00", "#d9a000", "#ffc22e", "#ffd75e", "#ffe49b", "#fff4d6"]
+        "tonalRamp": [
+          "#4a3600",
+          "#7a5900",
+          "#ab7d00",
+          "#d9a000",
+          "#ffc22e",
+          "#ffd75e",
+          "#ffe49b",
+          "#fff4d6"
+        ]
       },
       "anvil-black": {
         "role": "secondary",
         "displayName": "Anvil Black",
         "canonical": "#222222",
-        "tonalRamp": ["#000000", "#111111", "#222222", "#3a3a3a", "#555555", "#757575", "#9a9a9a", "#c4c4c4"]
+        "tonalRamp": [
+          "#000000",
+          "#111111",
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#757575",
+          "#9a9a9a",
+          "#c4c4c4"
+        ]
       },
       "signal-red": {
         "role": "tertiary",
         "displayName": "Signal Red",
         "canonical": "#c60c30",
-        "tonalRamp": ["#3d0009", "#6b0016", "#99001f", "#c60c30", "#e0334f", "#f06a80", "#f7a3b0", "#fdd7dd"]
+        "tonalRamp": [
+          "#3d0009",
+          "#6b0016",
+          "#99001f",
+          "#c60c30",
+          "#e0334f",
+          "#f06a80",
+          "#f7a3b0",
+          "#fdd7dd"
+        ]
       },
       "forge-grey-800": {
         "role": "secondary",
         "displayName": "Forge Grey 800",
         "canonical": "#343a40",
-        "tonalRamp": ["#0d0f11", "#1a1e22", "#272c31", "#343a40", "#4b5563", "#6c757d", "#adb5bd", "#dee2e6"]
+        "tonalRamp": [
+          "#0d0f11",
+          "#1a1e22",
+          "#272c31",
+          "#343a40",
+          "#4b5563",
+          "#6c757d",
+          "#adb5bd",
+          "#dee2e6"
+        ]
+      },
+      "forge-grey-700": {
+        "role": "neutral",
+        "displayName": "Forge Grey 700",
+        "canonical": "#495057",
+        "tonalRamp": [
+          "#0f1214",
+          "#1c2226",
+          "#2b3238",
+          "#495057",
+          "#6a737b",
+          "#8f989f",
+          "#b9c0c5",
+          "#e2e6e9"
+        ]
+      },
+      "forge-grey-600": {
+        "role": "neutral",
+        "displayName": "Forge Grey 600",
+        "canonical": "#6c757d",
+        "tonalRamp": [
+          "#1a1d20",
+          "#2e3338",
+          "#454b51",
+          "#6c757d",
+          "#8b939a",
+          "#aab1b7",
+          "#cbd0d4",
+          "#e9ecee"
+        ]
+      },
+      "forge-grey-300": {
+        "role": "neutral",
+        "displayName": "Forge Grey 300",
+        "canonical": "#dee2e6",
+        "tonalRamp": [
+          "#3a3d40",
+          "#5c6064",
+          "#7f8489",
+          "#a3a8ad",
+          "#c0c5c9",
+          "#dee2e6",
+          "#eef0f2",
+          "#fbfcfc"
+        ]
+      },
+      "forge-grey-100": {
+        "role": "neutral",
+        "displayName": "Forge Grey 100",
+        "canonical": "#f8f9fa",
+        "tonalRamp": [
+          "#4a4b4c",
+          "#6e6f70",
+          "#929394",
+          "#b6b7b8",
+          "#d5d6d7",
+          "#f8f9fa",
+          "#fcfcfd",
+          "#ffffff"
+        ]
       },
       "chalk-white": {
         "role": "neutral",
         "displayName": "Chalk White",
         "canonical": "#ffffff",
-        "tonalRamp": ["#1a1a1a", "#3d3d3d", "#666666", "#8f8f8f", "#b8b8b8", "#d9d9d9", "#f0f0f0", "#ffffff"]
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#666666",
+          "#8f8f8f",
+          "#b8b8b8",
+          "#d9d9d9",
+          "#f0f0f0",
+          "#ffffff"
+        ]
+      },
+      "success-green": {
+        "role": "success",
+        "displayName": "Success Green",
+        "canonical": "#198754",
+        "tonalRamp": [
+          "#04291a",
+          "#0a4a2f",
+          "#106b44",
+          "#198754",
+          "#2aa86c",
+          "#4fc78f",
+          "#8fdcb7",
+          "#d4f2e3"
+        ]
+      },
+      "info-blue": {
+        "role": "info",
+        "displayName": "Info Blue",
+        "canonical": "#377cfb",
+        "tonalRamp": [
+          "#0a1f4a",
+          "#123a80",
+          "#1b55b6",
+          "#377cfb",
+          "#6a9dfc",
+          "#9cbefd",
+          "#c9dbfe",
+          "#eaf1ff"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Page and hero headlines." },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page and hero headlines."
+      },
       "headline": { "displayName": "Headline", "purpose": "Section headings." },
-      "title": { "displayName": "Title", "purpose": "Card and subsection titles." },
-      "body": { "displayName": "Body", "purpose": "Prose, forms, and UI copy." },
-      "label": { "displayName": "Label", "purpose": "Group headings and eyebrow labels." }
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and subsection titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, forms, and UI copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Group headings and eyebrow labels."
+      }
     },
     "shadows": [
-      { "name": "floating-menu", "value": "0 12px 32px rgba(0, 0, 0, 0.45)", "purpose": "Navigation dropdowns and overlays." },
-      { "name": "badge-rest", "value": "0 2px 8px rgba(0, 0, 0, 0.08)", "purpose": "Inline badges." }
+      {
+        "name": "floating-menu",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.45)",
+        "purpose": "Navigation dropdowns and overlays."
+      },
+      {
+        "name": "badge-rest",
+        "value": "0 2px 8px rgba(0, 0, 0, 0.08)",
+        "purpose": "Inline badges."
+      }
     ],
     "motion": [
-      { "name": "transition-fast", "value": "0.2s ease", "purpose": "Button background and field border transitions." },
-      { "name": "transition-base", "value": "0.3s ease", "purpose": "Link color and nav underline transitions." },
-      { "name": "nav-underline", "value": "0.3s forwards", "purpose": "Gold underline sliding in from the left on nav hover." }
+      {
+        "name": "transition-fast",
+        "value": "0.2s ease",
+        "purpose": "Button background and field border transitions."
+      },
+      {
+        "name": "transition-base",
+        "value": "0.3s ease",
+        "purpose": "Link color and nav underline transitions."
+      },
+      {
+        "name": "nav-underline",
+        "value": "0.3s forwards",
+        "purpose": "Gold underline sliding in from the left on nav hover."
+      }
     ],
     "breakpoints": [
       { "name": "xxs", "value": "320px" },
@@ -128,10 +304,26 @@
       "8px spacing grid, 1536px max container."
     ],
     "rules": [
-      { "name": "The Black-and-Gold Rule", "body": "Gold marks action and identity — primary buttons, the nav underline, links on dark. It is not a decorative wash; keep it to accents and primary actions.", "section": "colors" },
-      { "name": "The Signal Red Rule", "body": "Red means something is wrong or required. Never use it for emphasis, brand, or decoration.", "section": "colors" },
-      { "name": "The Oswald-For-Headings Rule", "body": "Headings are Oswald; body and UI are Noto Sans. Never set body copy in Oswald.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest. Shadows appear only on floating elements and in response to state.", "section": "elevation" }
+      {
+        "name": "The Black-and-Gold Rule",
+        "body": "Gold marks action and identity — primary buttons, the nav underline, links on dark. It is not a decorative wash; keep it to accents and primary actions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Red Rule",
+        "body": "Red means something is wrong or required. Never use it for emphasis, brand, or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Oswald-For-Headings Rule",
+        "body": "Headings are Oswald; body and UI are Noto Sans. Never set body copy in Oswald.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces are flat at rest. Shadows appear only on floating elements and in response to state.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do use Stadium Gold for primary actions and the nav underline.",
