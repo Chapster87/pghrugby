@@ -1,8 +1,13 @@
 import type { Metadata, ResolvingMetadata } from "next"
 import Link from "next/link"
 
+import Heading from "@components/typography/heading"
+import storefrontCatalog from "@/lib/checkout/storefront-catalog.json"
 import { executeQuery } from "@/lib/datocms/executeQuery"
 import { graphql } from "@/lib/datocms/graphql"
+
+import contentStyles from "@/styles/content.module.css"
+import s from "./styles.module.css"
 
 /**
  * Generate metadata for the page.
@@ -17,7 +22,7 @@ export async function generateMetadata(
   return {
     title: "Sitemap | Pittsburgh Forge Rugby Club",
     description:
-      "Welcome to the Pittsburgh Forge Rugby Club, where we celebrate the spirit of rugby in the Steel City. Join us for matches, events, and community engagement.",
+      "Browse every page on the Pittsburgh Forge Rugby Club site — club pages, storefront flows, and the latest news.",
     alternates: {
       canonical: url.toString(),
     },
@@ -27,29 +32,40 @@ export async function generateMetadata(
   } satisfies Metadata
 }
 
-const staticRoutes = [
+type SitemapLink = { href: string; label: string }
+
+type SitemapSection = {
+  id: string
+  title: string
+  links: SitemapLink[]
+  /** Column count on large screens; long titles read better at 2. */
+  columns?: 2 | 3
+}
+
+// Static, hand-written routes. `/matches/all` is the real matches index — the
+// old `/matches` entry 404'd.
+const staticRoutes: SitemapLink[] = [
   { href: "/", label: "Home" },
   { href: "/membership", label: "Membership" },
-  { href: "/cart", label: "Build your order" },
   { href: "/calendar", label: "Event Calendar" },
-  { href: "/contact", label: "Contact" },
-  { href: "/links", label: "Links" },
-  { href: "/matches", label: "Matches" },
+  { href: "/matches/all", label: "All Matches" },
   { href: "/mens-schedule", label: "Men's Schedule" },
   { href: "/womens-schedule", label: "Women's Schedule" },
   { href: "/mens-standings", label: "Men's Standings" },
   { href: "/womens-standings", label: "Women's Standings" },
+  { href: "/contact", label: "Contact" },
+  { href: "/links", label: "Links" },
+  { href: "/cart", label: "Build Your Order" },
   { href: "/styleguide", label: "Style Guide" },
 ]
 
-// Storefront flow pages — clean root URLs (the /product/* internals are
-// rewritten away and excluded from the sitemap; see next.config.js).
-const storefrontRoutes = [
-  { href: "/dues", label: "Season Dues" },
-  { href: "/golf-outing", label: "Golf Outing" },
-  { href: "/steel-city-7s", label: "Steel City 7s" },
-  { href: "/donate", label: "Donate" },
-]
+// Storefront flow pages — clean root URLs. Derived from the catalog so the
+// list stays complete as flows are added (the /product/* internals are
+// rewritten away; see next.config.js).
+const storefrontRoutes: SitemapLink[] = storefrontCatalog.flows.map((flow) => ({
+  href: `/${flow.slug}`,
+  label: flow.title,
+}))
 
 const allArticlesSlugs = graphql(`
   query SitemapArticlesQuery {
@@ -77,68 +93,107 @@ const allPagesSlugs = graphql(`
   }
 `)
 
-// Fetch all published article slugs from DatoCMS
-async function getAllBlogPosts() {
+/**
+ * Fetch all published articles from DatoCMS as sitemap links.
+ * @returns One `/post/{slug}` link per published article.
+ */
+async function getAllBlogPosts(): Promise<SitemapLink[]> {
   const { allArticles } = await executeQuery(allArticlesSlugs, {
     includeDrafts: false,
   })
-  return (allArticles ?? []).map((a) => ({ slug: a.slug, title: a.title }))
+  return (allArticles ?? []).flatMap((article) =>
+    article.slug
+      ? [
+          {
+            href: `/post/${article.slug}`,
+            label: article.title || article.slug,
+          },
+        ]
+      : []
+  )
 }
 
-// Fetch all published page slugs from DatoCMS
-async function getAllPages() {
+/**
+ * Fetch all published pages from DatoCMS as sitemap links.
+ * @returns One `/{slug}` link per published page.
+ */
+async function getAllPages(): Promise<SitemapLink[]> {
   const { allPages } = await executeQuery(allPagesSlugs, {
     includeDrafts: false,
   })
-  return (allPages ?? []).map((p) => ({ slug: p.slug, title: p.title }))
+  return (allPages ?? []).flatMap((page) =>
+    page.slug ? [{ href: `/${page.slug}`, label: page.title || page.slug }] : []
+  )
 }
 
 export default async function SiteMap() {
-  const blogPosts = await getAllBlogPosts()
-  const allPages = await getAllPages()
+  const [blogPosts, allPages] = await Promise.all([
+    getAllBlogPosts(),
+    getAllPages(),
+  ])
+
+  const allSections: SitemapSection[] = [
+    { id: "main-pages", title: "Main Pages", links: staticRoutes },
+    { id: "storefront", title: "Storefront", links: storefrontRoutes },
+    { id: "pages", title: "Pages", links: allPages, columns: 2 },
+    { id: "blog-posts", title: "Blog Posts", links: blogPosts, columns: 2 },
+  ]
+  const sections = allSections.filter((section) => section.links.length > 0)
 
   return (
-    <div className="py-12">
-      <h1 className="text-2xl font-bold mb-4">Sitemap</h1>
-      <ul className="space-y-2">
-        {staticRoutes.map((route) => (
-          <li key={route.href}>
-            <Link href={route.href}>{route.label}</Link>
-          </li>
-        ))}
-        <li>
-          <span className="font-semibold">Storefront:</span>
-          <ul className="ml-4 list-disc">
-            {storefrontRoutes.map((route) => (
-              <li key={route.href}>
-                <Link href={route.href}>{route.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </li>
-        <li>
-          <span className="font-semibold">Blog Posts:</span>
-          <ul className="ml-4 list-disc">
-            {blogPosts.map((post: any) => (
-              <li key={post.slug}>
-                <Link href={`/post/${post.slug}`}>
-                  {post.title || post.slug}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </li>
-        <li>
-          <span className="font-semibold">Pages:</span>
-          <ul className="ml-4 list-disc">
-            {allPages.map((page: any) => (
-              <li key={page.slug}>
-                <Link href={`/${page.slug}`}>{page.title || page.slug}</Link>
-              </li>
-            ))}
-          </ul>
-        </li>
-      </ul>
+    <div className={contentStyles.main}>
+      <div className={`${contentStyles.contentBlock} ${s.page}`}>
+        <header className={s.header}>
+          <Heading level="h1" className={s.title}>
+            Sitemap
+          </Heading>
+          <p className={s.intro}>
+            Every page on the Pittsburgh Forge Rugby Club site, grouped for
+            quick navigation.
+          </p>
+        </header>
+
+        <nav className={s.jumpNav} aria-label="Jump to a section">
+          {sections.map((section) => (
+            <a key={section.id} href={`#${section.id}`} className={s.jumpLink}>
+              {section.title}
+            </a>
+          ))}
+        </nav>
+
+        <div className={s.sections}>
+          {sections.map((section) => (
+            <section
+              key={section.id}
+              id={section.id}
+              className={s.section}
+              aria-labelledby={`${section.id}-heading`}
+            >
+              <div className={s.sectionHeader}>
+                <h2 id={`${section.id}-heading`} className={s.sectionTitle}>
+                  {section.title}
+                </h2>
+                <span className={s.count}>{section.links.length}</span>
+              </div>
+              <ul
+                className={
+                  section.columns === 2
+                    ? `${s.linkList} ${s.linkListTwo}`
+                    : s.linkList
+                }
+              >
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={s.link}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

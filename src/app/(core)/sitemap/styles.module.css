@@ -1,0 +1,135 @@
+.page {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 32px 20px 40px;
+
+  @media (--viewport-md-up) {
+    padding: 48px 48px 56px;
+  }
+}
+
+.header {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.title {
+  margin-bottom: 12px;
+}
+
+.intro {
+  max-width: 65ch;
+  color: var(--color-grey-700);
+  line-height: 1.6;
+}
+
+.jumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 24px 0 40px;
+}
+
+.jumpLink {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-grey-700);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--color-grey-900);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.sections {
+  display: grid;
+  gap: 40px;
+}
+
+.section {
+  /* Clear the sticky site header when a jump link lands here. */
+  scroll-margin-top: 96px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-grey-300);
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.count {
+  margin-left: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-grey-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+
+  @media (--viewport-sm-up) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (--viewport-lg-up) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Long titles (blog posts) read better in two wider columns. */
+.linkListTwo {
+  @media (--viewport-lg-up) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: var(--color-grey-900);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--color-grey-100);
+    color: var(--color-grey-900);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
