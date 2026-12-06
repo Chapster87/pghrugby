@@ -82,6 +82,16 @@ function getRedirects(catalog) {
       permanent: true,
     },
     {
+      source: "/shop",
+      destination: "/merchandise",
+      permanent: true,
+    },
+    {
+      source: "/sitemap.html",
+      destination: "/sitemap",
+      permanent: true,
+    },
+    {
       source: "/social-links",
       destination: "/links",
       permanent: true,

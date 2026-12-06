@@ -1,13 +1,107 @@
-/* `/cart` is an alias route: it opens the minicart flyout and holds no cart
-   building UI, so it only needs enough shell to not look broken behind it. */
+/* The full `/cart` page. The inner wrapper is the shared `contentBlock` from
+   `styles/content.module.css` — the same white rounded panel pages and posts
+   use — because the cart's components (cards, summary) are built for a white
+   sheet and need dark text on white, not the site's dark `body`. This module
+   only provides the page's width and padding. */
 
-.cartPage {
-  max-width: 720px;
-  padding: 48px 24px;
+.page {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-.intro {
-  margin: 8px 0 0;
-  font-size: 1.05rem;
-  opacity: 0.85;
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.count {
+  font-size: 0.95rem;
+  color: var(--color-grey-600);
+}
+
+/* Cards and summary side by side on desktop, stacked on mobile. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+
+  @media (--viewport-md-up) {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 32px;
+  }
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary {
+  padding: 20px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: 12px;
+  background-color: var(--color-grey-100);
+
+  @media (--viewport-md-up) {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 44ch;
+  padding: 32px 24px;
+  border: 1px dashed var(--color-grey-400);
+  border-radius: 12px;
+  background-color: var(--color-grey-100);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-grey-600);
+}
+
+/* A link styled like the secondary button, so "Keep browsing" stays a real
+   link (middle-click, open in new tab) rather than a router push. */
+.browse {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: 1px solid var(--color-grey-400);
+  border-radius: 4px;
+  color: var(--color-grey-900);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--color-grey-200);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* The inline edit panel replaces the whole cart, centred at form width. */
+.editWrap {
+  max-width: 640px;
+  margin: 0 auto;
 }

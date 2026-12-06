@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T03:45:36.424Z",
+  "updatedAt": "2026-12-06T15:12:09.028Z",
   "rows": {
     "new:datocms:page:womens-club": {
       "status": "todo"
     },
     "new:datocms:page:about": {
-      "status": "todo"
+      "status": "done"
     },
     "new:static:/contact": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:datocms:page:home": {
       "status": "done"
@@ -27,7 +27,7 @@
       "status": "done"
     },
     "new:datocms:page:brendel-scholarship": {
-      "status": "todo"
+      "status": "done"
     },
     "new:datocms:page:player": {
       "status": "todo"
@@ -279,10 +279,10 @@
       "status": "done"
     },
     "new:static:/": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:static:/cart": {
-      "status": "todo"
+      "status": "done"
     },
     "new:static:/links": {
       "status": "done"
@@ -291,13 +291,13 @@
       "status": "done"
     },
     "new:static:/sitemap": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:static:/styleguide": {
       "status": "done"
     },
     "new:static:/checkout": {
-      "status": "todo"
+      "status": "attention-needed"
     },
     "new:static:/checkout/success": {
       "status": "done"
@@ -333,7 +333,7 @@
       "status": "done"
     },
     "wp:page:/merchandise": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/minutes": {
       "status": "done",
@@ -356,7 +356,7 @@
       "status": "todo"
     },
     "wp:page:/brendel-scholarship": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/thank-you-donation": {
       "status": "done",
@@ -393,20 +393,21 @@
       "decision": "new-page"
     },
     "wp:page:/checkout": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/cart": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/shop": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:page:/club-bylaws": {
       "status": "done",
       "decision": "new-page"
     },
     "wp:page:/sponsors": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/mens-club": {
       "status": "todo"
@@ -415,7 +416,7 @@
       "status": "todo"
     },
     "wp:page:/": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/blog": {
       "status": "todo"
@@ -424,10 +425,10 @@
       "status": "done"
     },
     "wp:page:/contact": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/about": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:post:/blog/2026/06/29/seeking-coaches": {
       "status": "done"
