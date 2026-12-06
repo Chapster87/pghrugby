@@ -164,6 +164,7 @@ export default function AuditTable({
   const [hideCompleted, setHideCompleted] = useState(
     () => searchParams.get("hide") === "1"
   )
+  const [selected, setSelected] = useState<Set<string>>(() => new Set())
 
   useEffect(() => {
     const params = new URLSearchParams()
@@ -236,14 +237,14 @@ export default function AuditTable({
   )
 
   const persist = async (
-    id: string,
+    ids: string[],
     patch: { status?: Status; decision?: Decision }
   ) => {
     try {
       const res = await fetch("/api/audit/status", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, ...patch }),
+        body: JSON.stringify({ ids, ...patch }),
       })
       if (!res.ok) {
         console.error("Failed to persist audit status", await res.text())
@@ -257,14 +258,14 @@ export default function AuditTable({
     setRows((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status: value } : r))
     )
-    void persist(id, { status: value })
+    void persist([id], { status: value })
   }
 
   const setRowDecision = (id: string, value: Decision) => {
     setRows((prev) =>
       prev.map((r) => (r.id === id ? { ...r, decision: value } : r))
     )
-    void persist(id, { decision: value })
+    void persist([id], { decision: value })
   }
 
   const mateFor = (row: WorkbenchRow): string | undefined => {
@@ -273,6 +274,56 @@ export default function AuditTable({
       (r) => r.id !== row.id && r.side !== row.side && resolvedUrl(r) === key
     )
     return mate?.url
+  }
+
+  // Selection is keyed by row id, so it survives filtering and re-sorting. The
+  // header checkbox only ever acts on the rows currently visible.
+  const visibleIds = useMemo(() => sorted.map((r) => r.id), [sorted])
+  const allVisibleSelected =
+    visibleIds.length > 0 && visibleIds.every((id) => selected.has(id))
+  const someVisibleSelected = visibleIds.some((id) => selected.has(id))
+
+  const toggleRow = (id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  const toggleAllVisible = () => {
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (allVisibleSelected) visibleIds.forEach((id) => next.delete(id))
+      else visibleIds.forEach((id) => next.add(id))
+      return next
+    })
+  }
+
+  const clearSelection = () => setSelected(new Set())
+
+  // Decisions only apply to WordPress rows, so batch-applying one skips any
+  // new-site rows caught in the selection.
+  const selectedWordpressIds = rows
+    .filter((r) => selected.has(r.id) && r.side === "wordpress")
+    .map((r) => r.id)
+
+  const applyStatusToSelection = (value: Status) => {
+    setRows((prev) =>
+      prev.map((r) => (selected.has(r.id) ? { ...r, status: value } : r))
+    )
+    void persist([...selected], { status: value })
+  }
+
+  const applyDecisionToSelection = (value: Decision) => {
+    if (selectedWordpressIds.length === 0) return
+    setRows((prev) =>
+      prev.map((r) =>
+        selectedWordpressIds.includes(r.id) ? { ...r, decision: value } : r
+      )
+    )
+    void persist(selectedWordpressIds, { decision: value })
   }
 
   return (
@@ -360,10 +411,81 @@ export default function AuditTable({
         </label>
       </div>
 
+      {selected.size > 0 && (
+        <div className={s.selectionBar}>
+          <span className={s.selectionCount}>
+            {selected.size} selected
+          </span>
+          <label className={s.batchLabel}>
+            Status
+            <select
+              className={s.select}
+              value=""
+              onChange={(e) => {
+                if (e.target.value) {
+                  applyStatusToSelection(e.target.value as Status)
+                }
+              }}
+            >
+              <option value="">Set status…</option>
+              {STATUSES.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className={s.batchLabel}>
+            Decision
+            <select
+              className={s.select}
+              value=""
+              disabled={selectedWordpressIds.length === 0}
+              onChange={(e) => {
+                if (e.target.value) {
+                  applyDecisionToSelection(e.target.value as Decision)
+                }
+              }}
+            >
+              <option value="">
+                {selectedWordpressIds.length === 0
+                  ? "No WordPress rows"
+                  : "Set decision…"}
+              </option>
+              {DECISIONS.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            className={s.clearButton}
+            onClick={clearSelection}
+          >
+            Clear
+          </button>
+        </div>
+      )}
+
       <div className={s.tableWrap}>
         <table className={s.table}>
           <thead>
             <tr>
+              <th className={s.checkCell}>
+                <input
+                  type="checkbox"
+                  aria-label="Select all visible rows"
+                  ref={(el) => {
+                    if (el) {
+                      el.indeterminate = someVisibleSelected && !allVisibleSelected
+                    }
+                  }}
+                  checked={allVisibleSelected}
+                  onChange={toggleAllVisible}
+                />
+              </th>
               <th>Source</th>
               <th>Side</th>
               <th>Stack</th>
@@ -384,9 +506,18 @@ export default function AuditTable({
                   key={row.id}
                   className={clsx(
                     statusClass(row.status),
-                    isGroupEnd && s.groupEnd
+                    isGroupEnd && s.groupEnd,
+                    selected.has(row.id) && s.rowSelected
                   )}
                 >
+                  <td className={s.checkCell}>
+                    <input
+                      type="checkbox"
+                      aria-label={`Select ${row.url}`}
+                      checked={selected.has(row.id)}
+                      onChange={() => toggleRow(row.id)}
+                    />
+                  </td>
                   <td>
                     <span
                       className={clsx(s.sourceBadge, sourceClass(row.source))}

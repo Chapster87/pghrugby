@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T04:24:39.766Z",
+  "generatedAt": "2026-12-06T03:40:29.057Z",
   "sources": {
-    "datocms": 93,
+    "datocms": 88,
     "forgecms": 6,
     "nextjs": 9,
-    "wordpress": 431
+    "wordpress": 432
   },
   "redirects": [
     {
@@ -183,8 +183,23 @@
       "permanent": true
     },
     {
+      "source": "/blog/event",
+      "destination": "/calendar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/event/:path*",
+      "destination": "/calendar",
+      "permanent": true
+    },
+    {
       "source": "/club-donation",
       "destination": "/donate",
+      "permanent": true
+    },
+    {
+      "source": "/events",
+      "destination": "/calendar",
       "permanent": true
     },
     {
@@ -193,13 +208,13 @@
       "permanent": true
     },
     {
-      "source": "/mens-schedule/womens-schedules-archive",
-      "destination": "/mens-schedules-archive",
+      "source": "/mens-schedule/mens-schedules-archive",
+      "destination": "/schedule?league=mens",
       "permanent": true
     },
     {
       "source": "/mens-standings/mens-standings-archive",
-      "destination": "/mens-schedules-archive",
+      "destination": "/standings?league=midwest-mens-rugby",
       "permanent": true
     },
     {
@@ -214,49 +229,16 @@
     },
     {
       "source": "/womens-schedule/womens-schedules-archive",
-      "destination": "/womens-schedules-archive",
+      "destination": "/schedule?league=womens",
       "permanent": true
     },
     {
       "source": "/womens-standings/womens-standing-archive",
-      "destination": "/womens-standings-archive",
+      "destination": "/standings?league=midwest-womens-rugby",
       "permanent": true
     }
   ],
   "rows": [
-    {
-      "id": "new:datocms:page:mens-standings-archive",
-      "side": "new",
-      "source": "datocms",
-      "type": "page",
-      "url": "/mens-standings-archive",
-      "title": "Men's Standings - Archive",
-      "recordId": "FKY3pQqqQhO3Mg5G7DE18g",
-      "mateId": "wp:page:/mens-standings/mens-standings-archive",
-      "mateUrl": "/mens-standings/mens-standings-archive"
-    },
-    {
-      "id": "new:datocms:page:mens-schedules-archive",
-      "side": "new",
-      "source": "datocms",
-      "type": "page",
-      "url": "/mens-schedules-archive",
-      "title": "Men's Schedules - Archive",
-      "recordId": "eb9L_qcZTuiQb1Ns1AndPw",
-      "mateId": "wp:page:/mens-schedule/mens-schedules-archive",
-      "mateUrl": "/mens-schedule/mens-schedules-archive"
-    },
-    {
-      "id": "new:datocms:page:womens-standings-archive",
-      "side": "new",
-      "source": "datocms",
-      "type": "page",
-      "url": "/womens-standings-archive",
-      "title": "Women’s Standings – Archive",
-      "recordId": "cObUc_rKTReDevezYefLAw",
-      "mateId": "wp:page:/womens-standings/womens-standing-archive",
-      "mateUrl": "/womens-standings/womens-standing-archive"
-    },
     {
       "id": "new:datocms:page:brendel-scholarship",
       "side": "new",
@@ -407,17 +389,6 @@
       "recordId": "Md35BFiGRTuCUjQnVH-GLw",
       "mateId": "wp:page:/inclusivity",
       "mateUrl": "/inclusivity"
-    },
-    {
-      "id": "new:datocms:page:womens-schedules-archive",
-      "side": "new",
-      "source": "datocms",
-      "type": "page",
-      "url": "/womens-schedules-archive",
-      "title": "Women’s Schedules – Archive",
-      "recordId": "Bx3OuBsRR92MnaSMESUddA",
-      "mateId": "wp:page:/womens-schedule/womens-schedules-archive",
-      "mateUrl": "/womens-schedule/womens-schedules-archive"
     },
     {
       "id": "new:datocms:page:style-guide",
@@ -1111,17 +1082,6 @@
       "mateUrl": "/blog/2023/02/21/forge-men-announce-u23-academy-programming-for-spring-2023"
     },
     {
-      "id": "new:datocms:post:pittsburgh-forge-looking-to-hire-assistant-coaches",
-      "side": "new",
-      "source": "datocms",
-      "type": "post",
-      "url": "/post/pittsburgh-forge-looking-to-hire-assistant-coaches",
-      "title": "Pittsburgh Forge Looking to Hire Assistant Coaches",
-      "recordId": "Zq0Dz0sxTqG8IaNdpgd1QQ",
-      "mateId": "wp:post:/blog/2023/07/03/pittsburgh-forge-looking-to-hire-assistant-coaches",
-      "mateUrl": "/blog/2023/07/03/pittsburgh-forge-looking-to-hire-assistant-coaches"
-    },
-    {
       "id": "new:datocms:post:pittsburgh-forge-rugby-announces-seth-erwin-as-mens-7s-rugby-coach",
       "side": "new",
       "source": "datocms",
@@ -1139,9 +1099,7 @@
       "type": "post",
       "url": "/post/seeking-coaches",
       "title": "Seeking Assistant Coaches for Men’s and Women’s Rugby Teams",
-      "recordId": "fU_w0uEzRSKvSdfoiuUtzg",
-      "mateId": "wp:post:/blog/2026/06/29/seeking-coaches",
-      "mateUrl": "/blog/2026/06/29/seeking-coaches"
+      "recordId": "fU_w0uEzRSKvSdfoiuUtzg"
     },
     {
       "id": "new:datocms:post:pittsburgh-forge-partners-with-blackwell-law-firm",
@@ -1411,9 +1369,7 @@
       "title": "Women’s Schedules – Archive",
       "wpId": 5407,
       "decision": "redirect",
-      "target": "/womens-schedules-archive",
-      "mateId": "new:datocms:page:womens-schedules-archive",
-      "mateUrl": "/womens-schedules-archive"
+      "target": "/womens-schedules-archive"
     },
     {
       "id": "wp:page:/inclusivity",
@@ -1437,9 +1393,7 @@
       "title": "Men’s Schedules – Archive",
       "wpId": 5119,
       "decision": "redirect",
-      "target": "/mens-schedules-archive",
-      "mateId": "new:datocms:page:mens-schedules-archive",
-      "mateUrl": "/mens-schedules-archive"
+      "target": "/mens-schedules-archive"
     },
     {
       "id": "wp:page:/merchandise",
@@ -1473,9 +1427,7 @@
       "title": "Women’s Standings – Archive",
       "wpId": 4072,
       "decision": "redirect",
-      "target": "/womens-standings-archive",
-      "mateId": "new:datocms:page:womens-standings-archive",
-      "mateUrl": "/womens-standings-archive"
+      "target": "/womens-standings-archive"
     },
     {
       "id": "wp:page:/mens-standings/mens-standings-archive",
@@ -1486,9 +1438,7 @@
       "title": "Men’s Standings – Archive",
       "wpId": 4058,
       "decision": "redirect",
-      "target": "/mens-standings-archive",
-      "mateId": "new:datocms:page:mens-standings-archive",
-      "mateUrl": "/mens-standings-archive"
+      "target": "/mens-standings-archive"
     },
     {
       "id": "wp:page:/player/womens-player",
@@ -1814,17 +1764,24 @@
       "mateUrl": "/about"
     },
     {
-      "id": "wp:post:/blog/2026/06/29/seeking-coaches",
+      "id": "wp:post:/blog/2026/12/03/pittsburgh-forge-seeking-womens-head-coach",
       "side": "wordpress",
       "source": "wordpress",
       "type": "post",
-      "url": "/blog/2026/06/29/seeking-coaches",
-      "title": "Seeking Assistant Coaches for Men’s and Women’s Rugby Teams",
-      "wpId": 5481,
-      "decision": "redirect",
-      "target": "/post/seeking-coaches",
-      "mateId": "new:datocms:post:seeking-coaches",
-      "mateUrl": "/post/seeking-coaches"
+      "url": "/blog/2026/12/03/pittsburgh-forge-seeking-womens-head-coach",
+      "title": "Pittsburgh Forge Seeking Women’s Head Coach",
+      "wpId": 6514,
+      "decision": "undecided"
+    },
+    {
+      "id": "wp:post:/blog/2026/12/03/pittsburgh-forge-seeking-mens-head-coach",
+      "side": "wordpress",
+      "source": "wordpress",
+      "type": "post",
+      "url": "/blog/2026/12/03/pittsburgh-forge-seeking-mens-head-coach",
+      "title": "Pittsburgh Forge Seeking Men’s Head Coach",
+      "wpId": 6512,
+      "decision": "undecided"
     },
     {
       "id": "wp:post:/blog/2026/05/14/forge-rugby-announces-2026-scholarship-winners",
@@ -1925,10 +1882,7 @@
       "url": "/blog/2023/07/03/pittsburgh-forge-looking-to-hire-assistant-coaches",
       "title": "Pittsburgh Forge Looking to Hire Assistant Coaches",
       "wpId": 4429,
-      "decision": "redirect",
-      "target": "/post/pittsburgh-forge-looking-to-hire-assistant-coaches",
-      "mateId": "new:datocms:post:pittsburgh-forge-looking-to-hire-assistant-coaches",
-      "mateUrl": "/post/pittsburgh-forge-looking-to-hire-assistant-coaches"
+      "decision": "undecided"
     },
     {
       "id": "wp:post:/blog/2023/05/14/forge-rugby-announces-2023-scholarship-winners",

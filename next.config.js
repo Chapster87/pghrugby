@@ -23,7 +23,7 @@ const siteNoindex = process.env.SITE_NOINDEX === "true"
 //   /golf-outing-sponsorship                            (PDP clean URL)
 //   /product/*                                         (internal storefront route)
 //   /cart · /checkout · /checkout/success · /membership · /calendar · /contact
-//   /links · /matches/* · /sitemap · /styleguide        (static routes)
+//   /links · /matches/* · /sitemap · /styleguide · /schedule · /standings  (static routes)
 //   /workbench/*                                        (dev-only; 404s in production)
 const storefrontCatalog = require("./src/lib/checkout/storefront-catalog.json")
 

@@ -77,6 +77,49 @@
   cursor: pointer;
 }
 
+.selectionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--color-blue);
+  border-radius: 8px;
+  background: #eff6ff;
+}
+
+.selectionCount {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--proto-text);
+}
+
+.batchLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--proto-text);
+}
+
+.clearButton {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--proto-border);
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--proto-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.clearButton:hover,
+.clearButton:focus-visible {
+  background: var(--proto-surface-2);
+}
+
 .tableWrap {
   overflow: auto;
   border: 1px solid var(--proto-border);
@@ -105,6 +148,22 @@
   background: var(--proto-surface);
   font-weight: 600;
   color: var(--color-grey-800);
+}
+
+.checkCell {
+  width: 32px;
+  padding-left: 8px;
+  padding-right: 8px;
+  text-align: center;
+}
+
+.checkCell input {
+  cursor: pointer;
+}
+
+/* Accent stripe over the status tint, so a selected row reads at a glance. */
+.rowSelected td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-blue);
 }
 
 .table tbody tr:hover {
