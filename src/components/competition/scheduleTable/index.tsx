@@ -76,80 +76,92 @@ export default async function ScheduleTable({
           </tr>
         </thead>
         <tbody>
-          {formattedSchedule.map((match) => (
-            <tr key={match.id}>
-              <td className={clsx(s.date, s.alignCenter)}>
-                {new Date(match.eventDateTime).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </td>
-              <td className={clsx(s.homeTeam, s.alignRight)}>
-                <div className={s.homeTeamContent}>
-                  {match.homeTeam}
+          {formattedSchedule.map((match) => {
+            // The club's ForgeCMS team names are side-specific ("Pittsburgh
+            // Forge D3 Men", "Pittsburgh Forge Women D1", …), so match the
+            // prefix rather than an exact "Pittsburgh Forge" string. Without
+            // this, every name that wasn't the bare string fell through to a
+            // mislabelled, unstyled "Draw".
+            const forgeIsHome = match.homeTeam.startsWith("Pittsburgh Forge")
+            const forgeIsAway = match.awayTeam.startsWith("Pittsburgh Forge")
+            const hasScore =
+              match.homeTeamScore !== 0 || match.awayTeamScore !== 0
+            const forgeScore = forgeIsHome
+              ? match.homeTeamScore
+              : forgeIsAway
+              ? match.awayTeamScore
+              : null
+            const oppositionScore = forgeIsHome
+              ? match.awayTeamScore
+              : forgeIsAway
+              ? match.homeTeamScore
+              : null
+            const result =
+              !hasScore || forgeScore === null || oppositionScore === null
+                ? null
+                : forgeScore > oppositionScore
+                ? "Win"
+                : forgeScore < oppositionScore
+                ? "Loss"
+                : "Draw"
 
-                  {match.homeTeamLogo && (
-                    <Image
-                      src={match.homeTeamLogo}
-                      alt={`${match.homeTeam} logo`}
-                      width={26}
-                      height={26}
-                      style={{ marginRight: "8px" }}
-                    />
-                  )}
-                </div>
-              </td>
-              <td className={clsx(s.results, s.alignCenter)}>
-                {match.homeTeamScore || match.awayTeamScore ? (
-                  <span
-                    className={clsx({
-                      [s.win]:
-                        (match.homeTeam === "Pittsburgh Forge" &&
-                          match.homeTeamScore > match.awayTeamScore) ||
-                        (match.awayTeam === "Pittsburgh Forge" &&
-                          match.awayTeamScore > match.homeTeamScore),
-                      [s.loss]:
-                        (match.homeTeam === "Pittsburgh Forge" &&
-                          match.homeTeamScore < match.awayTeamScore) ||
-                        (match.awayTeam === "Pittsburgh Forge" &&
-                          match.awayTeamScore < match.homeTeamScore),
-                      [s.draw]: match.homeTeamScore === match.awayTeamScore,
-                    })}
-                  >
-                    {(match.homeTeam === "Pittsburgh Forge" &&
-                      match.homeTeamScore > match.awayTeamScore) ||
-                    (match.awayTeam === "Pittsburgh Forge" &&
-                      match.awayTeamScore > match.homeTeamScore)
-                      ? "Win"
-                      : (match.homeTeam === "Pittsburgh Forge" &&
-                          match.homeTeamScore < match.awayTeamScore) ||
-                        (match.awayTeam === "Pittsburgh Forge" &&
-                          match.awayTeamScore < match.homeTeamScore)
-                      ? "Loss"
-                      : "Draw"}
-                  </span>
-                ) : null}
-                {match.homeTeamScore || match.awayTeamScore
-                  ? `${match.homeTeamScore} - ${match.awayTeamScore}`
-                  : "-"}
-              </td>
-              <td className={`${s.awayTeam}`}>
-                <div className={`${s.awayTeamContent}`}>
-                  {match.awayTeamLogo && (
-                    <Image
-                      src={match.awayTeamLogo}
-                      alt={`${match.awayTeam} logo`}
-                      width={26}
-                      height={26}
-                      style={{ marginRight: "8px" }}
-                    />
-                  )}
-                  {match.awayTeam}
-                </div>
-              </td>
-            </tr>
-          ))}
+            return (
+              <tr key={match.id}>
+                <td className={clsx(s.date, s.alignCenter)}>
+                  {new Date(match.eventDateTime).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </td>
+                <td className={clsx(s.homeTeam, s.alignRight)}>
+                  <div className={s.homeTeamContent}>
+                    {match.homeTeam}
+
+                    {match.homeTeamLogo && (
+                      <Image
+                        src={match.homeTeamLogo}
+                        alt={`${match.homeTeam} logo`}
+                        width={26}
+                        height={26}
+                        style={{ marginRight: "8px" }}
+                      />
+                    )}
+                  </div>
+                </td>
+                <td className={clsx(s.results, s.alignCenter)}>
+                  {result ? (
+                    <span
+                      className={clsx({
+                        [s.win]: result === "Win",
+                        [s.loss]: result === "Loss",
+                        [s.draw]: result === "Draw",
+                      })}
+                    >
+                      {result}
+                    </span>
+                  ) : null}
+                  {hasScore
+                    ? `${match.homeTeamScore} - ${match.awayTeamScore}`
+                    : "-"}
+                </td>
+                <td className={`${s.awayTeam}`}>
+                  <div className={`${s.awayTeamContent}`}>
+                    {match.awayTeamLogo && (
+                      <Image
+                        src={match.awayTeamLogo}
+                        alt={`${match.awayTeam} logo`}
+                        width={26}
+                        height={26}
+                        style={{ marginRight: "8px" }}
+                      />
+                    )}
+                    {match.awayTeam}
+                  </div>
+                </td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>

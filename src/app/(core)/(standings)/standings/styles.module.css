@@ -1,0 +1,61 @@
+.standingsMain {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+/* Each field is sized to fit its slot in the row; the shared `Select` trigger
+   then fills it (its own `max-width` only matters on wide form layouts). */
+.field {
+  display: flex;
+  flex: 0 1 200px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* The league names ("Midwest Men's Rugby") are the longest, so give this one
+   more room to keep the trigger text on a single line. */
+.leagueField {
+  flex: 0 1 260px;
+}
+
+/* The year multi-select needs room to lay its checkboxes out in a row. */
+.yearField {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.yearGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 40px;
+}
+
+.yearOption {
+  font-size: 0.875rem;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 16px;
+  border: 1px dashed var(--color-grey-400);
+  border-radius: 8px;
+  color: var(--color-grey-700);
+  text-align: center;
+}

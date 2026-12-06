@@ -11,6 +11,8 @@
 //   3. `/blog/{yyyy}/{mm}/{dd}/{slug}` -> `/post/{slug}` — legacy WordPress post
 //      URLs. The date segments were a WordPress artifact; the new post slug is
 //      unique, so the date is dropped.
+//   4. `/events` and `/blog/event/*` -> `/calendar` — legacy WordPress event
+//      pages now live on the Google-backed calendar.
 //
 // Every other `/product/*` falls through to the storefront route and 404s
 // (no page).
@@ -39,9 +41,29 @@ function getRedirects(catalog) {
       destination: "/post/:slug",
       permanent: true,
     },
+    // Legacy WordPress event pages (`/blog/event/{date}/{slug}`) now live on
+    // the Google-backed calendar. Both the root `/events` and every event post
+    // collapse to the single `/calendar` page. Note the path segment is the
+    // singular `event`, matching the exported WordPress URLs.
+
+    {
+      source: "/blog/event",
+      destination: "/calendar",
+      permanent: true,
+    },
+    {
+      source: "/blog/event/:path*",
+      destination: "/calendar",
+      permanent: true,
+    },
     {
       source: "/club-donation",
       destination: "/donate",
+      permanent: true,
+    },
+    {
+      source: "/events",
+      destination: "/calendar",
       permanent: true,
     },
     {
@@ -51,12 +73,12 @@ function getRedirects(catalog) {
     },
     {
       source: "/mens-schedule/mens-schedules-archive",
-      destination: "/mens-schedules-archive",
+      destination: "/schedule?league=mens",
       permanent: true,
     },
     {
       source: "/mens-standings/mens-standings-archive",
-      destination: "/mens-standings-archive",
+      destination: "/standings?league=midwest-mens-rugby",
       permanent: true,
     },
     {
@@ -71,12 +93,12 @@ function getRedirects(catalog) {
     },
     {
       source: "/womens-schedule/womens-schedules-archive",
-      destination: "/womens-schedules-archive",
+      destination: "/schedule?league=womens",
       permanent: true,
     },
     {
       source: "/womens-standings/womens-standing-archive",
-      destination: "/womens-standings-archive",
+      destination: "/standings?league=midwest-womens-rugby",
       permanent: true,
     },
   ]

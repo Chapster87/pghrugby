@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T04:47:58.142Z",
+  "updatedAt": "2026-12-06T03:45:36.424Z",
   "rows": {
     "new:datocms:page:womens-club": {
       "status": "todo"
@@ -45,7 +45,7 @@
       "status": "todo"
     },
     "new:datocms:page:inclusivity": {
-      "status": "todo"
+      "status": "done"
     },
     "new:datocms:page:womens-schedules-archive": {
       "status": "attention-needed"
@@ -288,7 +288,7 @@
       "status": "done"
     },
     "new:static:/membership": {
-      "status": "todo"
+      "status": "done"
     },
     "new:static:/sitemap": {
       "status": "todo"
@@ -327,7 +327,7 @@
       "status": "done"
     },
     "wp:page:/inclusivity": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/mens-schedule/mens-schedules-archive": {
       "status": "done"
@@ -421,7 +421,7 @@
       "status": "todo"
     },
     "wp:page:/membership": {
-      "status": "todo"
+      "status": "done"
     },
     "wp:page:/contact": {
       "status": "todo"
@@ -778,439 +778,584 @@
       "decision": "redirect"
     },
     "wp:event:/blog/event/2025/11/15/forge-women-d1-vs-chicago-north-shore": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/11/08/forge-women-d1-vs-metropolis-valkyries-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/25/forge-men-d1-vs-detroit-tradesmen-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/25/buffalo-rugby-club-vs-forge-women-d2-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/18/indianapolis-impalas-d1-vs-forge-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/18/grand-rapids-growlers-vs-forge-women-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/18/cincinnati-kelts-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/11/forge-men-d3-vs-canton-rugby-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/11/forge-men-d1-vs-cincinnati-wolfhounds-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/11/forge-women-d1-vs-columbus-womens-rugby-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/11/akron-rfc-vs-forge-women-d2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/04/forge-men-d4-vs-columbus-coyotes": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/04/forge-men-d3-vs-greensburg-rfc-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/04/forge-women-d1-vs-detroit-rfc-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/10/04/forge-women-d2-vs-cleveland-iron-maidens": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/27/chicago-griffins-vs-forge-men-d1-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/27/marysville-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/27/columbus-womens-rugby-vs-forge-women-d1-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/27/columbus-womens-rugby-vs-forge-women-d2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/20/detroit-tradesmen-vs-forge-men-d1-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/20/cleveland-rovers-vs-forge-men-d3-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/13/cincinnati-wolfhounds-vs-forge-men-d1-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/13/erie-rugby-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/13/forge-women-d1-vs-cincinnati-kelts-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/13/forge-women-d2-vs-dayton-area-rc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/06/forge-men-d1-vs-indianapolis-impalas-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/06/forge-men-d4-vs-south-pittsburgh-hooligans-rfc-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/06/forge-men-d3-vs-cleveland-crusaders-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/09/06/forge-women-d1-vs-growlers": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/08/30/pittsburgh-harlequins-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/08/30/detroit-rfc-vs-forge-women-d1-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/08/23/forge-men-d1-vs-chicago-griffins-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/08/23/forge-men-d4-vs-findlay-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2025/08/23/cincinnati-kelts-vs-forge-women-d1-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/11/02/forge-women-d1-vs-metropolis-valkyries": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/26/st-louis-bombers-vs-forge-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/19/forge-women-d1-vs-cincinnati-kelts-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/12/chicago-griffins-vs-forge-men-d1-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/12/canton-rugby-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/12/columbus-womens-rugby-vs-forge-women-d1-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/12/buffalo-rugby-club-vs-forge-women-d2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/05/forge-men-d4-vs-columbus-castaways": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/05/forge-men-d1-vs-detroit-tradesmen-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/10/05/forge-women-d1-vs-detroit-rfc-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/28/ypsilanti-rugby-club-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/28/forge-men-d3-vs-presque-isle-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/28/south-buffalo-rugby-vs-forge-women-d2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/28/cincinnati-wolfhounds-vs-forge-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/28/cincinnati-kelts-vs-forge-women-d1-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/21/forge-men-d1-vs-chicago-griffins-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/21/forge-men-d3-vs-cleveland-rovers": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/21/forge-women-d2-vs-uticuse-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/14/detroit-tradesmen-vs-forge-men-d1-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/14/forge-women-d2-vs-north-buffalo": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/14/greensburg-rfc-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/14/forge-women-d1-vs-columbus-womens-rugby-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/07/forge-men-d1-vs-cincinnati-wolfhounds-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/07/findlay-rfc-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/07/detroit-rfc-vs-forge-women-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/09/07/rochester-renegades-vs-forge-women": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/08/31/forge-men-d3-vs-south-pittsburgh-hooligans-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/08/31/forge-men-d4-vs-south-pittsburgh-hooligans-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/08/24/cleveland-crusaders-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2024/05/17/forge-women-d1-vs-utah-vipers": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/11/11/forge-women-d1-vs-columbus-womens-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/11/04/forge-women-d1-vs-chicago-lions": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/28/ucwrfc-vs-forge-women-gold": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/28/westside-outcasts-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/28/cincinnati-kelts-vs-forge-women-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/21/chicago-griffins-vs-forge-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/21/forge-men-d4-vs-detroit-rfc-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/21/forge-women-d1-vs-buffalo-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/14/forge-men-d4-vs-columbus-castaways-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/14/forge-men-d1-vs-detroit-tradesmen": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/14/columbus-womens-rugby-vs-forge-women-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/14/columbus-womens-rugby-vs-forge-women-gold": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/14/forge-men-d3-vs-canton-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/07/forge-men-d1-vs-cincinnati-wolfhounds": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/07/dayton-area-rc-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/10/07/forge-women-d1-vs-detroit-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/30/cleveland-crusaders-vs-forge-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/30/presque-isle-rfc-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/23/cleveland-rovers-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/23/cleveland-rovers-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/23/forge-women-d1-vs-cincinnati-kelts": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/16/forge-men-d1-vs-chicago-griffins": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/16/forge-men-d4-vs-detroit-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/16/buffalo-rugby-club-vs-forge-women-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/16/forge-men-d3-vs-greensburg-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/09/forge-women-gold-vs-columbus-womens-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/09/detroit-tradesmen-vs-forge-men-d1": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/09/south-pittsburgh-hooligans-rfc-vs-forge-men-d3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/09/pittsburgh-forge-women-d1-vs-columbus-womens-rugby-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/02/cincinnati-wolfhounds-vs-pittsburgh-forge-men-d1-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/02/detroit-rfc-vs-pittsburgh-forge-women-d12": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/09/02/columbus-in-vs-forge-men-d4": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/08/26/pittsburgh-forge-men-d3-vs-cleveland-crusaders-3": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/08/26/pittsburgh-forge-men-d1-vs-cleveland-crusaders-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2023/08/26/pittsburgh-forge-men-d4-vs-marysville": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/11/05/pittsburgh-forge-vs-chicago-lions-2": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/11/05/pittsburgh-forge-vs-detroit-tradesmen": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/29/chicago-rugby-club-vs-pittsburgh-forge": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/29/columbus-rugby-club-vs-pittsburgh-forge-d2-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/22/pittsburgh-forge-vs-cleveland-crusaders": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/22/pittsburgh-forge-vs-indianapolis-impalas": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/15/cincinnati-wolfhounds-vs-pittsburgh-forge": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/15/queen-city-rugby-club-vs-pittsburgh-forge-d2-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/15/buffalo-womens-rugby-club-vs-pittsburgh-forge-women": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/08/pittsburgh-forge-vs-chicago-lions": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/08/pittsburgh-forge-vs-columbus-womens-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/08/pittsburgh-forge-d2-men-vs-akron-rfc": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/10/08/pittsburgh-forge-vs-harrisburg-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/24/detroit-tradesmen-vs-pittsburgh-forge": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/24/detroit-rfc-vs-pittsburgh-forge-gold": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/24/indianapolis-impalas-vs-pittsburgh-forge-d2-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/24/detroit-rfc-vs-pittsburgh-forge": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/17/pittsburgh-forge-vs-chicago-griffins": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/17/pittsburgh-forge-d2-men-vs-columbus-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/17/pittsburgh-forge-gold-vs-kent-state-womens-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/10/cleveland-crusaders-d1-vs-pittsburgh-forge": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/10/akron-rfc-vs-pittsburgh-forge-d2-men": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/10/pittsburgh-forge-gold-vs-cincinnati-kelts-b": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/10/pittsburgh-forge-vs-cincinnati-kelts": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/03/pittsburgh-forge-vs-cincinnati-wolfhounds": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/09/03/pittsburgh-forge-d2-men-vs-queen-city-rugby-club": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/08/27/chicago-lions-vs-pittsburgh-forge": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:event:/blog/event/2022/08/27/cleveland-iron-maidens-vs-pittsburgh-forge": {
-      "status": "todo"
+      "status": "done",
+      "decision": "redirect"
     },
     "wp:table:/blog/table/midwest-womens-d2-fall-2025": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-premiership-d1-women-fall-2025": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-womens-d2-fall-2024": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-premiership-d1-women-fall-2024": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-premiership-d1-women-fall-2023": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-premiership-mens-d1-fall-2025": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d3-fall-2025": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d4-fall-2025": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d4-fall-2024": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d3-fall-2024": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-premiership-mens-d1-fall-2024": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d3-fall-2023": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d4-fall-2023": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-premiership-mens-d1-fall-2023": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d3-fall-2022": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-mens-d2-fall-2022": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-premiership-mens-d1-fall-2022": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/midwest-womens-d1-d2-hybrid-fall-2022": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:table:/blog/table/league-table": {
       "status": "done",
@@ -1692,82 +1837,112 @@
       "decision": "new-page"
     },
     "wp:other:/product-category/uncategorized": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/5k-walk-run": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/alumni": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/ballpark-day": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/donation": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/gala": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/golf-outing": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/golf-outing/golf-outing-sponsorship": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/membership": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/pig-roast": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/pr7s": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/events/schools-out-7s": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-category/steel-city-7s": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/7s-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/pittsburgh": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/pittsburgh-brewing-company": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/pittsburgh-forge-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/pittsburgh-rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/pittsburgh-sports": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/premier-rugby-sevens": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/rugby": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/sports": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "wp:other:/product-tag/tournament": {
-      "status": "todo"
+      "status": "done",
+      "decision": "404"
     },
     "new:datocms:page:mens-standings-archive": {
       "status": "attention-needed"
     },
     "new:datocms:page:mens-schedules-archive": {
       "status": "attention-needed"
+    },
+    "wp:post:/blog/2026/12/03/pittsburgh-forge-seeking-womens-head-coach": {
+      "status": "todo"
+    },
+    "wp:post:/blog/2026/12/03/pittsburgh-forge-seeking-mens-head-coach": {
+      "status": "todo"
     }
   }
 }

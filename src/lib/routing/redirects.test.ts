@@ -80,6 +80,9 @@ describe("redirects", () => {
       // Dynamic destinations (e.g. `/post/:slug`) resolve against a dynamic
       // route whose reachable set lives in DatoCMS; skip them here.
       .filter((destination) => !destination.includes(":"))
+      // A destination may carry a query string that pre-selects a view on a
+      // dynamic route (e.g. `/schedule?league=mens`); only the path must exist.
+      .map((destination) => destination.split("?")[0].split("#")[0])
       .filter((destination) => !knownDestinations.has(destination))
     expect(unknown).toEqual([])
   })
