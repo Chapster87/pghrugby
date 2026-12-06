@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next"
 
+import { getBaseURL } from "@/lib/util/env"
+
 /**
  * The site's own crawl policy. `robots.txt` is origin-scoped, so this says
  * nothing about the CMS origin, which serves its own.
@@ -23,5 +25,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api", "/cart", "/checkout"],
       },
     ],
+    // Point crawlers at the generated sitemap. Omitted on a noindex deploy,
+    // where the whole origin is disallowed above.
+    sitemap: new URL("/sitemap.xml", getBaseURL()).toString(),
   }
 }
