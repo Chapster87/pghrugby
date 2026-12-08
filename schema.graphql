@@ -951,6 +951,82 @@ type GlobalSeoField {
   twitterAccount: String
 }
 
+input HomepageHeroModelFilter {
+  _createdAt: CreatedAtFilter
+  id: ItemIdFilter
+  _firstPublishedAt: PublishedAtFilter
+  _publicationScheduledAt: PublishedAtFilter
+  _unpublishingScheduledAt: PublishedAtFilter
+  _publishedAt: PublishedAtFilter
+  _status: StatusFilter
+  _updatedAt: UpdatedAtFilter
+  _isValid: BooleanFilter
+  metaItems: JsonFilter
+  name: StringFilter
+  subline: TextFilter
+  title: StringFilter
+  OR: [HomepageHeroModelFilter]
+  AND: [HomepageHeroModelFilter]
+}
+
+enum HomepageHeroModelOrderBy {
+  _createdAt_ASC
+  _createdAt_DESC
+  id_ASC
+  id_DESC
+  _firstPublishedAt_ASC
+  _firstPublishedAt_DESC
+  _publicationScheduledAt_ASC
+  _publicationScheduledAt_DESC
+  _unpublishingScheduledAt_ASC
+  _unpublishingScheduledAt_DESC
+  _publishedAt_ASC
+  _publishedAt_DESC
+  _status_ASC
+  _status_DESC
+  _updatedAt_ASC
+  _updatedAt_DESC
+  _isValid_ASC
+  _isValid_DESC
+  name_ASC
+  name_DESC
+  title_ASC
+  title_DESC
+}
+
+"""Record of type Homepage hero (homepage_hero)"""
+type HomepageHeroRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  id: ItemId!
+  media: ExternalMediaBlockRecord
+  metaItems: JsonField
+  name: String
+  primaryAction: LinkButtonRecord
+  secondaryAction: LinkButtonRecord
+  subline(
+    """Process content as markdown"""
+    markdown: Boolean
+  ): String
+  title: String
+}
+
 union HomepageModelContentBlocksField = ColumnsBlockRecord | ExternalImageBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | LinkButtonRecord | VideoBlockRecord
 
 type HomepageModelContentField {
@@ -1037,6 +1113,7 @@ type HomepageRecord implements RecordInterface {
   content: HomepageModelContentField
   creationDate: DateTime
   featuredImage: JsonField
+  hero: HomepageHeroRecord
   id: ItemId!
   metaDescription: String
   metaImage: JsonField
@@ -3150,7 +3227,6 @@ type LinkButtonRecord implements RecordInterface {
   label: String
   openInNewTab: BooleanType!
   size: String
-  testField: JsonField
   variant: String
 }
 
@@ -3811,6 +3887,13 @@ type Query {
   ): CollectionMetadata!
 
   """Returns meta information regarding a record collection"""
+  _allHomepageHerosMeta(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+    filter: HomepageHeroModelFilter
+  ): CollectionMetadata!
+
+  """Returns meta information regarding a record collection"""
   _allPageOldsMeta(
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
@@ -3940,6 +4023,25 @@ type Query {
     filter: DataCollectorModelFilter
     orderBy: [DataCollectorModelOrderBy] = [_updatedAt_DESC]
   ): [DataCollectorRecord!]!
+
+  """Returns a collection of records"""
+  allHomepageHeros(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+
+    """Skip the first results"""
+    skip: IntType
+
+    """Limit the number of results"""
+    first: IntType = 20
+    filter: HomepageHeroModelFilter
+    orderBy: [HomepageHeroModelOrderBy] = [_updatedAt_DESC]
+  ): [HomepageHeroRecord!]!
 
   """Returns a collection of records"""
   allPageOlds(
@@ -4161,6 +4263,19 @@ type Query {
     """
     fallbackLocales: [SiteLocale!]
   ): HomepageRecord
+
+  """Returns a specific record"""
+  homepageHero(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+    filter: HomepageHeroModelFilter
+    orderBy: [HomepageHeroModelOrderBy] = [_updatedAt_DESC]
+  ): HomepageHeroRecord
 
   """Returns the single instance record"""
   homepageOld(
