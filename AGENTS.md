@@ -47,7 +47,7 @@ Two operational consequences:
 ### Keep schema migrations; delete one-off data scripts
 
 `migrations/*.ts` are the schema's only history. DatoCMS records *that* a
-filename ran, not what it did - a record that lives inside the environment, so a
+filename ran, not what it did — a record that lives inside the environment, so a
 fork or restore carries the name whether or not the file survives. A deleted
 script therefore leaves a restored or rebuilt environment unable to reach the
 current schema. **Keep every applied schema migration**, including any whose
