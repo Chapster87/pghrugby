@@ -128,9 +128,9 @@ function groupByDate(
 }
 
 /**
- * The static homepage content: the Forged in Pittsburgh hero, matchday ticker,
- * Forward With Honor, recent results, latest news, and the join band. Shared by
- * `/new-home` and the live homepage until the CMS wiring lands.
+ * The static homepage content: the matchday ticker, Forward With Honor, recent
+ * results, latest news, and the join band. Shared by `/new-home` and the live
+ * homepage until the CMS wiring lands.
  * @param props.articles - The latest DatoCMS articles.
  * @param props.matches - All ForgeCMS matches.
  * @returns The full static content stack.
@@ -156,53 +156,6 @@ export function NewHomeContent({
 
   return (
     <>
-      <section className={s.hero}>
-        <video className={s.heroVideo} autoPlay loop muted playsInline>
-          <source
-            src="https://cdn.sanity.io/files/ax8uvxtm/production/f7e8d7d7f4cf3916760769b20730a05e607290a7.webm"
-            type="video/webm"
-          />
-          <source
-            src="https://cdn.sanity.io/files/ax8uvxtm/production/4fdeaa51734cca1184a50bef041c918e2bf8bac7.mp4"
-            type="video/mp4"
-          />
-        </video>
-        <div className={s.heroOverlay} aria-hidden />
-        <div className={s.heroInner}>
-          <div className={s.heroCopy}>
-            <h1 className={s.heroTitle}>
-              Forged in
-              <br />
-              <span className={s.gold}>Pittsburgh.</span>
-            </h1>
-            <p className={s.heroLede}>
-              A historic Pittsburgh rugby club with three men&apos;s teams and
-              two women&apos;s teams — competing, developing, and building the
-              game.
-            </p>
-            <div className={s.heroActions}>
-              <Link
-                href="/contact"
-                className={s.primaryButton}
-                data-testid="hero-join"
-              >
-                Join the team
-              </Link>
-              <Link href="/mens-schedule" className={s.secondaryButton}>
-                See fixtures
-              </Link>
-            </div>
-            <div className={s.heroMeta}>
-              <span>Women&apos;s - D1, D2</span>
-              <span className={s.dot} aria-hidden />
-              <span>Men&apos;s - D1, D3, D4</span>
-              <span className={s.dot} aria-hidden />
-              <span>Pittsburgh, PA</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <MatchTicker matches={demoUpcoming} />
 
       <section className={`${s.section} ${s.sides}`}>
