@@ -1,25 +1,8 @@
+/* The block is a bare media element: the caller owns the frame's background,
+   radius and clipping. Sizing stays here so every use measures the same way. */
 .root {
-  overflow: hidden;
-  border-radius: 4px;
-  background-color: var(--color-grey-200);
-}
-
-.slot {
   display: block;
-}
-
-/* A mobile source replaces the desktop one below the mobile breakpoint. Without
-   one, the desktop slot stays visible at every width. */
-.desktopOnly {
-  @media (--viewport-md) {
-    display: none;
-  }
-}
-
-.mobileOnly {
-  @media (--viewport-md-up) {
-    display: none;
-  }
+  width: 100%;
 }
 
 .media {

@@ -97,6 +97,7 @@ export const leafBlocksFragment = graphql(
         alt
         autoplay
         loop
+        priority
       }
     }
   `,

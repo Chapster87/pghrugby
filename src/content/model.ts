@@ -108,6 +108,11 @@ export type ExternalMediaBlock = {
   autoplay: boolean
   /** Whether a video restarts when it ends. */
   loop: boolean
+  /**
+   * Whether the media is above the fold, so an image loads eagerly.
+   * Ignored for a video, which the browser loads on its own schedule.
+   */
+  priority: boolean
 }
 
 /** A video file. */

@@ -114,6 +114,8 @@ export type DatoExternalMediaBlock = {
   autoplay?: boolean | null
   /** Whether a video loops; null when the field is empty. */
   loop?: boolean | null
+  /** Whether the media is above the fold; null when the field is empty. */
+  priority?: boolean | null
 }
 
 /** Any block record a content union can carry. */

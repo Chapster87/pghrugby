@@ -76,13 +76,16 @@ export default function MotionVideo({
   if (reducedMotion) {
     return source.poster ? (
       // The poster is the video's own still, so it is decoration, not a second
-      // image with its own meaning.
+      // image with its own meaning. Its intrinsic size is carried over from the
+      // upload so swapping it for the video does not shift the layout.
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={source.poster}
         alt=""
         aria-hidden="true"
         className={className}
+        width={source.width ?? undefined}
+        height={source.height ?? undefined}
       />
     ) : (
       <video

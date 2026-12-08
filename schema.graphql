@@ -681,6 +681,7 @@ type ExternalMediaBlockRecord implements RecordInterface {
   id: ItemId!
   loop: BooleanType!
   mobile: JsonField
+  priority: BooleanType!
 }
 
 enum FaviconType {

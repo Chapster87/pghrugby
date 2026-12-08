@@ -29,6 +29,7 @@ const imageFixture: ExternalMediaBlock = {
   alt: "Sample image fixture",
   autoplay: true,
   loop: true,
+  priority: true,
 }
 
 /** A video with no mobile source, so desktop is what every width renders. */
@@ -46,6 +47,7 @@ const videoFixture: ExternalMediaBlock = {
   alt: null,
   autoplay: true,
   loop: true,
+  priority: false,
 }
 
 /** The two fixtures the demo presents. */

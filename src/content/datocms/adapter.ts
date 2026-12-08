@@ -97,12 +97,17 @@ function assetImage(
 /**
  * Derive a video's first-frame poster URL from its Cloudinary upload.
  *
- * Cloudinary serves a still of the first frame at
- * `…/video/upload/so_0/<public_id>.jpg`. The base is taken from the upload's own
- * `secure_url` up to `/video/upload/`, so the cloud name and any signed prefix
- * stay whatever the source supplied. The URL is only parsed after stega is
- * stripped: a draft read would otherwise leave invisible characters inside the
- * marker and silently stop matching.
+ * Cloudinary serves a still at
+ * `…/video/upload/<transformation>/so_0/<version>/<public_id>.jpg`. The poster is
+ * built by reusing everything between `/video/upload/` and the public id the
+ * source supplied — the transformation path and version — and inserting the
+ * `so_0` seek transformation after any signed-delivery prefix
+ * (`s--<signature>--`), which must stay first or the signed upload returns 401.
+ *
+ * The URL is only parsed after stega is stripped: a draft read would otherwise
+ * leave invisible characters inside the marker and silently stop matching. Any
+ * URL the upload cannot describe — no public id, a different file name, a
+ * non-video path — yields null rather than a broken poster link.
  *
  * @param upload - The Cloudinary video upload.
  * @returns The poster URL, or null when it cannot be derived.
@@ -118,10 +123,28 @@ function cloudinaryVideoPoster(upload: CloudinaryUpload): string | null {
   const markerIndex = secureUrl.indexOf(marker)
   if (markerIndex < 0) return null
 
-  return `${secureUrl.slice(
-    0,
-    markerIndex + marker.length
-  )}so_0/${publicId}.jpg`
+  const head = secureUrl.slice(0, markerIndex + marker.length)
+  const rest = secureUrl.slice(markerIndex + marker.length).split("?")[0]
+  const cleanId = publicId.replace(/^\/+/, "")
+
+  // Everything before the public id is the transformation path, the version and
+  // any signature. The URL must end with `<public_id>.<extension>`; when it does
+  // not, the upload's own fields describe a different file and a poster built
+  // from them would be a guess.
+  const idIndex = rest.indexOf(cleanId)
+  if (idIndex < 0) return null
+
+  const prefix = rest.slice(0, idIndex)
+  const filename = rest.slice(idIndex)
+  const extension = filename.slice(filename.lastIndexOf("."))
+  if (!filename.startsWith(`${cleanId}.`) || !extension) return null
+
+  // Keep the signature first: it signs everything that follows.
+  const signature = prefix.match(/^s--[^/]+--\//)
+  const insertAt = signature ? signature[0].length : 0
+  const withSeek = prefix.slice(0, insertAt) + "so_0/" + prefix.slice(insertAt)
+
+  return `${head}${withSeek}${cleanId}.jpg`
 }
 
 /**
@@ -420,6 +443,7 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         alt: record.alt ?? null,
         autoplay: record.autoplay ?? true,
         loop: record.loop ?? true,
+        priority: record.priority ?? false,
       }
     }
 

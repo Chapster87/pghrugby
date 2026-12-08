@@ -627,6 +627,7 @@ describe("toContentBlock — external media", () => {
       alt: "A sample still",
       autoplay: true,
       loop: true,
+      priority: false,
     })
   })
 
@@ -649,9 +650,90 @@ describe("toContentBlock — external media", () => {
         type: "video",
         src: "https://res.cloudinary.com/demo/video/upload/v123/dogs/dog.mp4",
         poster:
-          "https://res.cloudinary.com/demo/video/upload/so_0/dogs/dog.jpg",
+          "https://res.cloudinary.com/demo/video/upload/so_0/v123/dogs/dog.jpg",
       },
     })
+  })
+
+  it("keeps a transformed video's transform path in the poster", () => {
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: {
+          secure_url:
+            "https://res.cloudinary.com/demo/video/upload/w_1200,c_fill/v123/dogs/dog.mp4",
+          public_id: "dogs/dog",
+          resource_type: "video",
+        },
+      })
+    ).toMatchObject({
+      desktop: {
+        poster:
+          "https://res.cloudinary.com/demo/video/upload/so_0/w_1200,c_fill/v123/dogs/dog.jpg",
+      },
+    })
+  })
+
+  it("keeps a signed-delivery prefix first in the poster", () => {
+    // Cloudinary signs everything after `s--<signature>--`, so the seek
+    // transformation has to sit after the signature or the poster 401s.
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: {
+          secure_url:
+            "https://res.cloudinary.com/demo/video/upload/s--T4sDw3Mj--/w_1200/v123/dogs/dog.mp4",
+          public_id: "dogs/dog",
+          resource_type: "video",
+        },
+      })
+    ).toMatchObject({
+      desktop: {
+        poster:
+          "https://res.cloudinary.com/demo/video/upload/s--T4sDw3Mj--/so_0/w_1200/v123/dogs/dog.jpg",
+      },
+    })
+  })
+
+  it("returns a null poster when the URL cannot describe the upload", () => {
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: {
+          secure_url: "https://cdn.example.test/videos/dog.mp4",
+          public_id: "dogs/dog",
+          resource_type: "video",
+        },
+      })
+    ).toMatchObject({ desktop: { type: "video", poster: null } })
+  })
+
+  it("defaults priority to false and maps it when present", () => {
+    const upload = {
+      secure_url: "https://res.cloudinary.com/demo/image/upload/wide.jpg",
+      public_id: "samples/wide",
+      resource_type: "image",
+    }
+
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: upload,
+      })
+    ).toMatchObject({ priority: false })
+
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: upload,
+        priority: true,
+      })
+    ).toMatchObject({ priority: true })
   })
 
   it("treats an absent or unknown resource type as an image", () => {
