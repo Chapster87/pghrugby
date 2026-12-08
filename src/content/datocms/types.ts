@@ -97,6 +97,25 @@ export type DatoColumnsBlock = {
   columnTwo?: DatoStructuredText | null
 }
 
+/**
+ * The `external_media_block` record: one Cloudinary image or video, with an
+ * optional separate source for narrow viewports.
+ */
+export type DatoExternalMediaBlock = {
+  __typename: "ExternalMediaBlockRecord"
+  id: string
+  /** A Cloudinary upload serialized into a JSON field; its resource type decides image vs video. */
+  desktop?: unknown
+  /** A narrow-viewport upload of the same shape, or null when there is none. */
+  mobile?: unknown
+  /** Alt text for image sources, or null when none was authored. */
+  alt?: string | null
+  /** Whether a video plays on its own; null when the field is empty. */
+  autoplay?: boolean | null
+  /** Whether a video loops; null when the field is empty. */
+  loop?: boolean | null
+}
+
 /** Any block record a content union can carry. */
 export type DatoBlockRecord =
   | DatoExternalImageBlock
@@ -105,6 +124,7 @@ export type DatoBlockRecord =
   | DatoVideoBlock
   | DatoLinkButtonBlock
   | DatoColumnsBlock
+  | DatoExternalMediaBlock
 
 /** A DatoCMS Structured Text field, as the queries select it. */
 export type DatoStructuredText = {

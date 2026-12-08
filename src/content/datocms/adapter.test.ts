@@ -598,6 +598,162 @@ describe("toContentBlock — columns", () => {
   })
 })
 
+describe("toContentBlock — external media", () => {
+  it("maps an image upload to an image source", () => {
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: {
+          secure_url: "https://res.cloudinary.com/demo/image/upload/wide.jpg",
+          public_id: "samples/wide",
+          resource_type: "image",
+          width: 1600,
+          height: 900,
+        },
+        alt: "A sample still",
+      })
+    ).toEqual({
+      kind: "externalMedia",
+      id: "media-1",
+      desktop: {
+        type: "image",
+        src: "https://res.cloudinary.com/demo/image/upload/wide.jpg",
+        poster: null,
+        width: 1600,
+        height: 900,
+      },
+      mobile: null,
+      alt: "A sample still",
+      autoplay: true,
+      loop: true,
+    })
+  })
+
+  it("maps a video upload and derives its first-frame poster", () => {
+    const block = toContentBlock({
+      __typename: "ExternalMediaBlockRecord",
+      id: "media-1",
+      desktop: {
+        secure_url:
+          "https://res.cloudinary.com/demo/video/upload/v123/dogs/dog.mp4",
+        public_id: "dogs/dog",
+        resource_type: "video",
+        width: 1280,
+        height: 720,
+      },
+    })
+
+    expect(block).toMatchObject({
+      desktop: {
+        type: "video",
+        src: "https://res.cloudinary.com/demo/video/upload/v123/dogs/dog.mp4",
+        poster:
+          "https://res.cloudinary.com/demo/video/upload/so_0/dogs/dog.jpg",
+      },
+    })
+  })
+
+  it("treats an absent or unknown resource type as an image", () => {
+    const upload = {
+      secure_url: "https://res.cloudinary.com/demo/image/upload/wide.jpg",
+      public_id: "samples/wide",
+    }
+
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: upload,
+      })
+    ).toMatchObject({ desktop: { type: "image", poster: null } })
+
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: { ...upload, resource_type: "raw" },
+      })
+    ).toMatchObject({ desktop: { type: "image", poster: null } })
+  })
+
+  it("leaves the poster null when a video has no public id", () => {
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: {
+          secure_url: "https://res.cloudinary.com/demo/video/upload/dog.mp4",
+          resource_type: "video",
+        },
+      })
+    ).toMatchObject({ desktop: { type: "video", poster: null } })
+  })
+
+  it("carries a usable mobile source and drops an unusable one", () => {
+    const mobile = {
+      secure_url: "https://res.cloudinary.com/demo/image/upload/narrow.jpg",
+      public_id: "samples/narrow",
+      resource_type: "image",
+      width: 800,
+      height: 1000,
+    }
+
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: mobile,
+        mobile,
+      })
+    ).toMatchObject({ mobile: { src: mobile.secure_url } })
+
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: mobile,
+        mobile: { public_id: "samples/narrow" },
+      })
+    ).toMatchObject({ mobile: null })
+  })
+
+  it("returns null when the required desktop source is absent", () => {
+    expect(
+      toContentBlock({
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        mobile: {
+          secure_url: "https://res.cloudinary.com/demo/image/upload/narrow.jpg",
+        },
+      })
+    ).toBeNull()
+  })
+
+  it("strips stega from the functional upload fields", () => {
+    // A draft read rewrites every string; a raw comparison would miss the
+    // resource type and render a video as a broken image.
+    const block = toContentBlock({
+      __typename: "ExternalMediaBlockRecord",
+      id: "media-1",
+      desktop: {
+        secure_url:
+          "https://res.cloudinary.com/demo/video/upload/dog.mp4\u200B",
+        public_id: "dog\u200B",
+        resource_type: "video\u200B",
+      },
+    })
+
+    expect(block).toMatchObject({
+      desktop: {
+        type: "video",
+        src: "https://res.cloudinary.com/demo/video/upload/dog.mp4",
+        poster: "https://res.cloudinary.com/demo/video/upload/so_0/dog.jpg",
+      },
+    })
+  })
+})
+
 describe("toContentBlock — unknown record", () => {
   it("returns null for a block type the adapter does not know", () => {
     // The registry and the adapter must both tolerate a type arriving before a

@@ -66,6 +66,50 @@ export type ImageGalleryBlock = {
   images: ContentImage[]
 }
 
+/**
+ * One external media asset: an image or a video, as the source describes it.
+ *
+ * `type` is the media's own kind, not a presentation choice, so the renderer
+ * picks its element from it. A video's `poster` is the first-frame still the
+ * adapter derived from the upload; an image's is null, because the image is its
+ * own still. Dimensions are optional for the same reason they are on
+ * `ContentImage`: a bare URL carries none.
+ */
+export type ExternalMediaSource = {
+  /** Whether this source is an image or a video file. */
+  type: "image" | "video"
+  /** Absolute URL of the image, or of the video file. */
+  src: string
+  /** First-frame still for a video, or null for an image or an underivable one. */
+  poster: string | null
+  /** Intrinsic width in pixels, or null when the source does not know it. */
+  width: number | null
+  /** Intrinsic height in pixels, or null when the source does not know it. */
+  height: number | null
+}
+
+/**
+ * A Cloudinary-backed image or video, with an optional narrower-viewport source.
+ *
+ * `desktop` is required and is what renders at every width when `mobile` is
+ * null. A video is decorative (`aria-hidden`): `alt` describes image sources
+ * only, and `autoplay` / `loop` are ignored for an image.
+ */
+export type ExternalMediaBlock = {
+  kind: "externalMedia"
+  id: string
+  /** The wide-viewport source; its type decides the media kind. */
+  desktop: ExternalMediaSource
+  /** The narrow-viewport source, or null to use `desktop` at every width. */
+  mobile: ExternalMediaSource | null
+  /** Alt text for the image sources, or null when none was authored. */
+  alt: string | null
+  /** Whether a video plays on its own. */
+  autoplay: boolean
+  /** Whether a video restarts when it ends. */
+  loop: boolean
+}
+
 /** A video file. */
 export type VideoBlock = {
   kind: "video"
@@ -137,6 +181,7 @@ export type ContentBlock =
   | VideoBlock
   | LinkButtonBlock
   | ColumnsBlock
+  | ExternalMediaBlock
 
 /** The discriminant every block carries. */
 export type ContentBlockKind = ContentBlock["kind"]

@@ -1,0 +1,36 @@
+.root {
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-grey-200);
+}
+
+.slot {
+  display: block;
+}
+
+/* A mobile source replaces the desktop one below the mobile breakpoint. Without
+   one, the desktop slot stays visible at every width. */
+.desktopOnly {
+  @media (--viewport-md) {
+    display: none;
+  }
+}
+
+.mobileOnly {
+  @media (--viewport-md-up) {
+    display: none;
+  }
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A source the adapter could not measure has no intrinsic size; without a
+   fallback it would collapse to the video element's default 300 × 150 box. */
+.unmeasured {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}

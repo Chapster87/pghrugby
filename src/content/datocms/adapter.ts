@@ -4,6 +4,7 @@ import type {
   ColumnsSplit,
   ContentBlock,
   ContentImage,
+  ExternalMediaSource,
   InlineImageAlignment,
   InlineImageBlock,
   InlineImageWidth,
@@ -20,6 +21,7 @@ import type { DatoAsset, DatoBlockRecord, DatoStructuredText } from "./types"
 type CloudinaryUpload = {
   secure_url?: unknown
   public_id?: unknown
+  resource_type?: unknown
   width?: unknown
   height?: unknown
 }
@@ -89,6 +91,68 @@ function assetImage(
     alt: altOverride ?? asset.alt ?? "",
     width: asset.width ?? null,
     height: asset.height ?? null,
+  }
+}
+
+/**
+ * Derive a video's first-frame poster URL from its Cloudinary upload.
+ *
+ * Cloudinary serves a still of the first frame at
+ * `…/video/upload/so_0/<public_id>.jpg`. The base is taken from the upload's own
+ * `secure_url` up to `/video/upload/`, so the cloud name and any signed prefix
+ * stay whatever the source supplied. The URL is only parsed after stega is
+ * stripped: a draft read would otherwise leave invisible characters inside the
+ * marker and silently stop matching.
+ *
+ * @param upload - The Cloudinary video upload.
+ * @returns The poster URL, or null when it cannot be derived.
+ */
+function cloudinaryVideoPoster(upload: CloudinaryUpload): string | null {
+  const secureUrl =
+    typeof upload.secure_url === "string" ? stripStega(upload.secure_url) : null
+  const publicId =
+    typeof upload.public_id === "string" ? stripStega(upload.public_id) : null
+  if (!secureUrl || !publicId) return null
+
+  const marker = "/video/upload/"
+  const markerIndex = secureUrl.indexOf(marker)
+  if (markerIndex < 0) return null
+
+  return `${secureUrl.slice(
+    0,
+    markerIndex + marker.length
+  )}so_0/${publicId}.jpg`
+}
+
+/**
+ * Map a Cloudinary upload to a canonical external media source.
+ *
+ * `resource_type` is what decides image vs video; an absent or unknown value is
+ * treated as an image, because only a video needs the video element and its
+ * poster. The poster is never authored: it is derived from the upload, the same
+ * way the URL and dimensions are.
+ *
+ * @param value - The raw JSON field holding the upload.
+ * @returns The source, or null when the field carries no usable URL.
+ */
+function cloudinaryMedia(value: unknown): ExternalMediaSource | null {
+  const upload = readCloudinaryUpload(value)
+  if (!upload) return null
+
+  const src =
+    typeof upload.secure_url === "string" ? stripStega(upload.secure_url) : null
+  if (!src) return null
+
+  const isVideo =
+    typeof upload.resource_type === "string" &&
+    stripStega(upload.resource_type) === "video"
+
+  return {
+    type: isVideo ? "video" : "image",
+    src,
+    poster: isVideo ? cloudinaryVideoPoster(upload) : null,
+    width: typeof upload.width === "number" ? upload.width : null,
+    height: typeof upload.height === "number" ? upload.height : null,
   }
 }
 
@@ -338,6 +402,24 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         gap: narrowGap(record.gap),
         alignment: narrowColumnsAlignment(record.alignment),
         columns: [toRichText(record.columnOne), toRichText(record.columnTwo)],
+      }
+    }
+
+    case "ExternalMediaBlockRecord": {
+      // The desktop source is required: a block with no wide-viewport media has
+      // nothing to render. A missing mobile source is the normal case and means
+      // "use the desktop one at every width", not a second authoring path.
+      const desktop = cloudinaryMedia(record.desktop)
+      if (!desktop) return null
+
+      return {
+        kind: "externalMedia",
+        id: record.id,
+        desktop,
+        mobile: cloudinaryMedia(record.mobile),
+        alt: record.alt ?? null,
+        autoplay: record.autoplay ?? true,
+        loop: record.loop ?? true,
       }
     }
 

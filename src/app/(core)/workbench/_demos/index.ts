@@ -2,6 +2,7 @@ import buttonDemo from "./button"
 import columnsDemo from "./columns"
 import contentBlocksDemo from "./content-blocks"
 import dialogDemo from "./dialog"
+import externalMediaDemo from "./external-media"
 import formControlsDemo from "./form-controls"
 
 import type { Demo } from "./types"
@@ -17,6 +18,7 @@ export const demos: Demo[] = [
   dialogDemo,
   contentBlocksDemo,
   columnsDemo,
+  externalMediaDemo,
 ]
 
 /**
