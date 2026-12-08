@@ -836,6 +836,84 @@ describe("toContentBlock — external media", () => {
   })
 })
 
+describe("toContentBlock — hero", () => {
+  /** The two blocks a hero always needs, shaped as the CDA returns them. */
+  function heroFixture() {
+    return {
+      __typename: "HeroRecord" as const,
+      id: "hero-1",
+      title: "Forged in <em>Pittsburgh.</em>",
+      subline: "Sample supporting line.",
+      media: {
+        __typename: "ExternalMediaBlockRecord" as const,
+        id: "media-1",
+        desktop: {
+          secure_url: "https://res.cloudinary.com/demo/image/upload/hero.jpg",
+          public_id: "hero",
+          resource_type: "image",
+          width: 1600,
+          height: 900,
+        },
+        priority: false,
+      },
+      primaryAction: {
+        __typename: "LinkButtonRecord" as const,
+        id: "action-1",
+        label: "Join the team",
+        href: "/contact",
+        variant: "primary",
+      },
+    }
+  }
+
+  it("maps the hero and forces its media above the fold", () => {
+    const block = toContentBlock(heroFixture())
+
+    expect(block).toMatchObject({
+      kind: "hero",
+      id: "hero-1",
+      title: "Forged in <em>Pittsburgh.</em>",
+      subline: "Sample supporting line.",
+      media: { kind: "externalMedia", priority: true },
+      primaryAction: { kind: "linkButton", label: "Join the team" },
+      secondaryAction: null,
+      meta: [],
+    })
+  })
+
+  it("keeps at most four non-blank meta strings", () => {
+    const block = toContentBlock({
+      ...heroFixture(),
+      metaItems: ["Women's - D1", 7, "  ", "Men's - D1", "Pittsburgh, PA", "Extra"],
+    })
+
+    expect(block).toMatchObject({
+      meta: ["Women's - D1", "Men's - D1", "Pittsburgh, PA", "Extra"],
+    })
+  })
+
+  it("strips stega from the headline so the em markers survive a draft read", () => {
+    const block = toContentBlock({
+      ...heroFixture(),
+      title: "Forged in <em>Pitt\u200Bsburgh.</em>",
+    })
+
+    expect(block).toMatchObject({ title: "Forged in <em>Pittsburgh.</em>" })
+  })
+
+  it("returns null when the required media is absent", () => {
+    expect(
+      toContentBlock({ ...heroFixture(), media: undefined })
+    ).toBeNull()
+  })
+
+  it("returns null when the required primary action is absent", () => {
+    expect(
+      toContentBlock({ ...heroFixture(), primaryAction: null })
+    ).toBeNull()
+  })
+})
+
 describe("toContentBlock — unknown record", () => {
   it("returns null for a block type the adapter does not know", () => {
     // The registry and the adapter must both tolerate a type arriving before a

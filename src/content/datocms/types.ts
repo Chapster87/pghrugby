@@ -118,6 +118,30 @@ export type DatoExternalMediaBlock = {
   priority?: boolean | null
 }
 
+/**
+ * The `hero` block record: the homepage's page-scoped hero.
+ *
+ * `media` and both actions arrive as whole block records, not id arrays, because
+ * they are `single_block` fields. `metaItems` is the JSON list renamed from the
+ * reserved `meta` api_key.
+ */
+export type DatoHeroRecord = {
+  __typename: "HeroRecord"
+  id: string
+  /** The headline, with `<em>` marking the gold words. */
+  title?: string | null
+  /** The single supporting sentence. */
+  subline?: string | null
+  /** The media block, or null when the editor left it empty. */
+  media?: DatoExternalMediaBlock | null
+  /** The primary action block, or null when the editor left it empty. */
+  primaryAction?: DatoLinkButtonBlock | null
+  /** The optional secondary action block. */
+  secondaryAction?: DatoLinkButtonBlock | null
+  /** Up to four short strings, authored as a JSON array. */
+  metaItems?: unknown
+}
+
 /** Any block record a content union can carry. */
 export type DatoBlockRecord =
   | DatoExternalImageBlock
@@ -127,6 +151,7 @@ export type DatoBlockRecord =
   | DatoLinkButtonBlock
   | DatoColumnsBlock
   | DatoExternalMediaBlock
+  | DatoHeroRecord
 
 /** A DatoCMS Structured Text field, as the queries select it. */
 export type DatoStructuredText = {

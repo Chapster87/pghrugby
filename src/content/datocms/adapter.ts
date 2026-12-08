@@ -346,6 +346,27 @@ function toInlineImage(
 }
 
 /**
+ * Read a hero's meta row from its JSON field.
+ *
+ * The field is a `JsonField`, so its shape is unverified at the type level. The
+ * canonical model promises at most four display-ready strings: non-strings are
+ * dropped, stega is stripped, blank entries are removed, and the list is capped
+ * at four rather than trusting the editor's JSON.
+ *
+ * @param value - The raw `metaItems` JSON field.
+ * @returns Up to four strings, in author order.
+ */
+function readMetaItems(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+
+  return value
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => stripStega(item).trim())
+    .filter((item) => item.length > 0)
+    .slice(0, 4)
+}
+
+/**
  * Map one DatoCMS block record to a canonical block.
  *
  * Returns null for anything that cannot render: an empty image field, a gallery
@@ -444,6 +465,48 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         autoplay: record.autoplay ?? true,
         loop: record.loop ?? true,
         priority: record.priority ?? false,
+      }
+    }
+
+    case "HeroRecord": {
+      // The headline and subline are required in the CMS, and the hero is not a
+      // hero without media or a primary action. A half-authored block returns
+      // null rather than rendering an empty `<h1>` or a page with no way out.
+      //
+      // The title is stripped of stega before it reaches the renderer: Content
+      // Link rewrites string values in a draft, and its invisible characters
+      // would split the `<em>` markers the headline parser looks for. The
+      // subline is editorial copy and is left untouched, so click-to-edit keeps
+      // working there.
+      const title = record.title ? stripStega(record.title) : null
+      if (!title?.trim()) return null
+
+      const subline = record.subline
+      if (!subline || !stripStega(subline).trim()) return null
+
+      const media = record.media ? toContentBlock(record.media) : null
+      if (media?.kind !== "externalMedia") return null
+
+      const primaryAction = record.primaryAction
+        ? toContentBlock(record.primaryAction)
+        : null
+      if (primaryAction?.kind !== "linkButton") return null
+
+      const secondaryAction = record.secondaryAction
+        ? toContentBlock(record.secondaryAction)
+        : null
+
+      return {
+        kind: "hero",
+        id: record.id,
+        title,
+        subline,
+        // The hero is always above the fold, whatever the media block says.
+        media: { ...media, priority: true },
+        primaryAction,
+        secondaryAction:
+          secondaryAction?.kind === "linkButton" ? secondaryAction : null,
+        meta: readMetaItems(record.metaItems),
       }
     }
 

@@ -179,6 +179,37 @@ export type ColumnsBlock = {
   columns: (RichText | null)[]
 }
 
+/**
+ * The homepage hero: a headline, one supporting line, one media block, up to two
+ * actions and a short meta row.
+ *
+ * The hero is page-scoped content — authored inline in the homepage's ordered
+ * `sections` field, never as a shared record — but its canonical form here is
+ * ordinary: it reuses the media and link-button blocks rather than carrying its
+ * own copies of their fields.
+ *
+ * `title` keeps the copy exactly as the editor wrote it, including `<em>` around
+ * the words shown in gold. The renderer parses only that tag and shows every
+ * other character as text (`parseHeadline`), so no markup reaches the DOM
+ * unescaped.
+ */
+export type HeroBlock = {
+  kind: "hero"
+  id: string
+  /** The headline, with `<em>` marking the stadium-gold words. */
+  title: string
+  /** The single supporting sentence under the headline. */
+  subline: string
+  /** The full-bleed media behind the overlay. Always above the fold. */
+  media: ExternalMediaBlock
+  /** The primary call to action. */
+  primaryAction: LinkButtonBlock
+  /** The secondary call to action, or null when the hero has only one. */
+  secondaryAction: LinkButtonBlock | null
+  /** Up to four short strings, rendered in a dot-separated row. */
+  meta: string[]
+}
+
 /** Any block embedded in a record's structured text. */
 export type ContentBlock =
   | InlineImageBlock
@@ -187,6 +218,7 @@ export type ContentBlock =
   | LinkButtonBlock
   | ColumnsBlock
   | ExternalMediaBlock
+  | HeroBlock
 
 /** The discriminant every block carries. */
 export type ContentBlockKind = ContentBlock["kind"]

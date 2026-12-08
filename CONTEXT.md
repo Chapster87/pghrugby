@@ -27,6 +27,11 @@ _Avoid_: landing page, static page
 An editorial news entry, published under the posts prefix.
 _Avoid_: article, blog post, news item
 
+**Subline**:
+The single supporting sentence under a headline — the hero's `subline` field, or
+another block's equivalent.
+_Avoid_: lede, deck
+
 **Product**:
 One Stripe-backed buyable, identified by its sku. A PDP composes products; a product
 carries its own editorial content and availability (in stock or not, and whether it is

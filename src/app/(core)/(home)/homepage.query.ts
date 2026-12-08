@@ -1,5 +1,5 @@
 import { graphql } from "@/lib/datocms/graphql"
-import { blocksFragment, fileFieldFragment } from "@fragments/blocks"
+import { blocksFragment, fileFieldFragment, heroFragment } from "@fragments/blocks"
 
 export const homeQuery = graphql(
   `
@@ -25,10 +25,13 @@ export const homeQuery = graphql(
             ...BlocksFragment
           }
         }
+        sections {
+          ...HeroFragment
+        }
       }
     }
   `,
-  [fileFieldFragment, blocksFragment]
+  [fileFieldFragment, blocksFragment, heroFragment]
 )
 
 export const latestContentQuery = graphql(

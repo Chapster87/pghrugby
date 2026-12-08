@@ -951,6 +951,38 @@ type GlobalSeoField {
   twitterAccount: String
 }
 
+"""Block of type Hero (hero)"""
+type HeroRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  id: ItemId!
+  media: ExternalMediaBlockRecord
+  metaItems: JsonField
+  primaryAction: LinkButtonRecord
+  secondaryAction: LinkButtonRecord
+  subline(
+    """Process content as markdown"""
+    markdown: Boolean
+  ): String
+  title: String
+}
+
 union HomepageModelContentBlocksField = ColumnsBlockRecord | ExternalImageBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | LinkButtonRecord | VideoBlockRecord
 
 type HomepageModelContentField {
@@ -1044,6 +1076,7 @@ type HomepageRecord implements RecordInterface {
   metaRobots: JsonField
   metaTitle: String
   modularContentBlock: [HomepageModelModularContentBlockField!]!
+  sections: [HeroRecord!]!
   seoAnalysis: JsonField
   slug: String
   structuredData: JsonField

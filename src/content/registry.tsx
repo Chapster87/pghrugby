@@ -4,6 +4,7 @@ import type { ContentBlock, ContentBlockKind } from "@/content/model"
 
 import ColumnsBlockView from "./_components/columns"
 import ExternalMediaBlockView from "./_components/external-media"
+import HeroBlockView from "./_components/hero"
 import InlineImageBlockView from "./_components/inline-image"
 import ImageGalleryBlockView from "./_components/image-gallery"
 import LinkButtonBlockView from "./_components/link-button"
@@ -28,6 +29,7 @@ const blockRegistry: { [K in ContentBlockKind]: BlockRenderer<K> } = {
   linkButton: LinkButtonBlockView,
   columns: ColumnsBlockView,
   externalMedia: ExternalMediaBlockView,
+  hero: HeroBlockView,
 }
 
 /**
