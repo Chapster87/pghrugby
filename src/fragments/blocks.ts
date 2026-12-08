@@ -105,6 +105,51 @@ export const leafBlocksFragment = graphql(
 )
 
 /**
+ * The homepage hero, as a linked `homepage_hero` record.
+ *
+ * Single Block fields arrive as whole block objects, so `media` and both
+ * actions need no union narrowing. `metaItems` is the JSON list of short
+ * strings; its api_key is `meta_items` because the CMA rejects `meta`.
+ */
+export const homepageHeroFragment = graphql(`
+  fragment HomepageHeroFragment on HomepageHeroRecord {
+    id
+    __typename
+    title
+    subline
+    metaItems
+    media {
+      id
+      __typename
+      desktop
+      mobile
+      alt
+      autoplay
+      loop
+      priority
+    }
+    primaryAction {
+      id
+      __typename
+      label
+      href
+      variant
+      size
+      openInNewTab
+    }
+    secondaryAction {
+      id
+      __typename
+      label
+      href
+      variant
+      size
+      openInNewTab
+    }
+  }
+`)
+
+/**
  * Every block a body can carry.
  *
  * The columns block selects both columns as Structured Text, each with its own

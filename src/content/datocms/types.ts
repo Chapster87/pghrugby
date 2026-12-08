@@ -62,12 +62,9 @@ export type DatoVideoBlock = {
 /**
  * The `link_button` record.
  *
- * `label` and `href` are not in the DatoCMS model yet — the block carries
- * presentation props only. They are declared optional so the adapter compiles
- * and returns null today, then starts rendering without a code change once the
- * fields exist and the fragment selects them.
- *
- * `testField` is deliberately absent: it is an unused experiment, not content.
+ * `label` and `href` are required for the block to render; the adapter returns
+ * null when either is missing. `variant` and `size` are optional presentation
+ * props, and `openInNewTab` defaults to false. The fragment selects all five.
  */
 export type DatoLinkButtonBlock = {
   __typename: "LinkButtonRecord"
@@ -116,6 +113,30 @@ export type DatoExternalMediaBlock = {
   loop?: boolean | null
   /** Whether the media is above the fold; null when the field is empty. */
   priority?: boolean | null
+}
+
+/**
+ * The `homepage_hero` model record: reusable hero content linked from a page.
+ *
+ * It is a model record, not a block, so it is deliberately absent from
+ * `DatoBlockRecord`. `media` and both actions arrive as whole block records
+ * because they are `single_block` fields.
+ */
+export type DatoHomepageHeroRecord = {
+  __typename: "HomepageHeroRecord"
+  id: string
+  /** The headline, with `<em>` marking the gold words. */
+  title?: string | null
+  /** The single supporting sentence. */
+  subline?: string | null
+  /** The media block, or null when the editor left it empty. */
+  media?: DatoExternalMediaBlock | null
+  /** The primary action block, or null when the editor left it empty. */
+  primaryAction?: DatoLinkButtonBlock | null
+  /** The optional secondary action block. */
+  secondaryAction?: DatoLinkButtonBlock | null
+  /** Up to four short strings, authored as a JSON array. */
+  metaItems?: unknown
 }
 
 /** Any block record a content union can carry. */

@@ -2,7 +2,8 @@ import type { Metadata, ResolvingMetadata } from "next"
 import { notFound } from "next/navigation"
 
 import { CardSlider } from "@/components/content/card-slider"
-import { toMetaImageUrl, toRichText } from "@/content/datocms/adapter"
+import HomepageHeroView from "@/content/_components/hero"
+import { toHomepageHero, toMetaImageUrl, toRichText } from "@/content/datocms/adapter"
 import { toIsoDate } from "@/content/formatters/date"
 import { toPlainText } from "@/content/formatters/plain-text"
 import { sportsOrganizationStructuredData } from "@/content/formatters/structured-data"
@@ -130,6 +131,7 @@ export default async function Home() {
   const matches = await getAllMatches().catch(() => [])
 
   const contentSliderData = formatContentSliderData(latestArticles || [])
+  const hero = toHomepageHero(page.hero)
 
   return (
     <>
@@ -147,6 +149,8 @@ export default async function Home() {
           </div>
         </div>
       </div>
+
+      {hero && <HomepageHeroView hero={hero} />}
 
       <NewHomeContent articles={latestArticles ?? []} matches={matches} />
     </>

@@ -5,13 +5,19 @@ import type {
   ContentBlock,
   ContentImage,
   ExternalMediaSource,
+  HomepageHero,
   InlineImageAlignment,
   InlineImageBlock,
   InlineImageWidth,
   RichText,
 } from "@/content/model"
 
-import type { DatoAsset, DatoBlockRecord, DatoStructuredText } from "./types"
+import type {
+  DatoAsset,
+  DatoBlockRecord,
+  DatoHomepageHeroRecord,
+  DatoStructuredText,
+} from "./types"
 
 /**
  * The Cloudinary upload DatoCMS serializes into
@@ -346,6 +352,27 @@ function toInlineImage(
 }
 
 /**
+ * Read a hero's meta row from its JSON field.
+ *
+ * The field is a `JsonField`, so its shape is unverified at the type level. The
+ * canonical model promises at most four display-ready strings: non-strings are
+ * dropped, stega is stripped, blank entries are removed, and the list is capped
+ * at four rather than trusting the editor's JSON.
+ *
+ * @param value - The raw `metaItems` JSON field.
+ * @returns Up to four strings, in author order.
+ */
+function readMetaItems(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+
+  return value
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => stripStega(item).trim())
+    .filter((item) => item.length > 0)
+    .slice(0, 4)
+}
+
+/**
  * Map one DatoCMS block record to a canonical block.
  *
  * Returns null for anything that cannot render: an empty image field, a gallery
@@ -397,9 +424,9 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
     }
 
     case "LinkButtonRecord": {
-      // @TODO: `link_button` has no `label` or `href` in the DatoCMS model yet.
-      // The block is allowed by the homepage and membership content unions but
-      // cannot render until those fields exist; this returns null until then.
+      // `label` and `href` are required for a usable link: without either the
+      // block has nothing to render, so it is dropped rather than emitting an
+      // empty button.
       if (!record.label || !record.href) return null
 
       return {
@@ -407,8 +434,12 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         id: record.id,
         label: record.label,
         href: record.href,
-        variant: record.variant ?? null,
-        size: record.size ?? null,
+        // `variant` and `size` are functional, not editorial: a draft read
+        // rewrites them with Content-Link stega, and an unstripped value would
+        // never equal "secondary". That is how a secondary CTA silently renders
+        // as the primary button.
+        variant: record.variant ? stripStega(record.variant) : null,
+        size: record.size ? stripStega(record.size) : null,
         openInNewTab: record.openInNewTab ?? false,
       }
     }
@@ -449,6 +480,58 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
 
     default:
       return null
+  }
+}
+
+/**
+ * Map the homepage's linked hero record to the canonical hero.
+ *
+ * The hero is a model record, not a block: it never reaches `toContentBlock`,
+ * `RenderBlocks` or the registry. Its own fields still reuse the canonical media
+ * and link-button blocks, so this is the only place that knows the record is a
+ * page-level singleton.
+ *
+ * The headline is stripped of stega before it reaches the renderer: Content
+ * Link rewrites string values in a draft, and its invisible characters would
+ * split the `<em>` markers the headline parser looks for. The subline is
+ * editorial copy and is left untouched, so click-to-edit keeps working there.
+ * The media is forced eager — the hero is always above the fold.
+ *
+ * @param record - The linked hero record, or null when the page has none.
+ * @returns The canonical hero, or null when nothing can render.
+ */
+export function toHomepageHero(
+  record: DatoHomepageHeroRecord | null | undefined
+): HomepageHero | null {
+  if (!record) return null
+
+  const title = record.title ? stripStega(record.title) : null
+  if (!title?.trim()) return null
+
+  const subline = record.subline
+  if (!subline || !stripStega(subline).trim()) return null
+
+  const media = record.media ? toContentBlock(record.media) : null
+  if (media?.kind !== "externalMedia") return null
+
+  const primaryAction = record.primaryAction
+    ? toContentBlock(record.primaryAction)
+    : null
+  if (primaryAction?.kind !== "linkButton") return null
+
+  const secondaryAction = record.secondaryAction
+    ? toContentBlock(record.secondaryAction)
+    : null
+
+  return {
+    id: record.id,
+    title,
+    subline,
+    media: { ...media, priority: true },
+    primaryAction,
+    secondaryAction:
+      secondaryAction?.kind === "linkButton" ? secondaryAction : null,
+    meta: readMetaItems(record.metaItems),
   }
 }
 

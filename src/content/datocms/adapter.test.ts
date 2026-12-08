@@ -3,10 +3,15 @@ import { describe, expect, it } from "vitest"
 import {
   toContentBlock,
   toContentBlocks,
+  toHomepageHero,
   toMetaImageUrl,
   toRichText,
 } from "./adapter"
-import type { DatoAsset, DatoBlockRecord } from "./types"
+import type {
+  DatoAsset,
+  DatoBlockRecord,
+  DatoHomepageHeroRecord,
+} from "./types"
 
 /**
  * A DatoCMS upload fixture. Overrides let each spec state only the field it is
@@ -409,6 +414,19 @@ describe("toContentBlock — link button", () => {
       size: null,
       openInNewTab: false,
     })
+  })
+
+  it("strips stega from variant and size so a secondary CTA stays secondary", () => {
+    const block = toContentBlock({
+      __typename: "LinkButtonRecord",
+      id: "block-5",
+      label: "See fixtures",
+      href: "/mens-schedule",
+      variant: "secondary\u200B",
+      size: "large\u200B",
+    })
+
+    expect(block).toMatchObject({ variant: "secondary", size: "large" })
   })
 })
 
@@ -833,6 +851,87 @@ describe("toContentBlock — external media", () => {
         poster: "https://res.cloudinary.com/demo/video/upload/so_0/dog.jpg",
       },
     })
+  })
+})
+
+describe("toHomepageHero", () => {
+  /** A complete hero record, shaped the way the CDA returns it. */
+  function heroFixture(): DatoHomepageHeroRecord {
+    return {
+      __typename: "HomepageHeroRecord",
+      id: "hero-1",
+      title: "Forged in <em>Pittsburgh.</em>",
+      subline: "Sample supporting line.",
+      media: {
+        __typename: "ExternalMediaBlockRecord",
+        id: "media-1",
+        desktop: {
+          secure_url: "https://res.cloudinary.com/demo/image/upload/hero.jpg",
+          public_id: "hero",
+          resource_type: "image",
+          width: 1600,
+          height: 900,
+        },
+        priority: false,
+      },
+      primaryAction: {
+        __typename: "LinkButtonRecord",
+        id: "action-1",
+        label: "Join the team",
+        href: "/contact",
+        variant: "primary",
+      },
+      secondaryAction: {
+        __typename: "LinkButtonRecord",
+        id: "action-2",
+        label: "See fixtures",
+        href: "/mens-schedule",
+        variant: "secondary",
+      },
+    }
+  }
+
+  it("maps the hero and forces its media above the fold", () => {
+    expect(toHomepageHero(heroFixture())).toMatchObject({
+      id: "hero-1",
+      title: "Forged in <em>Pittsburgh.</em>",
+      media: { kind: "externalMedia", priority: true },
+      primaryAction: { kind: "linkButton", variant: "primary" },
+      secondaryAction: { kind: "linkButton", variant: "secondary" },
+      meta: [],
+    })
+  })
+
+  it("keeps at most four non-blank meta strings", () => {
+    expect(
+      toHomepageHero({
+        ...heroFixture(),
+        metaItems: ["Women's - D1", 7, "  ", "Men's - D1", "Pittsburgh, PA", "Extra"],
+      })
+    ).toMatchObject({
+      meta: ["Women's - D1", "Men's - D1", "Pittsburgh, PA", "Extra"],
+    })
+  })
+
+  it("strips stega from the headline so the em markers survive a draft read", () => {
+    expect(
+      toHomepageHero({
+        ...heroFixture(),
+        title: "Forged in <em>Pitt\u200Bsburgh.</em>",
+      })
+    ).toMatchObject({ title: "Forged in <em>Pittsburgh.</em>" })
+  })
+
+  it("returns null when the page has no hero", () => {
+    expect(toHomepageHero(null)).toBeNull()
+  })
+
+  it("returns null when the required media is absent", () => {
+    expect(toHomepageHero({ ...heroFixture(), media: null })).toBeNull()
+  })
+
+  it("returns null when the required primary action is absent", () => {
+    expect(toHomepageHero({ ...heroFixture(), primaryAction: null })).toBeNull()
   })
 })
 

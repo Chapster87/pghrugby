@@ -192,6 +192,33 @@ export type ContentBlock =
 export type ContentBlockKind = ContentBlock["kind"]
 
 /**
+ * A reusable homepage hero record.
+ *
+ * The hero is a model, not a block: editors author a record once and a page
+ * selects it with a single link. It is therefore *not* a member of
+ * `ContentBlock` and never goes through `RenderBlocks` or the block registry.
+ *
+ * Its title keeps the `<em>` markers as written; the renderer parses only that
+ * tag and shows every other character as text (`parseHeadline`).
+ */
+export type HomepageHero = {
+  /** The record id. */
+  id: string
+  /** The headline, with `<em>` marking the stadium-gold words. */
+  title: string
+  /** The single supporting sentence under the headline. */
+  subline: string
+  /** The full-bleed media behind the overlay. Always above the fold. */
+  media: ExternalMediaBlock
+  /** The primary call to action. */
+  primaryAction: LinkButtonBlock
+  /** The secondary call to action, or null when the hero has only one. */
+  secondaryAction: LinkButtonBlock | null
+  /** Up to four short strings, rendered in a dot-separated row. */
+  meta: string[]
+}
+
+/**
  * A reference to a record embedded in structured text.
  *
  * A record exists independently of the content that mentions it, so this carries
