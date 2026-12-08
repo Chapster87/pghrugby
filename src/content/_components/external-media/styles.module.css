@@ -1,0 +1,19 @@
+/* The block is a bare media element: the caller owns the frame's background,
+   radius and clipping. Sizing stays here so every use measures the same way. */
+.root {
+  display: block;
+  width: 100%;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A source the adapter could not measure has no intrinsic size; without a
+   fallback it would collapse to the video element's default 300 × 150 box. */
+.unmeasured {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}

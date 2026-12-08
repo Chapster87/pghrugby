@@ -4,6 +4,7 @@ import type {
   ColumnsSplit,
   ContentBlock,
   ContentImage,
+  ExternalMediaSource,
   InlineImageAlignment,
   InlineImageBlock,
   InlineImageWidth,
@@ -20,6 +21,7 @@ import type { DatoAsset, DatoBlockRecord, DatoStructuredText } from "./types"
 type CloudinaryUpload = {
   secure_url?: unknown
   public_id?: unknown
+  resource_type?: unknown
   width?: unknown
   height?: unknown
 }
@@ -89,6 +91,91 @@ function assetImage(
     alt: altOverride ?? asset.alt ?? "",
     width: asset.width ?? null,
     height: asset.height ?? null,
+  }
+}
+
+/**
+ * Derive a video's first-frame poster URL from its Cloudinary upload.
+ *
+ * Cloudinary serves a still at
+ * `…/video/upload/<transformation>/so_0/<version>/<public_id>.jpg`. The poster is
+ * built by reusing everything between `/video/upload/` and the public id the
+ * source supplied — the transformation path and version — and inserting the
+ * `so_0` seek transformation after any signed-delivery prefix
+ * (`s--<signature>--`), which must stay first or the signed upload returns 401.
+ *
+ * The URL is only parsed after stega is stripped: a draft read would otherwise
+ * leave invisible characters inside the marker and silently stop matching. Any
+ * URL the upload cannot describe — no public id, a different file name, a
+ * non-video path — yields null rather than a broken poster link.
+ *
+ * @param upload - The Cloudinary video upload.
+ * @returns The poster URL, or null when it cannot be derived.
+ */
+function cloudinaryVideoPoster(upload: CloudinaryUpload): string | null {
+  const secureUrl =
+    typeof upload.secure_url === "string" ? stripStega(upload.secure_url) : null
+  const publicId =
+    typeof upload.public_id === "string" ? stripStega(upload.public_id) : null
+  if (!secureUrl || !publicId) return null
+
+  const marker = "/video/upload/"
+  const markerIndex = secureUrl.indexOf(marker)
+  if (markerIndex < 0) return null
+
+  const head = secureUrl.slice(0, markerIndex + marker.length)
+  const rest = secureUrl.slice(markerIndex + marker.length).split("?")[0]
+  const cleanId = publicId.replace(/^\/+/, "")
+
+  // Everything before the public id is the transformation path, the version and
+  // any signature. The URL must end with `<public_id>.<extension>`; when it does
+  // not, the upload's own fields describe a different file and a poster built
+  // from them would be a guess.
+  const idIndex = rest.indexOf(cleanId)
+  if (idIndex < 0) return null
+
+  const prefix = rest.slice(0, idIndex)
+  const filename = rest.slice(idIndex)
+  const extension = filename.slice(filename.lastIndexOf("."))
+  if (!filename.startsWith(`${cleanId}.`) || !extension) return null
+
+  // Keep the signature first: it signs everything that follows.
+  const signature = prefix.match(/^s--[^/]+--\//)
+  const insertAt = signature ? signature[0].length : 0
+  const withSeek = prefix.slice(0, insertAt) + "so_0/" + prefix.slice(insertAt)
+
+  return `${head}${withSeek}${cleanId}.jpg`
+}
+
+/**
+ * Map a Cloudinary upload to a canonical external media source.
+ *
+ * `resource_type` is what decides image vs video; an absent or unknown value is
+ * treated as an image, because only a video needs the video element and its
+ * poster. The poster is never authored: it is derived from the upload, the same
+ * way the URL and dimensions are.
+ *
+ * @param value - The raw JSON field holding the upload.
+ * @returns The source, or null when the field carries no usable URL.
+ */
+function cloudinaryMedia(value: unknown): ExternalMediaSource | null {
+  const upload = readCloudinaryUpload(value)
+  if (!upload) return null
+
+  const src =
+    typeof upload.secure_url === "string" ? stripStega(upload.secure_url) : null
+  if (!src) return null
+
+  const isVideo =
+    typeof upload.resource_type === "string" &&
+    stripStega(upload.resource_type) === "video"
+
+  return {
+    type: isVideo ? "video" : "image",
+    src,
+    poster: isVideo ? cloudinaryVideoPoster(upload) : null,
+    width: typeof upload.width === "number" ? upload.width : null,
+    height: typeof upload.height === "number" ? upload.height : null,
   }
 }
 
@@ -338,6 +425,25 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         gap: narrowGap(record.gap),
         alignment: narrowColumnsAlignment(record.alignment),
         columns: [toRichText(record.columnOne), toRichText(record.columnTwo)],
+      }
+    }
+
+    case "ExternalMediaBlockRecord": {
+      // The desktop source is required: a block with no wide-viewport media has
+      // nothing to render. A missing mobile source is the normal case and means
+      // "use the desktop one at every width", not a second authoring path.
+      const desktop = cloudinaryMedia(record.desktop)
+      if (!desktop) return null
+
+      return {
+        kind: "externalMedia",
+        id: record.id,
+        desktop,
+        mobile: cloudinaryMedia(record.mobile),
+        alt: record.alt ?? null,
+        autoplay: record.autoplay ?? true,
+        loop: record.loop ?? true,
+        priority: record.priority ?? false,
       }
     }
 

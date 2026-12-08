@@ -89,6 +89,16 @@ export const leafBlocksFragment = graphql(
         size
         openInNewTab
       }
+      ... on ExternalMediaBlockRecord {
+        id
+        __typename
+        desktop
+        mobile
+        alt
+        autoplay
+        loop
+        priority
+      }
     }
   `,
   [fileFieldFragment]
