@@ -44,6 +44,20 @@ Two operational consequences:
   until the data is confirmed present somewhere else, because a run that fails
   part-way through the primary has no rollback.
 
+### Keep schema migrations; delete one-off data scripts
+
+`migrations/*.ts` are the schema's only history. DatoCMS records *that* a
+filename ran, not what it did, so a deleted script leaves a restored or rebuilt
+environment unable to reach the current schema. **Keep every applied schema
+migration**, including any whose change a later migration reverses: the pair is
+what documents the history. Never tidy them away, and do not squash them; there
+is no squash path that does not need the files.
+
+One-off data and import scripts are the opposite. They are hand-run, they go
+stale, and a second run corrupts data. Delete them once their effect is verified
+in production, and record what ran in an audit-trail comment on the migration
+that followed, as the purge in #147 did.
+
 ## Coding conventions
 
 - **Node is pinned by `.nvmrc`** to **`24`**, the Active LTS. Run `nvm use` before
