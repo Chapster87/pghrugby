@@ -45,25 +45,18 @@ export default async function ContactUs() {
   return (
     <SidebarLayout>
       <div className={`${contentStyles.contentBlock} ${s.contactPage}`}>
-        <Heading level="h1" className={s.pageHeading}>
-          Contact Us
-        </Heading>
-
         <div className={s.contactIntro}>
-          <Heading level="h3" className={s.descHeadline}>
-            Interested in joining?!? Need some info, or want to ask the club a
-            question?
+          <Heading level="h1" className={s.pageHeading}>
+            Contact Us
           </Heading>
-          <Text>
-            Below you will find links to all of our social media platforms as
-            well as a form to email us. We are extremely active on social media
-            and try to respond as soon as possible.
+          <Text className={s.pageSubline}>
+            Want to join the club, or have a question for a team? Reach us on
+            social media — that is where we are quickest to answer — or send us
+            an email below.
           </Text>
         </div>
 
-        <div className={s.contactForm}>
-          <ContactForm socialsData={socialSettings} />
-        </div>
+        <ContactForm socialsData={socialSettings} />
       </div>
     </SidebarLayout>
   )
