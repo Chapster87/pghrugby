@@ -68,7 +68,7 @@
     color: var(--color-grey-900);
 
     .socialArrow {
-      color: var(--color-gold-800);
+      color: var(--color-gold);
       transform: translate(2px, -2px);
     }
   }
@@ -82,7 +82,7 @@
 .socialIcon {
   display: flex;
   flex: none;
-  color: var(--color-gold-800);
+  color: var(--color-gold);
 }
 
 .socialText {
