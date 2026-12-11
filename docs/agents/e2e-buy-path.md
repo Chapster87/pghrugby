@@ -84,7 +84,9 @@ build and start (`NEXT_PUBLIC_*` is inlined at build):
 - `NEXT_PUBLIC_BASE_URL=http://127.0.0.1:8000` — **identical to the browser
   origin**. The cart is `localStorage`, so a differing origin (`localhost` vs
   `127.0.0.1`) would leave the post-Checkout redirect on a cartless origin.
-- a non-secret `RESEND_API_KEY` placeholder.
+
+No `RESEND_API_KEY` placeholder: since #140 the contact route builds its Resend
+client inside the handler, so a server with no Resend key still builds and starts.
 
 Stripe **secret and publishable test keys** are left to `.env.local` locally
 (`sk_test_…` / `pk_test_…`); CI supplies `STRIPE_SECRET_KEY_TEST` and

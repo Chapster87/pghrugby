@@ -69,9 +69,6 @@ export const E2E_SERVICE_ROLE_KEY = SERVICE_ROLE_KEY
 export const E2E_PORT = 8000
 export const E2E_BASE_URL = `http://127.0.0.1:${E2E_PORT}`
 
-/** Non-secret placeholder: the build only needs the Resend key to be constructible. */
-const RESEND_PLACEHOLDER = "re_e2e_placeholder_not_a_real_key"
-
 /**
  * The env for the `webServer` command. Inherits the ambient process env (so CI's
  * secret-provided CMS/Stripe-test vars flow through) and then forces the
@@ -84,5 +81,4 @@ export const e2eWebServerEnv: Record<string, string> = {
   STRIPE_ENV: "test",
   NEXT_PUBLIC_STRIPE_ENV: "test",
   NEXT_PUBLIC_BASE_URL: E2E_BASE_URL,
-  RESEND_API_KEY: RESEND_PLACEHOLDER,
 }

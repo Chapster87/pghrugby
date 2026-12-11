@@ -125,7 +125,6 @@ jobs:
       DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN: ${{ secrets.DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN }}
       CMS_GRAPHQL_URL: ${{ secrets.CMS_GRAPHQL_URL }}
       CMS_API_TOKEN: ${{ secrets.CMS_API_TOKEN }}
-      RESEND_API_KEY: re_ci_build_placeholder_not_a_real_key
       STRIPE_SECRET_KEY_TEST: ${{ secrets.STRIPE_SECRET_KEY_TEST }}
       NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY_TEST: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY_TEST }}
     steps:
@@ -166,19 +165,16 @@ jobs:
     # `src/lib/util/env.ts` throws in a production build with no origin.
     #
     # These are repository secrets, seeded by hand — see #127. Live billing
-    # credentials (Stripe) and the Supabase service role are deliberately absent:
-    # the Stripe client is null-safe, Supabase is on the write path only, and the
-    # calendar page degrades to an empty list, so none of them is needed to build.
+    # credentials (Stripe), the Supabase service role and Resend are deliberately
+    # absent: the Stripe client is null-safe, Supabase is on the write path only,
+    # the calendar page degrades to an empty list, and the contact route builds
+    # its Resend client inside the handler (#140), so none of them is needed to
+    # build.
     env:
       NEXT_PUBLIC_BASE_URL: ${{ secrets.NEXT_PUBLIC_BASE_URL }}
       DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN: ${{ secrets.DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN }}
       CMS_GRAPHQL_URL: ${{ secrets.CMS_GRAPHQL_URL }}
       CMS_API_TOKEN: ${{ secrets.CMS_API_TOKEN }}
-      # `src/app/api/send-contact-email/route.ts` constructs its Resend client at
-      # module scope, which throws on a missing key as Next collects route config
-      # during the build. The route is never invoked by a build, so a non-secret
-      # placeholder is enough to construct it; the handler still guards real use.
-      RESEND_API_KEY: re_ci_build_placeholder_not_a_real_key
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

@@ -30,6 +30,7 @@ One runtime surface — the Next.js app at the repo root — after the Medusa/Sa
 | `RESEND_FROM_EMAIL`                                 | contact form `from` (default `web@pghrugby.com`)                                                                                                           | Resend                  | **Stay**                                                                               |
 | `GOOGLE_CALENDAR_API_KEY`                           | `calendar/page.tsx`                                                                                                                                        | Google Calendar         | **Stay** — server-only (renamed from `NEXT_PUBLIC_GOOGLE_API_KEY`)                     |
 | `NEXT_PUBLIC_GOOGLE_RECAPTCHA_SITE_KEY`             | `components/contact-form`                                                                                                                                  | reCAPTCHA               | **Stay**                                                                               |
+| `GOOGLE_RECAPTCHA_SECRET_KEY`                       | `api/send-contact-email` — server-side siteverify (#140)                                                                                                   | reCAPTCHA               | **Stay** — server-only, never `NEXT_PUBLIC_`; set in Netlify by the owner              |
 | `CMS_GRAPHQL_URL`                                   | `src/lib/forgecms/execute-query.ts` — the instance's CDA endpoint                                                                                          | ForgeCMS                | **Stay** — required, server-only, no fallback                                          |
 | `CMS_API_TOKEN`                                     | site CDA `x-api-key` (delivery key)                                                                                                                        | ForgeCMS                | **Stay**                                                                               |
 | `NEXT_PUBLIC_CMS_PRODUCT_NAME`                      | admin chrome wordmark                                                                                                                                      | ForgeCMS                | **Move to the instance** — the admin is `cms.pghrugby.com`                             |
@@ -88,6 +89,7 @@ RESEND_FROM_EMAIL=web@pghrugby.com
 # Google
 GOOGLE_CALENDAR_API_KEY=
 NEXT_PUBLIC_GOOGLE_RECAPTCHA_SITE_KEY=
+GOOGLE_RECAPTCHA_SECRET_KEY=
 
 # Cache invalidation. The receiver is src/app/api/revalidate/route.ts.
 # ForgeCMS authentications by HMAC signature; DatoCMS uses the shared secret below.
