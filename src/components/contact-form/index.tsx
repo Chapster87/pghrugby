@@ -6,10 +6,7 @@ import { ArrowUpRight } from "lucide-react"
 import {
   FaFacebook,
   FaInstagram,
-  FaLinkedinIn,
-  FaTiktok,
-  FaTwitter,
-  FaYoutube,
+  FaXTwitter,
 } from "react-icons/fa6"
 
 import Button from "@components/button"
@@ -26,9 +23,6 @@ export type SocialMedia = {
   facebookUrl?: string
   instagramUrl?: string
   twitterUrl?: string
-  linkedinUrl?: string
-  youtubeUrl?: string
-  tiktokUrl?: string
 }
 
 type SocialLink = {
@@ -139,31 +133,7 @@ export default function ContactForm({
       name: "X",
       action: "Message us",
       href: socialsData.twitterUrl,
-      icon: <FaTwitter size={22} aria-hidden />,
-    })
-  }
-  if (socialsData?.linkedinUrl) {
-    socialLinks.push({
-      name: "LinkedIn",
-      action: "Connect",
-      href: socialsData.linkedinUrl,
-      icon: <FaLinkedinIn size={22} aria-hidden />,
-    })
-  }
-  if (socialsData?.youtubeUrl) {
-    socialLinks.push({
-      name: "YouTube",
-      action: "Watch",
-      href: socialsData.youtubeUrl,
-      icon: <FaYoutube size={22} aria-hidden />,
-    })
-  }
-  if (socialsData?.tiktokUrl) {
-    socialLinks.push({
-      name: "TikTok",
-      action: "Watch",
-      href: socialsData.tiktokUrl,
-      icon: <FaTiktok size={22} aria-hidden />,
+      icon: <FaXTwitter size={22} aria-hidden />,
     })
   }
 
@@ -242,8 +212,7 @@ export default function ContactForm({
             Find us on social
           </Heading>
           <Text className={s.socialCopy}>
-            The fastest way to reach the club. Follow the Forge and send us a
-            message where you already are.
+            The fastest way to reach the club is a direct message.
           </Text>
         </div>
 

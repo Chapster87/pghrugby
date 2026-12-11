@@ -8,30 +8,29 @@
   }
 }
 
-/* Socials lead: a dark band so the primary contact route reads first. */
+/* Socials lead, but as a light band so the form stays the hero of the page. */
 .socialPanel {
-  padding: 24px;
+  padding: 16px;
   border-radius: 8px;
-  background-color: var(--color-grey-900);
-  color: var(--color-white);
+  background-color: var(--color-grey-100);
+  color: var(--color-grey-900);
 
   @media (--viewport-md-up) {
-    padding: 32px;
+    padding: 20px;
   }
 }
 
 .socialIntro {
   max-width: 60ch;
-  padding-bottom: 24px;
+  padding-bottom: 12px;
 }
 
 .socialHeading {
-  margin-bottom: 8px;
-  color: var(--color-white);
+  margin-bottom: 4px;
 }
 
 .socialCopy {
-  color: var(--color-grey-300);
+  color: var(--color-grey-700);
 }
 
 .socialLinks {
@@ -43,10 +42,6 @@
   list-style: none;
 
   @media (--viewport-sm-up) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (--viewport-md-up) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -55,11 +50,12 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 64px;
-  padding: 12px 16px;
-  border: 1px solid var(--color-grey-700);
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-grey-300);
   border-radius: 4px;
-  color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-grey-900);
   text-decoration: none;
   transition:
     border-color 0.2s ease,
@@ -68,11 +64,11 @@
   &:hover,
   &:focus-visible {
     border-color: var(--color-gold);
-    background-color: var(--color-grey-800);
-    color: var(--color-white);
+    background-color: var(--color-gold-100);
+    color: var(--color-grey-900);
 
     .socialArrow {
-      color: var(--color-gold);
+      color: var(--color-gold-800);
       transform: translate(2px, -2px);
     }
   }
@@ -86,7 +82,7 @@
 .socialIcon {
   display: flex;
   flex: none;
-  color: var(--color-gold);
+  color: var(--color-gold-800);
 }
 
 .socialText {
@@ -108,12 +104,12 @@
 
 .socialAction {
   font-size: 0.8125rem;
-  color: var(--color-grey-300);
+  color: var(--color-grey-700);
 }
 
 .socialArrow {
   flex: none;
-  color: var(--color-grey-500);
+  color: var(--color-grey-700);
   transition:
     color 0.2s ease,
     transform 0.2s ease;
