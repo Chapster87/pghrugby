@@ -33,7 +33,7 @@ const validPayload = {
 
 /** Stubs global fetch as Google's siteverify answering with `body`. */
 function stubSiteverify(body: unknown) {
-  const fetcher = vi.fn(async () => ({
+  const fetcher = vi.fn(async (_url: string, _init: RequestInit) => ({
     ok: true,
     status: 200,
     json: async () => body,
@@ -95,9 +95,9 @@ describe("POST /api/send-contact-email", () => {
 
   it("returns 500 when Resend is not configured", async () => {
     delete process.env.RESEND_API_KEY
-    // The client is constructed inside the handler; a missing key must not throw
-    // at import time or during a `next build`.
-    expect(() => resendSend).not.toThrow()
+    // The client is constructed inside the handler after this guard, so the
+    // import at the top of this file already proves a missing key does not
+    // throw during a `next build` (the CI build gate runs with no key at all).
 
     const res = await post(validPayload)
 
@@ -123,9 +123,48 @@ describe("POST /api/send-contact-email", () => {
       html: string
     }
     expect(sent.to).toBe("web@pghrugby.com")
-    expect(sent.replyTo).toBe("<b>Alex</b> <alex@example.com>")
+    // Brackets are stripped from the display name, so the header keeps exactly
+    // one address group.
+    expect(sent.replyTo).toBe("b Alex /b <alex@example.com>")
     expect(sent.html).not.toContain("<script>")
     expect(sent.html).toContain("&lt;b&gt;Alex&lt;/b&gt;")
     expect(sent.html).toContain("line one<br>line &lt;script&gt;")
+  })
+
+  it("cannot break out of the Reply-To address group", async () => {
+    stubSiteverify({ success: true })
+
+    const res = await post({
+      ...validPayload,
+      name: `X <evil@example.com>\r\nBcc: victim@example.com`,
+    })
+
+    expect(res.status).toBe(200)
+    const sent = resendSend.mock.calls[0][0] as unknown as { replyTo: string }
+    expect(sent.replyTo).toBe(
+      "X evil@example.com Bcc: victim@example.com <alex@example.com>"
+    )
+    expect(sent.replyTo.match(/</g)).toHaveLength(1)
+    expect(sent.replyTo.match(/>/g)).toHaveLength(1)
+    expect(sent.replyTo).not.toMatch(/[\r\n]/)
+  })
+
+  it("forwards the caller's address to siteverify", async () => {
+    const fetcher = stubSiteverify({ success: true })
+
+    const res = await POST(
+      new Request("http://localhost:8000/api/send-contact-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-forwarded-for": "203.0.113.7, 10.0.0.1",
+        },
+        body: JSON.stringify(validPayload),
+      })
+    )
+
+    expect(res.status).toBe(200)
+    const init = fetcher.mock.calls[0][1] as unknown as { body: string }
+    expect(new URLSearchParams(init.body).get("remoteip")).toBe("203.0.113.7")
   })
 })

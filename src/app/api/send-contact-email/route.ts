@@ -5,6 +5,7 @@ import {
   CONTACT_CONTEXTS,
   buildContactEmailHtml,
   parseContactPayload,
+  sanitizeDisplayName,
 } from "@lib/contact/contact-message"
 import { verifyRecaptchaToken } from "@lib/contact/verify-recaptcha"
 
@@ -63,9 +64,14 @@ export async function POST(req: Request) {
       return badRequest("reCAPTCHA is not configured.")
     }
 
+    // Netlify (and any proxy) appends the caller's address; the first hop is
+    // the submitter. Google may use it in scoring.
+    const remoteIp = req.headers.get("x-forwarded-for")?.split(",")[0]
+
     const verified = await verifyRecaptchaToken({
       secret,
       token: readRecaptchaToken(body),
+      remoteIp,
     })
     if (!verified) {
       return badRequest("Please complete the reCAPTCHA and try again.")
@@ -78,14 +84,15 @@ export async function POST(req: Request) {
     const subject = `Website Message - From: ${contextSubject}`
     const html = buildContactEmailHtml({ name, email, message })
 
-    // Header values cannot contain line breaks; the name is submitter input.
-    const replyName = name.replace(/[\r\n]+/g, " ")
+    // Header values cannot contain line breaks, and brackets would close the
+    // address group; the name is submitter input.
+    const replyName = sanitizeDisplayName(name)
 
     const resend = new Resend(process.env.RESEND_API_KEY)
     const data = await resend.emails.send({
       from,
       to,
-      replyTo: `${replyName} <${email}>`,
+      replyTo: replyName ? `${replyName} <${email}>` : email,
       subject,
       html,
     })

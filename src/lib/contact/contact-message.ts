@@ -114,6 +114,20 @@ function readString(value: unknown): string {
 }
 
 /**
+ * Makes a submitter's name safe to use as a `Reply-To` display name.
+ *
+ * Angle brackets would close or open the `<address>` group, and CR/LF would
+ * start a new header; both become a single space, which is also collapsed.
+ * The address itself is validated separately.
+ *
+ * @param name - Submitter-provided name.
+ * @returns A display name with no brackets or line breaks.
+ */
+export function sanitizeDisplayName(name: string): string {
+  return name.replace(/[<>\r\n]+/g, " ").replace(/\s+/g, " ").trim()
+}
+
+/**
  * Validates a contact-form body.
  *
  * Unknown contexts fall back to `general` (existing behaviour); the email must

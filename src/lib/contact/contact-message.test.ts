@@ -6,6 +6,7 @@ import {
   isValidEmail,
   parseContactPayload,
   resolveContactContext,
+  sanitizeDisplayName,
 } from "./contact-message"
 
 describe("resolveContactContext", () => {
@@ -58,6 +59,18 @@ describe("isValidEmail", () => {
     expect(isValidEmail(undefined)).toBe(false)
     expect(isValidEmail(42)).toBe(false)
     expect(isValidEmail(`${"a".repeat(250)}@example.com`)).toBe(false)
+  })
+})
+
+describe("sanitizeDisplayName", () => {
+  it("removes brackets and line breaks from a display name", () => {
+    expect(sanitizeDisplayName(`X <evil@example.com>`)).toBe("X evil@example.com")
+    expect(sanitizeDisplayName("Alex\r\nContact")).toBe("Alex Contact")
+    expect(sanitizeDisplayName("  Alex   Contact  ")).toBe("Alex Contact")
+  })
+
+  it("leaves an ordinary name alone", () => {
+    expect(sanitizeDisplayName("Alex O'Connor")).toBe("Alex O'Connor")
   })
 })
 

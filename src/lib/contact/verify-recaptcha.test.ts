@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest"
 
-import { RECAPTCHA_VERIFY_URL, verifyRecaptchaToken } from "./verify-recaptcha"
+import {
+  RECAPTCHA_TIMEOUT_MS,
+  RECAPTCHA_VERIFY_URL,
+  verifyRecaptchaToken,
+} from "./verify-recaptcha"
 
 /** Builds a fake `fetch` that records its call and answers with `body`. */
 function fakeFetch(body: unknown, status = 200) {
@@ -29,6 +33,50 @@ describe("verifyRecaptchaToken", () => {
     const params = new URLSearchParams(init.body as string)
     expect(params.get("secret")).toBe("server-secret")
     expect(params.get("response")).toBe("browser-token")
+  })
+
+  it("bounds the call with an abort timeout", async () => {
+    const fetcher = fakeFetch({ success: true })
+
+    await verifyRecaptchaToken({
+      secret: "server-secret",
+      token: "browser-token",
+      fetcher: fetcher as unknown as typeof fetch,
+    })
+
+    const [, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit]
+    expect(init.signal).toBeInstanceOf(AbortSignal)
+    expect(RECAPTCHA_TIMEOUT_MS).toBe(5_000)
+  })
+
+  it("fails closed when the request is aborted", async () => {
+    const fetcher = vi.fn(async (_url: string, init: RequestInit) => {
+      if (init.signal?.aborted) throw new DOMException("aborted", "AbortError")
+      throw new DOMException("The operation timed out.", "TimeoutError")
+    })
+
+    const ok = await verifyRecaptchaToken({
+      secret: "server-secret",
+      token: "browser-token",
+      fetcher: fetcher as unknown as typeof fetch,
+    })
+
+    expect(ok).toBe(false)
+  })
+
+  it("forwards the submitter's address when it is known", async () => {
+    const fetcher = fakeFetch({ success: true })
+
+    await verifyRecaptchaToken({
+      secret: "server-secret",
+      token: "browser-token",
+      remoteIp: "203.0.113.7",
+      fetcher: fetcher as unknown as typeof fetch,
+    })
+
+    const [, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit]
+    const params = new URLSearchParams(init.body as string)
+    expect(params.get("remoteip")).toBe("203.0.113.7")
   })
 
   it("returns false when Google says the token is invalid", async () => {
