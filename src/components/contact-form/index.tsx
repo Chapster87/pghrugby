@@ -1,21 +1,103 @@
 "use client"
 
-import { useRef, useState } from "react"
-import Link from "@components/link"
-import Heading from "@components/typography/heading"
-import Button from "@components/button"
-import { FaFacebook, FaInstagram, FaTwitter } from "react-icons/fa6"
+import React, { useRef, useState } from "react"
 import ReCAPTCHA from "react-google-recaptcha"
+import { ArrowUpRight } from "lucide-react"
+import {
+  FaFacebook,
+  FaInstagram,
+  FaXTwitter,
+} from "react-icons/fa6"
+
+import Button from "@components/button"
 import Field from "@components/field"
 import Form from "@components/form"
+import Link from "@components/link"
+import Select from "@components/select"
+import Heading from "@components/typography/heading"
+import Text from "@components/typography/text"
+
 import s from "./style.module.css"
 
 export type SocialMedia = {
-  facebookUrl: string
-  instagramUrl: string
-  twitterUrl: string
+  facebookUrl?: string
+  instagramUrl?: string
+  twitterUrl?: string
 }
 
+type SocialLink = {
+  name: string
+  /** What following the link does, named in the network's own vocabulary. */
+  action: string
+  href: string
+  icon: React.ReactNode
+}
+
+type Feedback = {
+  tone: "success" | "error"
+  title: string
+  detail?: string
+}
+
+/**
+ * The dropdown's options, kept as the same optgroups, labels and values as the
+ * native `<select>` this replaced — the route maps these values to inboxes.
+ */
+const DEPARTMENTS = [
+  {
+    label: "General",
+    options: [{ value: "general", label: "General Club Inquiry" }],
+  },
+  {
+    label: "Membership",
+    options: [
+      { value: "womens-membership", label: "Women's Team Membership" },
+      { value: "mens-membership", label: "Men's Team Membership" },
+    ],
+  },
+  {
+    label: "Match Scheduling",
+    options: [
+      { value: "womens-matchsec", label: "Women's Match Secretary" },
+      { value: "mens-matchsec", label: "Men's Match Secretary" },
+    ],
+  },
+  {
+    label: "Website",
+    options: [
+      { value: "website", label: "Website Question or Technical Issue" },
+    ],
+  },
+]
+
+/**
+ * Turns whatever the route failed with into one visitor-facing line. The route
+ * returns `{ error }` with an HTTP error status, and a proxy or crash can return
+ * no JSON at all, so this never throws and always has something to show.
+ */
+async function readServerMessage(
+  response: Response
+): Promise<string | undefined> {
+  try {
+    const body = await response.json()
+    const error = body?.error
+    if (typeof error === "string" && error) return error
+    if (error && typeof error.message === "string" && error.message) {
+      return error.message
+    }
+  } catch {
+    // No JSON body — fall through to the generic message below.
+  }
+  return undefined
+}
+
+/**
+ * The contact page's two contact routes. Social links lead — most visitors
+ * reach the club there — followed by the email form, both built on the shared
+ * form controls.
+ *
+ * @param socialsData - The club's social URLs from the DatoCMS social settings.
+ */
 export default function ContactForm({
   socialsData,
 }: {
@@ -23,233 +105,283 @@ export default function ContactForm({
 }) {
   const recaptchaRef = useRef<ReCAPTCHA>(null)
   const formRef = useRef<HTMLFormElement>(null)
+  const [department, setDepartment] = useState("general")
   const [captchaError, setCaptchaError] = useState("")
-  const [formStatus, setFormStatus] = useState<string>("")
-  const [resetKey, setResetKey] = useState<number>(0)
+  const [feedback, setFeedback] = useState<Feedback | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [resetKey, setResetKey] = useState(0)
+
+  const socialLinks: SocialLink[] = []
+  if (socialsData?.facebookUrl) {
+    socialLinks.push({
+      name: "Facebook",
+      action: "Message us",
+      href: socialsData.facebookUrl,
+      icon: <FaFacebook size={22} aria-hidden />,
+    })
+  }
+  if (socialsData?.instagramUrl) {
+    socialLinks.push({
+      name: "Instagram",
+      action: "Send a DM",
+      href: socialsData.instagramUrl,
+      icon: <FaInstagram size={22} aria-hidden />,
+    })
+  }
+  if (socialsData?.twitterUrl) {
+    socialLinks.push({
+      name: "X",
+      action: "Message us",
+      href: socialsData.twitterUrl,
+      icon: <FaXTwitter size={22} aria-hidden />,
+    })
+  }
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const recaptchaValue = recaptchaRef.current?.getValue()
-    if (!recaptchaValue) {
-      setCaptchaError("Please verify you are not a robot.")
+    const recaptchaToken = recaptchaRef.current?.getValue()
+
+    if (!recaptchaToken) {
+      setCaptchaError("Please tick the box to confirm you're not a robot.")
       return
     }
+
     setCaptchaError("")
+    setFeedback(null)
+    setIsSubmitting(true)
 
     const formData = new FormData(event.currentTarget)
-    const name = formData.get("name") as string
-    const email = formData.get("email") as string
-    const message = formData.get("message") as string
-    const context =
-      (formData.get("concerned_department") as string) || "general"
 
     try {
-      const res = await fetch("/api/send-contact-email", {
+      const response = await fetch("/api/send-contact-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, context }),
+        body: JSON.stringify({
+          name: String(formData.get("name") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          message: String(formData.get("message") ?? ""),
+          context: department || "general",
+          recaptchaToken,
+        }),
       })
-      const result = await res.json()
-      if (result.success) {
-        setFormStatus("Message sent successfully!")
-        if (formRef.current) formRef.current.reset()
-        if (recaptchaRef.current) recaptchaRef.current.reset()
-        setResetKey((prev) => prev + 1)
-      } else {
-        let errorMsg = "Failed to send message."
-        if (result.error) {
-          if (typeof result.error === "string") {
-            errorMsg = result.error
-          } else if (typeof result.error === "object" && result.error.message) {
-            errorMsg = result.error.message
-          } else {
-            errorMsg = JSON.stringify(result.error)
-          }
-        }
-        setFormStatus(errorMsg)
+
+      const result = response.ok
+        ? await response.json().catch(() => null)
+        : null
+
+      if (result?.success) {
+        formRef.current?.reset()
+        recaptchaRef.current?.reset()
+        setDepartment("general")
+        setResetKey((previous) => previous + 1)
+        setFeedback({
+          tone: "success",
+          title: "Message sent.",
+          detail:
+            "Thanks — we've got it. We'll reply to the email address you gave us.",
+        })
+        return
       }
-    } catch (err: any) {
-      setFormStatus(err?.message || "Failed to send message.")
+
+      setFeedback({
+        tone: "error",
+        title: "We couldn't send your message.",
+        detail:
+          (await readServerMessage(response)) ??
+          "Please try again, or reach us on social media.",
+      })
+      recaptchaRef.current?.reset()
+    } catch {
+      setFeedback({
+        tone: "error",
+        title: "We couldn't send your message.",
+        detail:
+          "We couldn't reach the server. Check your connection and try again, or reach us on social media.",
+      })
+      recaptchaRef.current?.reset()
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
   return (
     <div className={s.contactMethods}>
-      <div className={s.socialMedia}>
-        <Heading level="h3" className={s.socialHeading}>
-          Social Media
-        </Heading>
-        <ul className={s.socialLinks}>
-          {socialsData && (
-            <>
-              {socialsData.facebookUrl && (
-                <li>
-                  <Link
-                    href={socialsData.facebookUrl}
-                    target="_blank"
-                    className={s.socialLink}
-                  >
-                    <FaFacebook
-                      size={40}
-                      className={`${s.icon} ${s.facebook}`}
-                    />
-                  </Link>
-                </li>
-              )}
-              {socialsData.instagramUrl && (
-                <li>
-                  <Link
-                    href={socialsData.instagramUrl}
-                    target="_blank"
-                    className={s.socialLink}
-                  >
-                    <FaInstagram
-                      size={40}
-                      className={`${s.icon} ${s.instagram}`}
-                    />
-                  </Link>
-                </li>
-              )}
-              {socialsData.twitterUrl && (
-                <li>
-                  <Link
-                    href={socialsData.twitterUrl}
-                    target="_blank"
-                    className={s.socialLink}
-                  >
-                    <FaTwitter size={40} className={`${s.icon} ${s.twitter}`} />
-                  </Link>
-                </li>
-              )}
-            </>
-          )}
-        </ul>
-      </div>
-      <div className={s.contactForm}>
-        <Heading level="h3" className={s.formHeading}>
-          Contact Form
-        </Heading>
+      <section className={s.socialPanel} aria-label="Social media">
+        <div className={s.socialIntro}>
+          <Heading level="h2" className={s.socialHeading}>
+            Find us on social
+          </Heading>
+          <Text className={s.socialCopy}>
+            The fastest way to reach the club is a direct message.
+          </Text>
+        </div>
+
+        {socialLinks.length > 0 && (
+          <ul className={s.socialLinks}>
+            {socialLinks.map((link) => (
+              <li key={link.name}>
+                <Link href={link.href} openInNewTab className={s.socialLink}>
+                  <span className={s.socialIcon}>{link.icon}</span>
+                  <span className={s.socialText}>
+                    <span className={s.socialName}>{link.name}</span>
+                    <span className={s.socialAction}>{link.action}</span>
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden
+                    className={s.socialArrow}
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className={s.formSection} aria-label="Email the club">
+        <div className={s.formIntro}>
+          <Heading level="h2" className={s.formHeading}>
+            Send us a message
+          </Heading>
+          <Text className={s.formCopy}>
+            Prefer email? Use the form below and we&apos;ll route your message
+            to the right person.
+          </Text>
+        </div>
+
         <Form.Root onSubmit={handleSubmit} ref={formRef} key={resetKey}>
-          {formStatus && (
-            <div
-              style={{
-                color:
-                  typeof formStatus === "string" &&
-                  formStatus.includes("success")
-                    ? "green"
-                    : "red",
-                marginBottom: "8px",
-              }}
-            >
-              {formStatus}
-            </div>
-          )}
-          <Field.Root name="name">
-            <div className={s.formFieldLabelWrapper}>
-              <Field.Label required>Name</Field.Label>
-              <Field.Message match="valueMissing">
-                Please enter Name
-              </Field.Message>
-            </div>
-            <Field.Control asChild>
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
+          <div className={s.fieldRow}>
+            <Field.Root name="name">
+              <div className={s.labelRow}>
+                <Field.Label required>Name</Field.Label>
+                <Field.Message match="valueMissing">
+                  Please enter your name
+                </Field.Message>
+              </div>
+              <Field.Control asChild>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                  autoComplete="name"
+                />
+              </Field.Control>
+            </Field.Root>
+
+            <Field.Root name="email">
+              <div className={s.labelRow}>
+                <Field.Label required>Email</Field.Label>
+                <Field.Message match="valueMissing">
+                  Please enter your email
+                </Field.Message>
+              </div>
+              <Field.Control asChild>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                  autoComplete="email"
+                />
+              </Field.Control>
+            </Field.Root>
+          </div>
+
+          <Field.Root name="concerned_department" className={s.fieldFull}>
+            <div className={s.labelRow}>
+              <Field.Label
+                id="contact-department-label"
+                htmlFor="contact-department"
                 required
-                autoComplete="name"
-              />
-            </Field.Control>
-          </Field.Root>
-          <Field.Root name="email">
-            <div className={s.formFieldLabelWrapper}>
-              <Field.Label required>Email</Field.Label>
-              <Field.Message match="valueMissing">
-                Please enter Email
-              </Field.Message>
-            </div>
-            <Field.Control asChild>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="visitor@email.com"
-                required
-                autoComplete="email"
-              />
-            </Field.Control>
-          </Field.Root>
-          <Field.Root name="context">
-            <div className={s.formFieldLabelWrapper}>
-              <Field.Label required>Context for Message</Field.Label>
-              <Field.Message match="valueMissing">
-                Please select a message context
-              </Field.Message>
-            </div>
-            <Field.Control asChild>
-              <select
-                name="concerned_department"
-                required
-                defaultValue="general"
               >
-                <optgroup label="General">
-                  <option value="general">General Club Inquiry</option>
-                </optgroup>
-                <optgroup label="Membership">
-                  <option value="womens-membership">
-                    Women&apos;s Team Membership
-                  </option>
-                  <option value="mens-membership">
-                    Men&apos;s Team Membership
-                  </option>
-                </optgroup>
-                <optgroup label="Match Scheduling">
-                  <option value="womens-matchsec">
-                    Women&apos;s Match Secretary
-                  </option>
-                  <option value="mens-matchsec">
-                    Men&apos;s Match Secretary
-                  </option>
-                </optgroup>
-                <optgroup label="Website">
-                  <option value="website">
-                    Website Question or Technical Issue
-                  </option>
-                </optgroup>
-              </select>
-            </Field.Control>
+                What is this about?
+              </Field.Label>
+            </div>
+            <Select.Root
+              name="concerned_department"
+              value={department}
+              onValueChange={setDepartment}
+            >
+              <Select.Trigger
+                id="contact-department"
+                aria-labelledby="contact-department-label"
+                className={s.controlWide}
+              >
+                <Select.Value placeholder="Choose a topic" />
+                <Select.Icon />
+              </Select.Trigger>
+              <Select.Portal>
+                <Select.Content>
+                  <Select.Viewport>
+                    {DEPARTMENTS.map((group) => (
+                      <Select.Group key={group.label}>
+                        <Select.Label>{group.label}</Select.Label>
+                        {group.options.map((option) => (
+                          <Select.Item key={option.value} value={option.value}>
+                            <Select.ItemIndicator />
+                            <Select.ItemText>{option.label}</Select.ItemText>
+                          </Select.Item>
+                        ))}
+                      </Select.Group>
+                    ))}
+                  </Select.Viewport>
+                </Select.Content>
+              </Select.Portal>
+            </Select.Root>
           </Field.Root>
-          <Field.Root name="message">
-            <div className={s.formFieldLabelWrapper}>
+
+          <Field.Root name="message" className={s.fieldFull}>
+            <div className={s.labelRow}>
               <Field.Label required>Message</Field.Label>
+              <Field.Message match="valueMissing">
+                Please write a message
+              </Field.Message>
             </div>
             <Field.Control asChild>
               <textarea
                 id="message"
                 name="message"
-                placeholder="What's up?"
+                className={s.controlWide}
+                placeholder="What would you like to ask?"
                 required
                 rows={7}
               />
             </Field.Control>
           </Field.Root>
 
-          <div style={{ margin: "16px 0" }}>
+          <div className={s.captcha}>
             <ReCAPTCHA
               ref={recaptchaRef}
               sitekey={process.env.NEXT_PUBLIC_GOOGLE_RECAPTCHA_SITE_KEY}
             />
             {captchaError && (
-              <div style={{ color: "red", marginTop: "8px" }}>
+              <p role="alert" className={s.captchaError}>
                 {captchaError}
-              </div>
+              </p>
             )}
           </div>
+
+          {feedback && (
+            <div
+              role={feedback.tone === "error" ? "alert" : "status"}
+              className={`${s.feedback} ${s[feedback.tone]}`}
+            >
+              <strong className={s.feedbackTitle}>{feedback.title}</strong>
+              {feedback.detail && (
+                <span className={s.feedbackDetail}>{feedback.detail}</span>
+              )}
+            </div>
+          )}
+
           <Form.Submit asChild>
-            <Button>Send</Button>
+            <Button type="submit" isLoading={isSubmitting} className={s.submit}>
+              {isSubmitting ? "Sending…" : "Send"}
+            </Button>
           </Form.Submit>
         </Form.Root>
-      </div>
+      </section>
     </div>
   )
 }

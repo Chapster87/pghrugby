@@ -1,4 +1,211 @@
-.formFieldLabelWrapper {
+.contactMethods {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @media (--viewport-md-up) {
+    gap: 48px;
+  }
+}
+
+/* Socials lead, but as a light band so the form stays the hero of the page. */
+.socialPanel {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--color-grey-100);
+  color: var(--color-grey-900);
+
+  @media (--viewport-md-up) {
+    padding: 20px;
+  }
+}
+
+.socialIntro {
+  max-width: 60ch;
+  padding-bottom: 12px;
+}
+
+.socialHeading {
+  margin-bottom: 4px;
+}
+
+.socialCopy {
+  color: var(--color-grey-700);
+}
+
+.socialLinks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (--viewport-sm-up) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  color: var(--color-grey-900);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-gold);
+    background-color: var(--color-gold-100);
+    color: var(--color-grey-900);
+
+    .socialArrow {
+      color: var(--color-gold);
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.socialIcon {
+  display: flex;
+  flex: none;
+  color: var(--color-gold);
+}
+
+.socialText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.socialName {
+  font-family: var(--font-oswald);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.socialAction {
+  font-size: 0.8125rem;
+  color: var(--color-grey-700);
+}
+
+.socialArrow {
+  flex: none;
+  color: var(--color-grey-700);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: color 0.2s ease;
+  }
+}
+
+.formSection {
+  max-width: 640px;
+}
+
+/* The shared controls cap at 420px; the message box and topic trigger fill the
+   form's measure instead so the column edges line up. */
+.controlWide {
+  max-width: none;
+}
+
+.formIntro {
+  margin-bottom: 24px;
+}
+
+.formHeading {
+  margin-bottom: 8px;
+}
+
+.formCopy {
+  max-width: 65ch;
+  color: var(--color-grey-700);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+
+  @media (--viewport-md-up) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.labelRow {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
+}
+
+.submit {
+  align-self: flex-start;
+  min-width: 160px;
+}
+
+.captcha {
+  padding-top: 4px;
+
+  @media (--viewport-xs) {
+    transform: scale(0.9);
+    transform-origin: left top;
+  }
+}
+
+.captchaError {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  color: var(--color-red);
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: 4px;
+  background-color: var(--color-grey-100);
+  font-size: 0.9375rem;
+
+  &.success {
+    border-color: var(--color-green);
+  }
+
+  &.error {
+    border-color: var(--color-red);
+  }
+}
+
+.feedbackTitle {
+  font-weight: 600;
+  color: var(--color-grey-900);
+}
+
+.feedbackDetail {
+  color: var(--color-grey-700);
 }
