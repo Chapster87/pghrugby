@@ -122,7 +122,7 @@ describe("POST /api/send-contact-email", () => {
       replyTo: string
       html: string
     }
-    expect(sent.to).toBe("admin+website@pghrugby.com")
+    expect(sent.to).toBe("web@pghrugby.com")
     expect(sent.replyTo).toBe("<b>Alex</b> <alex@example.com>")
     expect(sent.html).not.toContain("<script>")
     expect(sent.html).toContain("&lt;b&gt;Alex&lt;/b&gt;")

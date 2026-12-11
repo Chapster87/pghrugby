@@ -16,33 +16,34 @@ const MAX_MESSAGE_LENGTH = 20_000
 /**
  * The dropdown's option keys, their recipients and their subject lines.
  *
- * The `admin+…@pghrugby.com` addresses are the club's routing aliases; the keys
- * are what the contact form posts as `concerned_department`. Keep the
- * `admin+…` mapping as built — changing an address reroutes real mail.
+ * Each department has its own mailbox, so mail goes straight there rather than
+ * through an `admin+…` alias. The keys are what the contact form posts as
+ * `concerned_department`; changing an address reroutes real mail. `general` has
+ * no `general@` mailbox — it is the club address.
  */
 export const CONTACT_CONTEXTS = {
   general: {
-    to: "admin+general@pghrugby.com",
+    to: "club@pghrugby.com",
     subject: "General Club Inquiry",
   },
   "womens-membership": {
-    to: "admin+womensmembership@pghrugby.com",
+    to: "womensmembership@pghrugby.com",
     subject: "Women's Team Membership",
   },
   "mens-membership": {
-    to: "admin+mensmembership@pghrugby.com",
+    to: "mensmembership@pghrugby.com",
     subject: "Men's Team Membership",
   },
   "womens-matchsec": {
-    to: "admin+womensmatchsec@pghrugby.com",
+    to: "womensmatchsec@pghrugby.com",
     subject: "Women's Match Secretary",
   },
   "mens-matchsec": {
-    to: "admin+mensmatchsec@pghrugby.com",
+    to: "mensmatchsec@pghrugby.com",
     subject: "Men's Match Secretary",
   },
   website: {
-    to: "admin+website@pghrugby.com",
+    to: "web@pghrugby.com",
     subject: "Website Question or Technical Issue",
   },
 } as const

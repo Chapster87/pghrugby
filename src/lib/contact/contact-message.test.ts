@@ -23,21 +23,22 @@ describe("resolveContactContext", () => {
     expect(resolveContactContext(42)).toBe("general")
   })
 
-  it("keeps the admin+ recipient mapping exactly as built", () => {
-    expect(CONTACT_CONTEXTS.general.to).toBe("admin+general@pghrugby.com")
+  it("routes each department to its own mailbox", () => {
+    // `general` has no general@ mailbox; the club address is its recipient.
+    expect(CONTACT_CONTEXTS.general.to).toBe("club@pghrugby.com")
     expect(CONTACT_CONTEXTS["womens-membership"].to).toBe(
-      "admin+womensmembership@pghrugby.com"
+      "womensmembership@pghrugby.com"
     )
     expect(CONTACT_CONTEXTS["mens-membership"].to).toBe(
-      "admin+mensmembership@pghrugby.com"
+      "mensmembership@pghrugby.com"
     )
     expect(CONTACT_CONTEXTS["womens-matchsec"].to).toBe(
-      "admin+womensmatchsec@pghrugby.com"
+      "womensmatchsec@pghrugby.com"
     )
     expect(CONTACT_CONTEXTS["mens-matchsec"].to).toBe(
-      "admin+mensmatchsec@pghrugby.com"
+      "mensmatchsec@pghrugby.com"
     )
-    expect(CONTACT_CONTEXTS.website.to).toBe("admin+website@pghrugby.com")
+    expect(CONTACT_CONTEXTS.website.to).toBe("web@pghrugby.com")
   })
 })
 
