@@ -1038,6 +1038,8 @@ type HomepageModelContentField {
 
 union HomepageModelModularContentBlockField = ExternalImageBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | VideoBlockRecord
 
+union HomepageModelSectionsField = PageSectionRecord
+
 union HomepageOldModelModularContentBlockField = ImageBlockRecord | ImageGalleryBlockRecord | VideoBlockRecord
 
 union HomepageOldModelStructuredTextBlocksField = ImageBlockRecord | ImageGalleryBlockRecord | VideoBlockRecord
@@ -1121,6 +1123,7 @@ type HomepageRecord implements RecordInterface {
   metaRobots: JsonField
   metaTitle: String
   modularContentBlock: [HomepageModelModularContentBlockField!]!
+  sections: [HomepageModelSectionsField!]!
   seoAnalysis: JsonField
   slug: String
   structuredData: JsonField
@@ -5588,4 +5591,92 @@ type WpCategoryRecord implements RecordInterface {
 type focalPoint {
   x: FloatType!
   y: FloatType!
+}
+"""Block of type Link card (link_card)"""
+type LinkCardRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  href: String
+  id: ItemId!
+  links: JsonField
+  summary: String
+  title: String
+}
+
+"""Block of type CTA block (cta_block)"""
+type CtaBlockRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  action: LinkButtonRecord
+  id: ItemId!
+  text: String
+  title: String
+}
+
+union PageSectionModelContentBlocksField = ColumnsBlockRecord | CtaBlockRecord | ExternalImageBlockRecord | ExternalMediaBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | LinkButtonRecord | LinkCardRecord | VideoBlockRecord
+
+type PageSectionModelContentField {
+  blocks: [PageSectionModelContentBlocksField!]!
+  inlineBlocks: [String!]!
+  links: [PageRecord!]!
+  value: JsonField!
+}
+
+"""Block of type Page section (page_section)"""
+type PageSectionRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  background: String
+  content: PageSectionModelContentField
+  id: ItemId!
+  theme: String
+  title: String
 }

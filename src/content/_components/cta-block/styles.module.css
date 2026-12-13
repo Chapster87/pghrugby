@@ -1,0 +1,55 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 20px;
+  padding: 32px;
+  background: var(--color-grey-100);
+  border: 1px solid var(--color-grey-300);
+  border-radius: 8px;
+
+  /* The gold hairline rides the top edge; the panel itself stays flat. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--color-gold);
+  }
+
+  @media (--viewport-md-up) {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-oswald);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.text {
+  font-family: var(--font-noto-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-grey-700);
+}
+
+.action {
+  display: flex;
+  justify-content: flex-start;
+
+  @media (--viewport-md-up) {
+    justify-content: flex-end;
+  }
+}

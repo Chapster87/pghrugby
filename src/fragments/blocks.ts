@@ -184,3 +184,54 @@ export const blocksFragment = graphql(
   `,
   [leafBlocksFragment]
 )
+
+/**
+ * One `page_section` block, as it lives in the homepage's `sections` field.
+ *
+ * The section body is Structured Text: it reuses `BlocksFragment` for every
+ * embed a body already accepts (including a columns block), and adds the two
+ * section-only embeds — a link card and a cta block. A cta block's action is a
+ * `single_block` link button, so its fields are selected inline. `reference` is
+ * deferred and deliberately absent.
+ */
+export const pageSectionFragment = graphql(
+  `
+    fragment PageSectionFragment on PageSectionRecord {
+      id
+      __typename
+      title
+      theme
+      background
+      content {
+        value
+        blocks {
+          ...BlocksFragment
+          ... on LinkCardRecord {
+            id
+            __typename
+            title
+            href
+            summary
+            links
+          }
+          ... on CtaBlockRecord {
+            id
+            __typename
+            title
+            text
+            action {
+              id
+              __typename
+              label
+              href
+              variant
+              size
+              openInNewTab
+            }
+          }
+        }
+      }
+    }
+  `,
+  [blocksFragment]
+)

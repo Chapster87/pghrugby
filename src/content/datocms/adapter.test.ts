@@ -935,6 +935,293 @@ describe("toHomepageHero", () => {
   })
 })
 
+describe("toContentBlock — link card", () => {
+  it("maps the heading, optional link, summary and links", () => {
+    expect(
+      toContentBlock({
+        __typename: "LinkCardRecord",
+        id: "card-1",
+        title: "Men's Team",
+        href: "/mens-team",
+        summary: "Competitive rugby across the men's divisions.",
+        links: [
+          { label: "Schedule", url: "/mens-schedule" },
+          { label: "Standings", url: "/mens-standings" },
+        ],
+      })
+    ).toEqual({
+      kind: "linkCard",
+      id: "card-1",
+      title: "Men's Team",
+      href: "/mens-team",
+      summary: "Competitive rugby across the men's divisions.",
+      links: [
+        { label: "Schedule", href: "/mens-schedule" },
+        { label: "Standings", href: "/mens-standings" },
+      ],
+    })
+  })
+
+  it("returns null when the required heading is absent or blank", () => {
+    expect(
+      toContentBlock({ __typename: "LinkCardRecord", id: "card-1" })
+    ).toBeNull()
+    expect(
+      toContentBlock({
+        __typename: "LinkCardRecord",
+        id: "card-1",
+        title: "   ",
+        links: [{ label: "Schedule", url: "/mens-schedule" }],
+      })
+    ).toBeNull()
+  })
+
+  it("has no link when the href is absent or blank", () => {
+    expect(
+      toContentBlock({
+        __typename: "LinkCardRecord",
+        id: "card-1",
+        title: "Club History",
+        href: "   ",
+      })
+    ).toMatchObject({ href: null })
+  })
+
+  it("strips stega from the href", () => {
+    expect(
+      toContentBlock({
+        __typename: "LinkCardRecord",
+        id: "card-1",
+        title: "Men's Team",
+        href: "/mens-team\u200B",
+      })
+    ).toMatchObject({ href: "/mens-team" })
+  })
+
+  it("drops malformed link entries and caps the list at four", () => {
+    expect(
+      toContentBlock({
+        __typename: "LinkCardRecord",
+        id: "card-1",
+        title: "Men's Team",
+        links: [
+          { label: "One", url: "/one" },
+          { label: 42, url: "/two" },
+          { url: "/no-label" },
+          { label: "   ", url: "/blank-label" },
+          { label: "Two", url: "/two" },
+          { label: "Three", url: "/three" },
+          { label: "Four", url: "/four" },
+          { label: "Five", url: "/five" },
+        ],
+      })
+    ).toMatchObject({
+      links: [
+        { label: "One", href: "/one" },
+        { label: "Two", href: "/two" },
+        { label: "Three", href: "/three" },
+        { label: "Four", href: "/four" },
+      ],
+    })
+  })
+
+  it("has no links when the JSON field is absent or not an array", () => {
+    expect(
+      toContentBlock({
+        __typename: "LinkCardRecord",
+        id: "card-1",
+        title: "Men's Team",
+        links: { label: "Not an array" },
+      })
+    ).toMatchObject({ links: [] })
+  })
+})
+
+describe("toContentBlock — cta block", () => {
+  it("maps the heading, copy and shared link button", () => {
+    expect(
+      toContentBlock({
+        __typename: "CtaBlockRecord",
+        id: "cta-1",
+        title: "Stay close to the Forge",
+        text: "Join our newsletter for club updates.",
+        action: {
+          __typename: "LinkButtonRecord",
+          id: "cta-1-action",
+          label: "Subscribe",
+          href: "/subscribe",
+          variant: "primary",
+        },
+      })
+    ).toEqual({
+      kind: "ctaBlock",
+      id: "cta-1",
+      title: "Stay close to the Forge",
+      text: "Join our newsletter for club updates.",
+      action: {
+        kind: "linkButton",
+        id: "cta-1-action",
+        label: "Subscribe",
+        href: "/subscribe",
+        variant: "primary",
+        size: null,
+        openInNewTab: false,
+      },
+    })
+  })
+
+  it("has no copy when the text is absent or blank", () => {
+    const block = toContentBlock({
+      __typename: "CtaBlockRecord",
+      id: "cta-1",
+      title: "Volunteer",
+      text: "   ",
+      action: {
+        __typename: "LinkButtonRecord",
+        id: "cta-1-action",
+        label: "Get involved",
+        href: "/contact",
+      },
+    })
+
+    expect(block).toMatchObject({ text: null })
+  })
+
+  it("returns null when the heading, the action, or a usable button is missing", () => {
+    const action = {
+      __typename: "LinkButtonRecord" as const,
+      id: "cta-1-action",
+      label: "Subscribe",
+      href: "/subscribe",
+    }
+
+    expect(
+      toContentBlock({
+        __typename: "CtaBlockRecord",
+        id: "cta-1",
+        title: "Stay close",
+      })
+    ).toBeNull()
+
+    expect(
+      toContentBlock({
+        __typename: "CtaBlockRecord",
+        id: "cta-1",
+        action,
+      })
+    ).toBeNull()
+
+    expect(
+      toContentBlock({
+        __typename: "CtaBlockRecord",
+        id: "cta-1",
+        title: "Stay close",
+        action: { __typename: "LinkButtonRecord", id: "cta-1-action", label: "x" },
+      })
+    ).toBeNull()
+  })
+})
+
+describe("toContentBlock — page section", () => {
+  const document = { value: { schema: "dast" }, blocks: [] }
+
+  it("maps the heading, theme and body", () => {
+    const block = toContentBlock({
+      __typename: "PageSectionRecord",
+      id: "section-1",
+      title: "Forward With Honor.",
+      theme: "light",
+      content: document,
+    })
+
+    if (block?.kind !== "pageSection") throw new Error("expected a page section")
+
+    expect(block).toMatchObject({
+      id: "section-1",
+      title: "Forward With Honor.",
+      theme: "light",
+      background: null,
+    })
+    expect(block.content?.document).toBe(document)
+  })
+
+  it("defaults the theme to light for an unknown or absent value", () => {
+    expect(
+      toContentBlock({
+        __typename: "PageSectionRecord",
+        id: "section-1",
+        content: document,
+      })
+    ).toMatchObject({ theme: "light" })
+
+    expect(
+      toContentBlock({
+        __typename: "PageSectionRecord",
+        id: "section-1",
+        theme: "midnight",
+        content: document,
+      })
+    ).toMatchObject({ theme: "light" })
+  })
+
+  it("narrows the dark theme, stripping stega first", () => {
+    expect(
+      toContentBlock({
+        __typename: "PageSectionRecord",
+        id: "section-1",
+        theme: "\u200Bdark\u200B",
+        content: document,
+      })
+    ).toMatchObject({ theme: "dark" })
+  })
+
+  it("carries a background override, stripped of stega", () => {
+    expect(
+      toContentBlock({
+        __typename: "PageSectionRecord",
+        id: "section-1",
+        background: "#222222\u200B",
+        content: document,
+      })
+    ).toMatchObject({ background: "#222222" })
+  })
+
+  it("has no heading or body when they are empty", () => {
+    const block = toContentBlock({
+      __typename: "PageSectionRecord",
+      id: "section-1",
+      title: "   ",
+    })
+
+    expect(block).toMatchObject({ title: null, content: null })
+  })
+
+  it("maps embedded blocks such as a link card and a cta block", () => {
+    const block = toContentBlock({
+      __typename: "PageSectionRecord",
+      id: "section-1",
+      content: {
+        value: { schema: "dast" },
+        blocks: [
+          {
+            __typename: "LinkCardRecord",
+            id: "card-1",
+            title: "Men's Team",
+            href: "/mens-team",
+          },
+        ],
+      },
+    })
+
+    if (block?.kind !== "pageSection") throw new Error("expected a page section")
+
+    expect(block.content?.blocks["card-1"]).toMatchObject({
+      kind: "linkCard",
+      title: "Men's Team",
+    })
+  })
+})
+
 describe("toContentBlock — unknown record", () => {
   it("returns null for a block type the adapter does not know", () => {
     // The registry and the adapter must both tolerate a type arriving before a

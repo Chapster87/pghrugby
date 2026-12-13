@@ -3,6 +3,7 @@ import {
   blocksFragment,
   fileFieldFragment,
   homepageHeroFragment,
+  pageSectionFragment,
 } from "@fragments/blocks"
 
 export const homeQuery = graphql(
@@ -32,10 +33,13 @@ export const homeQuery = graphql(
         hero {
           ...HomepageHeroFragment
         }
+        sections {
+          ...PageSectionFragment
+        }
       }
     }
   `,
-  [fileFieldFragment, blocksFragment, homepageHeroFragment]
+  [fileFieldFragment, blocksFragment, homepageHeroFragment, pageSectionFragment]
 )
 
 export const latestContentQuery = graphql(

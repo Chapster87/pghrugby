@@ -95,6 +95,62 @@ export type DatoColumnsBlock = {
 }
 
 /**
+ * The `link_card` record: a headed side panel with an optional link and a short
+ * row of links.
+ *
+ * `links` is a `JsonField` holding `[{ label, url }, …]`, so its shape is
+ * unverified at the type level and the adapter reads it defensively.
+ */
+export type DatoLinkCardBlock = {
+  __typename: "LinkCardRecord"
+  id: string
+  /** The card heading; required for the block to render. */
+  title?: string | null
+  /** Where the heading links, or null for plain text. */
+  href?: string | null
+  /** One short supporting line, or null. */
+  summary?: string | null
+  /** Up to four `{ label, url }` entries, authored as JSON. */
+  links?: unknown
+}
+
+/**
+ * The `cta_block` record: a heading, optional copy and one shared `link_button`.
+ *
+ * `action` arrives as a whole block record because it is a `single_block` field.
+ */
+export type DatoCtaBlock = {
+  __typename: "CtaBlockRecord"
+  id: string
+  /** The panel heading; required for the block to render. */
+  title?: string | null
+  /** Supporting copy, or null. */
+  text?: string | null
+  /** The call-to-action button, or null when the editor left it empty. */
+  action?: DatoLinkButtonBlock | null
+}
+
+/**
+ * The `page_section` record: one authored section of a page.
+ *
+ * `content` is Structured Text, so its embedded blocks arrive as a union; the
+ * adapter maps them one level deep. `reference` is deferred and absent from the
+ * schema, so the type omits it.
+ */
+export type DatoPageSectionBlock = {
+  __typename: "PageSectionRecord"
+  id: string
+  /** The section heading, or null. */
+  title?: string | null
+  /** A `light` / `dark` select value, or null when unset. */
+  theme?: string | null
+  /** A hex colour overriding the band background, or null. */
+  background?: string | null
+  /** The section body, or null when the editor left it empty. */
+  content?: DatoStructuredText | null
+}
+
+/**
  * The `external_media_block` record: one Cloudinary image or video, with an
  * optional separate source for narrow viewports.
  */
@@ -148,6 +204,9 @@ export type DatoBlockRecord =
   | DatoLinkButtonBlock
   | DatoColumnsBlock
   | DatoExternalMediaBlock
+  | DatoLinkCardBlock
+  | DatoCtaBlock
+  | DatoPageSectionBlock
 
 /** A DatoCMS Structured Text field, as the queries select it. */
 export type DatoStructuredText = {

@@ -1,0 +1,91 @@
+.section {
+  padding: 80px 0;
+}
+
+.light {
+  background: var(--color-white);
+  color: var(--color-grey-900);
+
+  /* The band's prose reads a touch larger and lighter than body copy, matching
+     the legacy section's lede and fine print. */
+  .body {
+    color: var(--color-grey-700);
+    font-size: 1.0625rem;
+  }
+}
+
+.dark {
+  background: var(--color-grey-900);
+  color: var(--color-white);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.head {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-oswald);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/*
+ * The body is a grid so a pair of adjacent `link_card`s sits side by side: every
+ * item spans the full width except a link card, which takes one column. Below
+ * the desktop breakpoint the single column stacks everything.
+ *
+ * The prose margins are reset because the grid's own gap is the vertical
+ * rhythm; leaving them in place would double the space between blocks.
+ */
+.body > :global(.prose) {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 16px;
+
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* Attribute selectors carry through CSS Modules unchanged, so they need no
+     `:global` scoping; only the un-hashed `.prose` class above does. */
+  > :not([data-content-block="link_card"]) {
+    grid-column: 1 / -1;
+  }
+
+  /* A call to action sits a little further from the prose above it, matching the
+     legacy newsletter band's separation. */
+  > [data-content-block="cta_block"] {
+    margin-top: 16px;
+  }
+}
+
+@media (--viewport-md-up) {
+  .body > :global(.prose) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    row-gap: 24px;
+  }
+}
+
+/* The prose stylesheet keys its dark link colour off a literal `.dark` ancestor,
+   which the hashed module class is not; give dark-section links the gold colour
+   explicitly so they stay legible on the grey band. */
+.dark .body :global(a) {
+  color: var(--color-gold);
+
+  &:hover {
+    color: var(--color-gold-400);
+  }
+}

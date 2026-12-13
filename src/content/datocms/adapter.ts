@@ -9,6 +9,8 @@ import type {
   InlineImageAlignment,
   InlineImageBlock,
   InlineImageWidth,
+  LinkCardLink,
+  PageSectionTheme,
   RichText,
 } from "@/content/model"
 
@@ -325,6 +327,92 @@ function readSectionId(value: string | null | undefined): string | null {
 }
 
 /**
+ * Read an optional editorial string, or null when it is blank.
+ *
+ * Editorial text is left un-stripped so Content Link click-to-edit still works;
+ * only the emptiness check strips stega, so a draft value that is whitespace
+ * (plus metadata) counts as empty rather than rendering an empty element.
+ *
+ * @param value - The source-supplied value, or null.
+ * @returns The value as authored, or null when it carries no visible text.
+ */
+function readOptionalText(value: string | null | undefined): string | null {
+  if (value === null || value === undefined) return null
+  return stripStega(value).trim().length > 0 ? value : null
+}
+
+/**
+ * Narrow a source-supplied theme to one the renderer understands.
+ *
+ * The canonical model keeps the vocabulary closed, so anything that is not
+ * explicitly `dark` falls back to `light` rather than reaching the component and
+ * producing no band class.
+ *
+ * @param value - The source-supplied value, or null.
+ * @returns A value the component accepts.
+ */
+function narrowPageSectionTheme(
+  value: string | null | undefined
+): PageSectionTheme {
+  const plain = value ? stripStega(value) : value
+  return plain === "dark" ? "dark" : "light"
+}
+
+/**
+ * Read a link card's `links` JSON field into labelled links.
+ *
+ * The field is a `JsonField`, so its shape is unverified at the type level. The
+ * canonical model promises at most four display-ready links: anything that is
+ * not an object with string `label` and `url` is dropped, stega is stripped from
+ * both (a stega-laden href does not navigate), blanks are removed and the list
+ * is capped at four rather than trusting the editor's JSON.
+ *
+ * @param value - The raw `links` JSON field.
+ * @returns Up to four links, in author order.
+ */
+function readLinkCardLinks(value: unknown): LinkCardLink[] {
+  if (!Array.isArray(value)) return []
+
+  const links: LinkCardLink[] = []
+
+  for (const item of value) {
+    if (typeof item !== "object" || item === null) continue
+
+    const record = item as { label?: unknown; url?: unknown }
+    if (typeof record.label !== "string" || typeof record.url !== "string") {
+      continue
+    }
+
+    const label = stripStega(record.label).trim()
+    const href = stripStega(record.url).trim()
+    if (!label || !href) continue
+
+    links.push({ label, href })
+    if (links.length === 4) break
+  }
+
+  return links
+}
+
+/**
+ * Read an optional functional string (a colour or URL), or null when blank.
+ *
+ * Unlike editorial text, these values are compared or emitted as-is, so stega is
+ * stripped: a draft colour would otherwise be an invalid CSS value. The value is
+ * taken as `unknown` because a JSON-backed field's shape is unverified — a
+ * non-string is dropped rather than reaching `.trim()`.
+ *
+ * @param value - The source-supplied value.
+ * @returns The clean string, or null.
+ */
+function readFunctionalString(value: unknown): string | null {
+  if (typeof value !== "string" || !value) return null
+
+  const plain = stripStega(value).trim()
+  return plain.length > 0 ? plain : null
+}
+
+/**
  * Map an image record's authoring fields onto the canonical inline image.
  *
  * @param record - The block record's shared fields.
@@ -475,6 +563,56 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         autoplay: record.autoplay ?? true,
         loop: record.loop ?? true,
         priority: record.priority ?? false,
+      }
+    }
+
+    case "LinkCardRecord": {
+      // The heading is required: without it the card has nothing to render.
+      const title = readOptionalText(record.title)
+      if (!title) return null
+
+      return {
+        kind: "linkCard",
+        id: record.id,
+        title,
+        // `href` becomes an attribute, so it is functional: stega is stripped.
+        href: readFunctionalString(record.href),
+        summary: readOptionalText(record.summary),
+        links: readLinkCardLinks(record.links),
+      }
+    }
+
+    case "CtaBlockRecord": {
+      const title = readOptionalText(record.title)
+      if (!title) return null
+
+      // The action is a shared link button; without a usable one there is no
+      // call to action, so the whole block is dropped rather than rendering a
+      // panel with only a heading.
+      const action = record.action ? toContentBlock(record.action) : null
+      if (action?.kind !== "linkButton") return null
+
+      return {
+        kind: "ctaBlock",
+        id: record.id,
+        title,
+        text: readOptionalText(record.text),
+        action,
+      }
+    }
+
+    case "PageSectionRecord": {
+      // A section renders a heading and/or a body; both empty is the renderer's
+      // call to drop, not the mapper's to guess, so the block is always returned.
+      return {
+        kind: "pageSection",
+        id: record.id,
+        title: readOptionalText(record.title),
+        content: toRichText(record.content),
+        theme: narrowPageSectionTheme(record.theme),
+        // A colour is a functional value, so stega is stripped before it reaches
+        // an inline style.
+        background: readFunctionalString(record.background),
       }
     }
 

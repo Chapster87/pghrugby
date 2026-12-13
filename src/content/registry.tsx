@@ -3,10 +3,13 @@ import type { ComponentType, ReactElement } from "react"
 import type { ContentBlock, ContentBlockKind } from "@/content/model"
 
 import ColumnsBlockView from "./_components/columns"
+import CtaBlockView from "./_components/cta-block"
 import ExternalMediaBlockView from "./_components/external-media"
 import InlineImageBlockView from "./_components/inline-image"
 import ImageGalleryBlockView from "./_components/image-gallery"
 import LinkButtonBlockView from "./_components/link-button"
+import LinkCardBlockView from "./_components/link-card"
+import PageSectionBlockView from "./_components/page-section"
 import VideoBlockView from "./_components/video"
 
 /** A component that renders exactly one canonical block kind. */
@@ -28,6 +31,9 @@ const blockRegistry: { [K in ContentBlockKind]: BlockRenderer<K> } = {
   linkButton: LinkButtonBlockView,
   columns: ColumnsBlockView,
   externalMedia: ExternalMediaBlockView,
+  linkCard: LinkCardBlockView,
+  ctaBlock: CtaBlockView,
+  pageSection: PageSectionBlockView,
 }
 
 /**
