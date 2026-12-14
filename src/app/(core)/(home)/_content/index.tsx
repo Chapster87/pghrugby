@@ -128,9 +128,8 @@ function groupByDate(
 }
 
 /**
- * The static homepage content: the matchday ticker, Forward With Honor, recent
- * results, latest news, and the join band. Shared by `/new-home` and the live
- * homepage until the CMS wiring lands.
+ * The static homepage content below the CMS-rendered sections: the matchday
+ * ticker, recent results, latest news, and the join band. The homepage stack is owned by the site owner and is removed separately.
  * @param props.articles - The latest DatoCMS articles.
  * @param props.matches - All ForgeCMS matches.
  * @returns The full static content stack.
@@ -157,102 +156,6 @@ export function NewHomeContent({
   return (
     <>
       <MatchTicker matches={demoUpcoming} />
-
-      <section className={`${s.section} ${s.sides}`}>
-        <div className={s.sectionInner}>
-          <div className={s.sectionHead}>
-            <h2 className={s.sectionTitle}>Forward With Honor.</h2>
-            <div className={s.sectionLede}>
-              <p>Welcome to the Pittsburgh Forge Rugby Club.</p>
-              <p>
-                Proudly rooted in Pittsburgh since 1964, the Forge is one of the
-                largest and most dynamic rugby clubs in the Midwest. We field
-                three competitive men&apos;s teams and two outstanding
-                women&apos;s teams — five divisions across Men&apos;s D1, D3,
-                and D4 and Women&apos;s D1 and D2.
-              </p>
-              <p>
-                Our teams compete in Midwest Division 1 with regular playoff
-                appearances and national recognition, including a current #4
-                national ranking for our Women&apos;s side. Guided by
-                world-class coaching, we offer established pathways for players
-                to develop and gain exposure at higher representative levels,
-                including opportunities with professional squads.
-              </p>
-              <p>
-                Whether you&apos;re a seasoned player or brand new to the sport,
-                there&apos;s a place for you here. As a 501(c)(3) non-profit, we
-                also support youth programming through the South Hills Youth
-                Rugby program, with future expansion of our senior and youth
-                competitions ahead.
-              </p>
-            </div>
-          </div>
-          <div className={s.sideGrid}>
-            <article className={s.sideCard}>
-              <Link href="/mens-team" className={s.teamLink}>
-                <h3 className={s.sideTitle}>Men&apos;s Team</h3>
-              </Link>
-              <p className={s.sideCopy}>
-                Competitive rugby across the men&apos;s divisions.
-              </p>
-              <div className={s.sideLinks}>
-                <Link href="/mens-schedule">Schedule</Link>
-                <Link href="/mens-standings">Standings</Link>
-              </div>
-            </article>
-            <article className={s.sideCard}>
-              <Link href="/mens-team" className={s.teamLink}>
-                <h3 className={s.sideTitle}>Women&apos;s Team</h3>
-              </Link>
-              <p className={s.sideCopy}>
-                Competitive rugby across the women&apos;s divisions.
-              </p>
-              <div className={s.sideLinks}>
-                <Link href="/womens-schedule">Schedule</Link>
-                <Link href="/womens-standings">Standings</Link>
-              </div>
-            </article>
-          </div>
-          <div className={s.sectionBottom}>
-            <p>
-              PFRC is a 501c3 non-profit organization dedicated to fostering
-              participation in Rugby Union in and around the City of Pittsburgh.
-              Currently, we compete in five divisions; Men’s Division 1, 3, and
-              4 and Women’s Division 1 &amp; 2. We also offer youth programming
-              through the{" "}
-              <Link
-                href="https://www.facebook.com/southhillsyouthrugby"
-                target="_blank"
-              >
-                South Hills Youth Rugby
-              </Link>{" "}
-              program!
-            </p>
-            <p>
-              Stay posted for future expansion of our senior &amp; youth
-              competitions.
-            </p>
-          </div>
-          <div className={s.newsletter}>
-            <div className={s.newsletterCopy}>
-              <h3 className={s.newsletterTitle}>Stay close to the Forge</h3>
-              <p className={s.newsletterText}>
-                Join our newsletter for club updates, competition results, and
-                upcoming events.
-              </p>
-            </div>
-            <a
-              href="https://pghrugby.us10.list-manage.com/subscribe?u=00d6da5b4f0c90d626366c7e8&id=45a42c9944"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={s.newsletterButton}
-            >
-              Subscribe
-            </a>
-          </div>
-        </div>
-      </section>
 
       <section className={`${s.section} ${s.results}`}>
         <div className={s.sectionInner}>
