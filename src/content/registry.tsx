@@ -2,6 +2,7 @@ import type { ComponentType, ReactElement } from "react"
 
 import type { ContentBlock, ContentBlockKind } from "@/content/model"
 
+import AnchorLinkBlockView from "./_components/anchor-link"
 import ColumnsBlockView from "./_components/columns"
 import CtaBlockView from "./_components/cta-block"
 import ExternalMediaBlockView from "./_components/external-media"
@@ -9,6 +10,7 @@ import InlineImageBlockView from "./_components/inline-image"
 import ImageGalleryBlockView from "./_components/image-gallery"
 import LinkButtonBlockView from "./_components/link-button"
 import LinkCardBlockView from "./_components/link-card"
+import MetaItemBlockView from "./_components/meta-item"
 import PageSectionBlockView from "./_components/page-section"
 import VideoBlockView from "./_components/video"
 
@@ -34,6 +36,8 @@ const blockRegistry: { [K in ContentBlockKind]: BlockRenderer<K> } = {
   linkCard: LinkCardBlockView,
   ctaBlock: CtaBlockView,
   pageSection: PageSectionBlockView,
+  anchorLink: AnchorLinkBlockView,
+  metaItem: MetaItemBlockView,
 }
 
 /**

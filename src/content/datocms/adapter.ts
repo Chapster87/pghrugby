@@ -1,4 +1,5 @@
 import type {
+  AnchorLinkBlock,
   ColumnsAlignment,
   ColumnsGap,
   ColumnsSplit,
@@ -9,15 +10,17 @@ import type {
   InlineImageAlignment,
   InlineImageBlock,
   InlineImageWidth,
-  LinkCardLink,
+  MetaItemBlock,
   PageSectionTheme,
   RichText,
 } from "@/content/model"
 
 import type {
+  DatoAnchorLinkBlock,
   DatoAsset,
   DatoBlockRecord,
   DatoHomepageHeroRecord,
+  DatoMetaItemBlock,
   DatoStructuredText,
 } from "./types"
 
@@ -359,39 +362,66 @@ function narrowPageSectionTheme(
 }
 
 /**
- * Read a link card's `links` JSON field into labelled links.
+ * Map an `anchor_link` record to the canonical block.
  *
- * The field is a `JsonField`, so its shape is unverified at the type level. The
- * canonical model promises at most four display-ready links: anything that is
- * not an object with string `label` and `url` is dropped, stega is stripped from
- * both (a stega-laden href does not navigate), blanks are removed and the list
- * is capped at four rather than trusting the editor's JSON.
- *
- * @param value - The raw `links` JSON field.
- * @returns Up to four links, in author order.
+ * Returns null when either the label or the href is missing: a link with no
+ * destination is not a link, and rendering one would put a dead control on the
+ * page. Stega is stripped from both fields, because the href is emitted as-is.
  */
-function readLinkCardLinks(value: unknown): LinkCardLink[] {
-  if (!Array.isArray(value)) return []
+function toAnchorLink(record: DatoAnchorLinkBlock): AnchorLinkBlock | null {
+  const label = record.label ? stripStega(record.label).trim() : ""
+  const href = record.href ? stripStega(record.href).trim() : ""
+  if (!label || !href) return null
 
-  const links: LinkCardLink[] = []
+  return {
+    kind: "anchorLink",
+    id: record.id,
+    label,
+    href,
+    openInNewTab: record.openInNewTab === true,
+  }
+}
 
-  for (const item of value) {
-    if (typeof item !== "object" || item === null) continue
+/**
+ * Map an `anchor_link` list field to canonical blocks.
+ *
+ * The canonical model promises at most four display-ready links: the adapter
+ * caps the list rather than trusting the field's configuration, and drops any
+ * entry that does not map.
+ */
+function readAnchorLinks(
+  records: readonly DatoAnchorLinkBlock[] | null | undefined
+): AnchorLinkBlock[] {
+  if (!records?.length) return []
 
-    const record = item as { label?: unknown; url?: unknown }
-    if (typeof record.label !== "string" || typeof record.url !== "string") {
-      continue
-    }
-
-    const label = stripStega(record.label).trim()
-    const href = stripStega(record.url).trim()
-    if (!label || !href) continue
-
-    links.push({ label, href })
+  const links: AnchorLinkBlock[] = []
+  for (const record of records) {
+    const link = toAnchorLink(record)
+    if (!link) continue
+    links.push(link)
     if (links.length === 4) break
   }
-
   return links
+}
+
+/**
+ * Map a `meta_item` list field to canonical blocks.
+ *
+ * Capped at four like the links above; blanks are dropped.
+ */
+function readMetaItems(
+  records: readonly DatoMetaItemBlock[] | null | undefined
+): MetaItemBlock[] {
+  if (!records?.length) return []
+
+  const items: MetaItemBlock[] = []
+  for (const record of records) {
+    const text = record.text ? stripStega(record.text).trim() : ""
+    if (!text) continue
+    items.push({ kind: "metaItem", id: record.id, text })
+    if (items.length === 4) break
+  }
+  return items
 }
 
 /**
@@ -437,27 +467,6 @@ function toInlineImage(
         }
       : null,
   }
-}
-
-/**
- * Read a hero's meta row from its JSON field.
- *
- * The field is a `JsonField`, so its shape is unverified at the type level. The
- * canonical model promises at most four display-ready strings: non-strings are
- * dropped, stega is stripped, blank entries are removed, and the list is capped
- * at four rather than trusting the editor's JSON.
- *
- * @param value - The raw `metaItems` JSON field.
- * @returns Up to four strings, in author order.
- */
-function readMetaItems(value: unknown): string[] {
-  if (!Array.isArray(value)) return []
-
-  return value
-    .filter((item): item is string => typeof item === "string")
-    .map((item) => stripStega(item).trim())
-    .filter((item) => item.length > 0)
-    .slice(0, 4)
 }
 
 /**
@@ -578,8 +587,17 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         // `href` becomes an attribute, so it is functional: stega is stripped.
         href: readFunctionalString(record.href),
         summary: readOptionalText(record.summary),
-        links: readLinkCardLinks(record.links),
+        links: readAnchorLinks(record.links),
       }
+    }
+
+    case "AnchorLinkRecord":
+      return toAnchorLink(record)
+
+    case "MetaItemRecord": {
+      const text = record.text ? stripStega(record.text).trim() : ""
+      if (!text) return null
+      return { kind: "metaItem", id: record.id, text }
     }
 
     case "CtaBlockRecord": {

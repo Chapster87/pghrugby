@@ -902,14 +902,31 @@ describe("toHomepageHero", () => {
     })
   })
 
-  it("keeps at most four non-blank meta strings", () => {
+  it("keeps at most four non-blank meta items", () => {
+    const meta = (id: string, text: string | null) => ({
+      __typename: "MetaItemRecord" as const,
+      id,
+      text,
+    })
     expect(
       toHomepageHero({
         ...heroFixture(),
-        metaItems: ["Women's - D1", 7, "  ", "Men's - D1", "Pittsburgh, PA", "Extra"],
+        metaItems: [
+          meta("m1", "Women's - D1"),
+          meta("m2", "  "),
+          meta("m3", "Men's - D1"),
+          meta("m4", "Pittsburgh, PA"),
+          meta("m5", "Extra"),
+          meta("m6", "Beyond the cap"),
+        ],
       })
     ).toMatchObject({
-      meta: ["Women's - D1", "Men's - D1", "Pittsburgh, PA", "Extra"],
+      meta: [
+        { kind: "metaItem", id: "m1", text: "Women's - D1" },
+        { kind: "metaItem", id: "m3", text: "Men's - D1" },
+        { kind: "metaItem", id: "m4", text: "Pittsburgh, PA" },
+        { kind: "metaItem", id: "m5", text: "Extra" },
+      ],
     })
   })
 
@@ -945,8 +962,8 @@ describe("toContentBlock — link card", () => {
         href: "/mens-team",
         summary: "Competitive rugby across the men's divisions.",
         links: [
-          { label: "Schedule", url: "/mens-schedule" },
-          { label: "Standings", url: "/mens-standings" },
+          { __typename: "AnchorLinkRecord", id: "l1", label: "Schedule", href: "/mens-schedule", openInNewTab: false },
+          { __typename: "AnchorLinkRecord", id: "l2", label: "Standings", href: "/mens-standings", openInNewTab: false },
         ],
       })
     ).toEqual({
@@ -956,8 +973,8 @@ describe("toContentBlock — link card", () => {
       href: "/mens-team",
       summary: "Competitive rugby across the men's divisions.",
       links: [
-        { label: "Schedule", href: "/mens-schedule" },
-        { label: "Standings", href: "/mens-standings" },
+        { kind: "anchorLink", id: "l1", label: "Schedule", href: "/mens-schedule", openInNewTab: false },
+        { kind: "anchorLink", id: "l2", label: "Standings", href: "/mens-standings", openInNewTab: false },
       ],
     })
   })
@@ -971,7 +988,7 @@ describe("toContentBlock — link card", () => {
         __typename: "LinkCardRecord",
         id: "card-1",
         title: "   ",
-        links: [{ label: "Schedule", url: "/mens-schedule" }],
+        links: [{ __typename: "AnchorLinkRecord", id: "l1", label: "Schedule", href: "/mens-schedule" }],
       })
     ).toBeNull()
   })
@@ -1005,33 +1022,39 @@ describe("toContentBlock — link card", () => {
         id: "card-1",
         title: "Men's Team",
         links: [
-          { label: "One", url: "/one" },
-          { label: 42, url: "/two" },
-          { url: "/no-label" },
-          { label: "   ", url: "/blank-label" },
-          { label: "Two", url: "/two" },
-          { label: "Three", url: "/three" },
-          { label: "Four", url: "/four" },
-          { label: "Five", url: "/five" },
+          { __typename: "AnchorLinkRecord", id: "a", label: "One", href: "/one" },
+          { __typename: "AnchorLinkRecord", id: "b", label: "  ", href: "/blank" },
+          { __typename: "AnchorLinkRecord", id: "c", label: "No href", href: null },
+          { __typename: "AnchorLinkRecord", id: "d", label: "Two", href: "/two" },
+          { __typename: "AnchorLinkRecord", id: "e", label: "Three", href: "/three" },
+          { __typename: "AnchorLinkRecord", id: "f", label: "Four", href: "/four" },
+          { __typename: "AnchorLinkRecord", id: "g", label: "Five", href: "/five" },
         ],
       })
     ).toMatchObject({
       links: [
-        { label: "One", href: "/one" },
-        { label: "Two", href: "/two" },
-        { label: "Three", href: "/three" },
-        { label: "Four", href: "/four" },
+        { kind: "anchorLink", id: "a", label: "One", href: "/one", openInNewTab: false },
+        { kind: "anchorLink", id: "d", label: "Two", href: "/two", openInNewTab: false },
+        { kind: "anchorLink", id: "e", label: "Three", href: "/three", openInNewTab: false },
+        { kind: "anchorLink", id: "f", label: "Four", href: "/four", openInNewTab: false },
       ],
     })
   })
 
-  it("has no links when the JSON field is absent or not an array", () => {
+  it("has no links when the field is absent or empty", () => {
     expect(
       toContentBlock({
         __typename: "LinkCardRecord",
         id: "card-1",
         title: "Men's Team",
-        links: { label: "Not an array" },
+        links: [],
+      })
+    ).toMatchObject({ links: [] })
+    expect(
+      toContentBlock({
+        __typename: "LinkCardRecord",
+        id: "card-1",
+        title: "Men's Team",
       })
     ).toMatchObject({ links: [] })
   })

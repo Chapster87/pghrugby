@@ -179,12 +179,30 @@ export type ColumnsBlock = {
   columns: (RichText | null)[]
 }
 
-/** One short link inside a `link_card`, with an explicit display label. */
-export type LinkCardLink = {
-  /** The visible label; a link field cannot supply this, only a record title. */
+/**
+ * A standalone anchor: a label, a URL and an optional new-tab flag.
+ *
+ * Used as an embed inside other blocks (a `link_card`'s link row, the hero's
+ * meta row is a separate block because it carries no href), and registered in
+ * the content registry so it can also be embedded in a body.
+ */
+export type AnchorLinkBlock = {
+  kind: "anchorLink"
+  id: string
+  /** The visible label. */
   label: string
   /** Absolute or site-relative URL. */
   href: string
+  /** Whether the link opens in a new tab. */
+  openInNewTab: boolean
+}
+
+/** One short string inside a `meta_item`, rendered in the hero's dot-separated row. */
+export type MetaItemBlock = {
+  kind: "metaItem"
+  id: string
+  /** The short string, e.g. "Women's - D1, D2". */
+  text: string
 }
 
 /**
@@ -205,7 +223,7 @@ export type LinkCardBlock = {
   /** One short supporting line, or null. */
   summary: string | null
   /** Up to four labelled links, rendered as a row. */
-  links: LinkCardLink[]
+  links: AnchorLinkBlock[]
 }
 
 /**
@@ -269,6 +287,8 @@ export type ContentBlock =
   | LinkCardBlock
   | CtaBlock
   | PageSectionBlock
+  | AnchorLinkBlock
+  | MetaItemBlock
 
 /** The discriminant every block carries. */
 export type ContentBlockKind = ContentBlock["kind"]
@@ -297,7 +317,7 @@ export type HomepageHero = {
   /** The secondary call to action, or null when the hero has only one. */
   secondaryAction: LinkButtonBlock | null
   /** Up to four short strings, rendered in a dot-separated row. */
-  meta: string[]
+  meta: MetaItemBlock[]
 }
 
 /**

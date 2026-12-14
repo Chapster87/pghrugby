@@ -1,3 +1,4 @@
+import AnchorLink from "@/components/anchor-link"
 import Link from "@/components/link"
 import type { LinkCardBlock } from "@/content/model"
 
@@ -38,12 +39,17 @@ export default function LinkCardBlockView({
       {block.links.length > 0 ? (
         <div className={s.links}>
           {block.links.map((link) => (
-            <Link key={`${link.label}-${link.href}`} href={link.href}>
+            <AnchorLink
+              key={link.id}
+              href={link.href}
+              openInNewTab={link.openInNewTab}
+            >
               {link.label}
-            </Link>
+            </AnchorLink>
           ))}
         </div>
       ) : null}
     </article>
   )
 }
+

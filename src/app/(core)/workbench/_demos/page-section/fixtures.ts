@@ -1,4 +1,5 @@
 import type {
+  AnchorLinkBlock,
   ContentBlock,
   CtaBlock,
   LinkButtonBlock,
@@ -6,6 +7,16 @@ import type {
   PageSectionBlock,
   RichText,
 } from "@/content/model"
+
+/** An anchor link fixture. */
+function anchorLink(
+  id: string,
+  label: string,
+  href: string,
+  openInNewTab = false
+): AnchorLinkBlock {
+  return { kind: "anchorLink", id, label, href, openInNewTab }
+}
 
 /**
  * Canonical fixtures for the page-section demo.
@@ -40,8 +51,8 @@ const mensCard: LinkCardBlock = {
   href: "/mens-team",
   summary: "Competitive rugby across the men's divisions.",
   links: [
-    { label: "Schedule", href: "/mens-schedule" },
-    { label: "Standings", href: "/mens-standings" },
+    anchorLink("page-section-mens-schedule", "Schedule", "/mens-schedule"),
+    anchorLink("page-section-mens-standings", "Standings", "/mens-standings"),
   ],
 }
 
@@ -52,8 +63,8 @@ const womensCard: LinkCardBlock = {
   href: "/womens-team",
   summary: "Competitive rugby across the women's divisions.",
   links: [
-    { label: "Schedule", href: "/womens-schedule" },
-    { label: "Standings", href: "/womens-standings" },
+    anchorLink("page-section-womens-schedule", "Schedule", "/womens-schedule"),
+    anchorLink("page-section-womens-standings", "Standings", "/womens-standings"),
   ],
 }
 

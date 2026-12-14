@@ -94,12 +94,31 @@ export type DatoColumnsBlock = {
   columnTwo?: DatoStructuredText | null
 }
 
+/** The `anchor_link` block: a labelled link, embeddable in other blocks. */
+export type DatoAnchorLinkBlock = {
+  __typename: "AnchorLinkRecord"
+  id: string
+  /** The visible label; required for the block to render. */
+  label?: string | null
+  /** Absolute or site-relative URL; required for the block to render. */
+  href?: string | null
+  /** Whether the link opens in a new tab. */
+  openInNewTab?: boolean | null
+}
+
+/** The `meta_item` block: one short string in the hero's dot-separated row. */
+export type DatoMetaItemBlock = {
+  __typename: "MetaItemRecord"
+  id: string
+  /** The short string, e.g. "Women's - D1, D2". */
+  text?: string | null
+}
+
 /**
  * The `link_card` record: a headed side panel with an optional link and a short
  * row of links.
  *
- * `links` is a `JsonField` holding `[{ label, url }, …]`, so its shape is
- * unverified at the type level and the adapter reads it defensively.
+ * `links` is a Modular Content field of `anchor_link` blocks.
  */
 export type DatoLinkCardBlock = {
   __typename: "LinkCardRecord"
@@ -110,8 +129,8 @@ export type DatoLinkCardBlock = {
   href?: string | null
   /** One short supporting line, or null. */
   summary?: string | null
-  /** Up to four `{ label, url }` entries, authored as JSON. */
-  links?: unknown
+  /** The ordered `anchor_link` blocks, or null when the card has none. */
+  links?: readonly DatoAnchorLinkBlock[] | null
 }
 
 /**
@@ -191,8 +210,8 @@ export type DatoHomepageHeroRecord = {
   primaryAction?: DatoLinkButtonBlock | null
   /** The optional secondary action block. */
   secondaryAction?: DatoLinkButtonBlock | null
-  /** Up to four short strings, authored as a JSON array. */
-  metaItems?: unknown
+  /** The ordered `meta_item` blocks, or null when the hero has none. */
+  metaItems?: readonly DatoMetaItemBlock[] | null
 }
 
 /** Any block record a content union can carry. */
@@ -207,6 +226,8 @@ export type DatoBlockRecord =
   | DatoLinkCardBlock
   | DatoCtaBlock
   | DatoPageSectionBlock
+  | DatoAnchorLinkBlock
+  | DatoMetaItemBlock
 
 /** A DatoCMS Structured Text field, as the queries select it. */
 export type DatoStructuredText = {

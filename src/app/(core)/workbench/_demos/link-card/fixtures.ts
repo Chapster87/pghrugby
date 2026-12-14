@@ -1,4 +1,4 @@
-import type { LinkCardBlock } from "@/content/model"
+import type { AnchorLinkBlock, LinkCardBlock } from "@/content/model"
 
 /**
  * Canonical fixtures for the link-card demo.
@@ -6,6 +6,16 @@ import type { LinkCardBlock } from "@/content/model"
  * Plain objects, no CMS and no `__typename`: the same shape the adapter hands the
  * renderer.
  */
+
+/** An anchor link fixture. */
+function anchorLink(
+  id: string,
+  label: string,
+  href: string,
+  openInNewTab = false
+): AnchorLinkBlock {
+  return { kind: "anchorLink", id, label, href, openInNewTab }
+}
 
 /** One link card, with the defaults filled in. */
 function card(
@@ -19,8 +29,8 @@ function card(
     href: "/mens-team",
     summary: "Competitive rugby across the men's divisions.",
     links: [
-      { label: "Schedule", href: "/mens-schedule" },
-      { label: "Standings", href: "/mens-standings" },
+      anchorLink("link-card-schedule", "Schedule", "/mens-schedule"),
+      anchorLink("link-card-standings", "Standings", "/mens-standings"),
     ],
     ...overrides,
   }
@@ -33,7 +43,7 @@ export const linkCardVariants = {
     title: "Club History",
     href: null,
     summary: "A heading with no destination renders as plain text.",
-    links: [{ label: "Read the story", href: "/history" }],
+    links: [anchorLink("link-card-story", "Read the story", "/history")],
   }),
   noSummary: card("link-card-no-summary", {
     title: "Women's Team",

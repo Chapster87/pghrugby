@@ -105,49 +105,78 @@ export const leafBlocksFragment = graphql(
 )
 
 /**
+ * The blocks that can appear inside a `link_card` and a `homepage_hero`.
+ *
+ * Split out so the parent fragments can select their nested modular content
+ * without repeating the selection or recursing.
+ */
+export const anchorLinkFragment = graphql(`
+  fragment AnchorLinkFragment on AnchorLinkRecord {
+    id
+    __typename
+    label
+    href
+    openInNewTab
+  }
+`)
+
+export const metaItemFragment = graphql(`
+  fragment MetaItemFragment on MetaItemRecord {
+    id
+    __typename
+    text
+  }
+`)
+
+/**
  * The homepage hero, as a linked `homepage_hero` record.
  *
  * Single Block fields arrive as whole block objects, so `media` and both
- * actions need no union narrowing. `metaItems` is the JSON list of short
- * strings; its api_key is `meta_items` because the CMA rejects `meta`.
+ * actions need no union narrowing. `metaItems` is an ordered list of
+ * `meta_item` blocks.
  */
-export const homepageHeroFragment = graphql(`
-  fragment HomepageHeroFragment on HomepageHeroRecord {
-    id
-    __typename
-    title
-    subline
-    metaItems
-    media {
+export const homepageHeroFragment = graphql(
+  `
+    fragment HomepageHeroFragment on HomepageHeroRecord {
       id
       __typename
-      desktop
-      mobile
-      alt
-      autoplay
-      loop
-      priority
+      title
+      subline
+      metaItems {
+        ...MetaItemFragment
+      }
+      media {
+        id
+        __typename
+        desktop
+        mobile
+        alt
+        autoplay
+        loop
+        priority
+      }
+      primaryAction {
+        id
+        __typename
+        label
+        href
+        variant
+        size
+        openInNewTab
+      }
+      secondaryAction {
+        id
+        __typename
+        label
+        href
+        variant
+        size
+        openInNewTab
+      }
     }
-    primaryAction {
-      id
-      __typename
-      label
-      href
-      variant
-      size
-      openInNewTab
-    }
-    secondaryAction {
-      id
-      __typename
-      label
-      href
-      variant
-      size
-      openInNewTab
-    }
-  }
-`)
+  `,
+  [metaItemFragment]
+)
 
 /**
  * Every block a body can carry.
@@ -212,7 +241,9 @@ export const pageSectionFragment = graphql(
             title
             href
             summary
-            links
+            links {
+              ...AnchorLinkFragment
+            }
           }
           ... on CtaBlockRecord {
             id
@@ -233,5 +264,5 @@ export const pageSectionFragment = graphql(
       }
     }
   `,
-  [blocksFragment]
+  [blocksFragment, anchorLinkFragment]
 )
