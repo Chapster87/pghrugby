@@ -1,10 +1,13 @@
 import buttonDemo from "./button"
 import columnsDemo from "./columns"
 import contentBlocksDemo from "./content-blocks"
+import ctaBlockDemo from "./cta-block"
 import dialogDemo from "./dialog"
 import externalMediaDemo from "./external-media"
 import formControlsDemo from "./form-controls"
 import heroDemo from "./hero"
+import linkCardDemo from "./link-card"
+import pageSectionDemo from "./page-section"
 
 import type { Demo } from "./types"
 
@@ -21,6 +24,9 @@ export const demos: Demo[] = [
   columnsDemo,
   externalMediaDemo,
   heroDemo,
+  linkCardDemo,
+  ctaBlockDemo,
+  pageSectionDemo,
 ]
 
 /**

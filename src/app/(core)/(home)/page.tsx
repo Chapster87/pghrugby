@@ -3,11 +3,16 @@ import { notFound } from "next/navigation"
 
 import { CardSlider } from "@/components/content/card-slider"
 import HomepageHeroView from "@/content/_components/hero"
-import { toHomepageHero, toMetaImageUrl, toRichText } from "@/content/datocms/adapter"
+import {
+  toContentBlocks,
+  toHomepageHero,
+  toMetaImageUrl,
+  toRichText,
+} from "@/content/datocms/adapter"
 import { toIsoDate } from "@/content/formatters/date"
 import { toPlainText } from "@/content/formatters/plain-text"
 import { sportsOrganizationStructuredData } from "@/content/formatters/structured-data"
-import RenderContent from "@/content/render-content"
+import RenderContent, { RenderBlocks } from "@/content/render-content"
 import { isDatocmsPreviewEnabled } from "@/lib/cms-preview"
 import { executeQuery } from "@/lib/datocms/executeQuery"
 import { getAllMatches } from "@/lib/forgecms/competition.query"
@@ -132,6 +137,7 @@ export default async function Home() {
 
   const contentSliderData = formatContentSliderData(latestArticles || [])
   const hero = toHomepageHero(page.hero)
+  const sections = toContentBlocks(page.sections)
 
   return (
     <>
@@ -151,6 +157,8 @@ export default async function Home() {
       </div>
 
       {hero && <HomepageHeroView hero={hero} />}
+
+      <RenderBlocks blocks={sections} />
 
       <NewHomeContent articles={latestArticles ?? []} matches={matches} />
     </>

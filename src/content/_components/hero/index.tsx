@@ -95,9 +95,9 @@ export default function HomepageHeroView({ hero }: { hero: HomepageHero }) {
           {hero.meta.length > 0 && (
             <div className={s.meta}>
               {hero.meta.map((item, index) => (
-                <Fragment key={`${item}-${index}`}>
+                <Fragment key={item.id}>
                   {index > 0 && <span className={s.dot} aria-hidden />}
-                  <span>{item}</span>
+                  <span>{item.text}</span>
                 </Fragment>
               ))}
             </div>

@@ -1,4 +1,5 @@
 import type {
+  AnchorLinkBlock,
   ColumnsAlignment,
   ColumnsGap,
   ColumnsSplit,
@@ -9,13 +10,17 @@ import type {
   InlineImageAlignment,
   InlineImageBlock,
   InlineImageWidth,
+  MetaItemBlock,
+  PageSectionTheme,
   RichText,
 } from "@/content/model"
 
 import type {
+  DatoAnchorLinkBlock,
   DatoAsset,
   DatoBlockRecord,
   DatoHomepageHeroRecord,
+  DatoMetaItemBlock,
   DatoStructuredText,
 } from "./types"
 
@@ -325,6 +330,119 @@ function readSectionId(value: string | null | undefined): string | null {
 }
 
 /**
+ * Read an optional editorial string, or null when it is blank.
+ *
+ * Editorial text is left un-stripped so Content Link click-to-edit still works;
+ * only the emptiness check strips stega, so a draft value that is whitespace
+ * (plus metadata) counts as empty rather than rendering an empty element.
+ *
+ * @param value - The source-supplied value, or null.
+ * @returns The value as authored, or null when it carries no visible text.
+ */
+function readOptionalText(value: string | null | undefined): string | null {
+  if (value === null || value === undefined) return null
+  return stripStega(value).trim().length > 0 ? value : null
+}
+
+/**
+ * Narrow a source-supplied theme to one the renderer understands.
+ *
+ * The canonical model keeps the vocabulary closed, so anything that is not
+ * explicitly `dark` falls back to `light` rather than reaching the component and
+ * producing no band class.
+ *
+ * @param value - The source-supplied value, or null.
+ * @returns A value the component accepts.
+ */
+function narrowPageSectionTheme(
+  value: string | null | undefined
+): PageSectionTheme {
+  const plain = value ? stripStega(value) : value
+  return plain === "dark" ? "dark" : "light"
+}
+
+/**
+ * Map an `anchor_link` record to the canonical block.
+ *
+ * Returns null when either the label or the href is missing: a link with no
+ * destination is not a link, and rendering one would put a dead control on the
+ * page. Stega is stripped from both fields, because the href is emitted as-is.
+ */
+function toAnchorLink(record: DatoAnchorLinkBlock): AnchorLinkBlock | null {
+  const label = record.label ? stripStega(record.label).trim() : ""
+  const href = record.href ? stripStega(record.href).trim() : ""
+  if (!label || !href) return null
+
+  return {
+    kind: "anchorLink",
+    id: record.id,
+    label,
+    href,
+    openInNewTab: record.openInNewTab === true,
+  }
+}
+
+/**
+ * Map an `anchor_link` list field to canonical blocks.
+ *
+ * The canonical model promises at most four display-ready links: the adapter
+ * caps the list rather than trusting the field's configuration, and drops any
+ * entry that does not map.
+ */
+function readAnchorLinks(
+  records: readonly DatoAnchorLinkBlock[] | null | undefined
+): AnchorLinkBlock[] {
+  if (!records?.length) return []
+
+  const links: AnchorLinkBlock[] = []
+  for (const record of records) {
+    const link = toAnchorLink(record)
+    if (!link) continue
+    links.push(link)
+    if (links.length === 4) break
+  }
+  return links
+}
+
+/**
+ * Map a `meta_item` list field to canonical blocks.
+ *
+ * Capped at four like the links above; blanks are dropped.
+ */
+function readMetaItems(
+  records: readonly DatoMetaItemBlock[] | null | undefined
+): MetaItemBlock[] {
+  if (!records?.length) return []
+
+  const items: MetaItemBlock[] = []
+  for (const record of records) {
+    const text = record.text ? stripStega(record.text).trim() : ""
+    if (!text) continue
+    items.push({ kind: "metaItem", id: record.id, text })
+    if (items.length === 4) break
+  }
+  return items
+}
+
+/**
+ * Read an optional functional string (a colour or URL), or null when blank.
+ *
+ * Unlike editorial text, these values are compared or emitted as-is, so stega is
+ * stripped: a draft colour would otherwise be an invalid CSS value. The value is
+ * taken as `unknown` because a JSON-backed field's shape is unverified — a
+ * non-string is dropped rather than reaching `.trim()`.
+ *
+ * @param value - The source-supplied value.
+ * @returns The clean string, or null.
+ */
+function readFunctionalString(value: unknown): string | null {
+  if (typeof value !== "string" || !value) return null
+
+  const plain = stripStega(value).trim()
+  return plain.length > 0 ? plain : null
+}
+
+/**
  * Map an image record's authoring fields onto the canonical inline image.
  *
  * @param record - The block record's shared fields.
@@ -349,27 +467,6 @@ function toInlineImage(
         }
       : null,
   }
-}
-
-/**
- * Read a hero's meta row from its JSON field.
- *
- * The field is a `JsonField`, so its shape is unverified at the type level. The
- * canonical model promises at most four display-ready strings: non-strings are
- * dropped, stega is stripped, blank entries are removed, and the list is capped
- * at four rather than trusting the editor's JSON.
- *
- * @param value - The raw `metaItems` JSON field.
- * @returns Up to four strings, in author order.
- */
-function readMetaItems(value: unknown): string[] {
-  if (!Array.isArray(value)) return []
-
-  return value
-    .filter((item): item is string => typeof item === "string")
-    .map((item) => stripStega(item).trim())
-    .filter((item) => item.length > 0)
-    .slice(0, 4)
 }
 
 /**
@@ -475,6 +572,67 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         autoplay: record.autoplay ?? true,
         loop: record.loop ?? true,
         priority: record.priority ?? false,
+      }
+    }
+
+    case "LinkCardRecord": {
+      // The heading is required: without it the card has nothing to render.
+      const title = readOptionalText(record.title)
+      if (!title) return null
+
+      return {
+        kind: "linkCard",
+        id: record.id,
+        title,
+        // `href` becomes an attribute, so it is functional: stega is stripped.
+        href: readFunctionalString(record.href),
+        summary: readOptionalText(record.summary),
+        links: readAnchorLinks(record.links),
+      }
+    }
+
+    case "AnchorLinkRecord":
+      return toAnchorLink(record)
+
+    case "MetaItemRecord": {
+      const text = record.text ? stripStega(record.text).trim() : ""
+      if (!text) return null
+      return { kind: "metaItem", id: record.id, text }
+    }
+
+    case "CtaBlockRecord": {
+      const title = readOptionalText(record.title)
+      if (!title) return null
+
+      // The action is a shared link button; without a usable one there is no
+      // call to action, so the whole block is dropped rather than rendering a
+      // panel with only a heading.
+      const action = record.action ? toContentBlock(record.action) : null
+      if (action?.kind !== "linkButton") return null
+
+      return {
+        kind: "ctaBlock",
+        id: record.id,
+        title,
+        text: readOptionalText(record.text),
+        action,
+      }
+    }
+
+    case "PageSectionRecord": {
+      // A section renders a heading and/or a body; both empty is the renderer's
+      // call to drop, not the mapper's to guess, so the block is always returned.
+      return {
+        kind: "pageSection",
+        id: record.id,
+        title: readOptionalText(record.title),
+        content: toRichText(record.content),
+        theme: narrowPageSectionTheme(record.theme),
+        // The colour comes back as a `{ hex }` object; stega can ride on any
+        // string inside it, so strip the hex before it reaches an inline style.
+        background: record.background?.hex
+          ? stripStega(record.background.hex)
+          : null,
       }
     }
 

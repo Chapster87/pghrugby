@@ -94,6 +94,81 @@ export type DatoColumnsBlock = {
   columnTwo?: DatoStructuredText | null
 }
 
+/** The `anchor_link` block: a labelled link, embeddable in other blocks. */
+export type DatoAnchorLinkBlock = {
+  __typename: "AnchorLinkRecord"
+  id: string
+  /** The visible label; required for the block to render. */
+  label?: string | null
+  /** Absolute or site-relative URL; required for the block to render. */
+  href?: string | null
+  /** Whether the link opens in a new tab. */
+  openInNewTab?: boolean | null
+}
+
+/** The `meta_item` block: one short string in the hero's dot-separated row. */
+export type DatoMetaItemBlock = {
+  __typename: "MetaItemRecord"
+  id: string
+  /** The short string, e.g. "Women's - D1, D2". */
+  text?: string | null
+}
+
+/**
+ * The `link_card` record: a headed side panel with an optional link and a short
+ * row of links.
+ *
+ * `links` is a Modular Content field of `anchor_link` blocks.
+ */
+export type DatoLinkCardBlock = {
+  __typename: "LinkCardRecord"
+  id: string
+  /** The card heading; required for the block to render. */
+  title?: string | null
+  /** Where the heading links, or null for plain text. */
+  href?: string | null
+  /** One short supporting line, or null. */
+  summary?: string | null
+  /** The ordered `anchor_link` blocks, or null when the card has none. */
+  links?: readonly DatoAnchorLinkBlock[] | null
+}
+
+/**
+ * The `cta_block` record: a heading, optional copy and one shared `link_button`.
+ *
+ * `action` arrives as a whole block record because it is a `single_block` field.
+ */
+export type DatoCtaBlock = {
+  __typename: "CtaBlockRecord"
+  id: string
+  /** The panel heading; required for the block to render. */
+  title?: string | null
+  /** Supporting copy, or null. */
+  text?: string | null
+  /** The call-to-action button, or null when the editor left it empty. */
+  action?: DatoLinkButtonBlock | null
+}
+
+/**
+ * The `page_section` record: one authored section of a page.
+ *
+ * `content` is Structured Text, so its embedded blocks arrive as a union; the
+ * adapter maps them one level deep. `reference` is deferred and absent from the
+ * schema, so the type omits it.
+ */
+export type DatoPageSectionBlock = {
+  __typename: "PageSectionRecord"
+  id: string
+  /** The section heading, or null. */
+  title?: string | null
+  /** A `light` / `dark` select value, or null when unset. */
+  theme?: string | null
+  /** The band colour override, or null. DatoCMS returns a colour object. */
+  background?: { hex?: string | null } | null
+  /** The section body, or null when the editor left it empty. */
+  content?: DatoStructuredText | null
+}
+
 /**
  * The `external_media_block` record: one Cloudinary image or video, with an
  * optional separate source for narrow viewports.
@@ -135,8 +210,8 @@ export type DatoHomepageHeroRecord = {
   primaryAction?: DatoLinkButtonBlock | null
   /** The optional secondary action block. */
   secondaryAction?: DatoLinkButtonBlock | null
-  /** Up to four short strings, authored as a JSON array. */
-  metaItems?: unknown
+  /** The ordered `meta_item` blocks, or null when the hero has none. */
+  metaItems?: readonly DatoMetaItemBlock[] | null
 }
 
 /** Any block record a content union can carry. */
@@ -148,6 +223,11 @@ export type DatoBlockRecord =
   | DatoLinkButtonBlock
   | DatoColumnsBlock
   | DatoExternalMediaBlock
+  | DatoLinkCardBlock
+  | DatoCtaBlock
+  | DatoPageSectionBlock
+  | DatoAnchorLinkBlock
+  | DatoMetaItemBlock
 
 /** A DatoCMS Structured Text field, as the queries select it. */
 export type DatoStructuredText = {

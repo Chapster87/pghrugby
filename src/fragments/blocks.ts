@@ -105,49 +105,78 @@ export const leafBlocksFragment = graphql(
 )
 
 /**
+ * The blocks that can appear inside a `link_card` and a `homepage_hero`.
+ *
+ * Split out so the parent fragments can select their nested modular content
+ * without repeating the selection or recursing.
+ */
+export const anchorLinkFragment = graphql(`
+  fragment AnchorLinkFragment on AnchorLinkRecord {
+    id
+    __typename
+    label
+    href
+    openInNewTab
+  }
+`)
+
+export const metaItemFragment = graphql(`
+  fragment MetaItemFragment on MetaItemRecord {
+    id
+    __typename
+    text
+  }
+`)
+
+/**
  * The homepage hero, as a linked `homepage_hero` record.
  *
  * Single Block fields arrive as whole block objects, so `media` and both
- * actions need no union narrowing. `metaItems` is the JSON list of short
- * strings; its api_key is `meta_items` because the CMA rejects `meta`.
+ * actions need no union narrowing. `metaItems` is an ordered list of
+ * `meta_item` blocks.
  */
-export const homepageHeroFragment = graphql(`
-  fragment HomepageHeroFragment on HomepageHeroRecord {
-    id
-    __typename
-    title
-    subline
-    metaItems
-    media {
+export const homepageHeroFragment = graphql(
+  `
+    fragment HomepageHeroFragment on HomepageHeroRecord {
       id
       __typename
-      desktop
-      mobile
-      alt
-      autoplay
-      loop
-      priority
+      title
+      subline
+      metaItems {
+        ...MetaItemFragment
+      }
+      media {
+        id
+        __typename
+        desktop
+        mobile
+        alt
+        autoplay
+        loop
+        priority
+      }
+      primaryAction {
+        id
+        __typename
+        label
+        href
+        variant
+        size
+        openInNewTab
+      }
+      secondaryAction {
+        id
+        __typename
+        label
+        href
+        variant
+        size
+        openInNewTab
+      }
     }
-    primaryAction {
-      id
-      __typename
-      label
-      href
-      variant
-      size
-      openInNewTab
-    }
-    secondaryAction {
-      id
-      __typename
-      label
-      href
-      variant
-      size
-      openInNewTab
-    }
-  }
-`)
+  `,
+  [metaItemFragment]
+)
 
 /**
  * Every block a body can carry.
@@ -183,4 +212,59 @@ export const blocksFragment = graphql(
     }
   `,
   [leafBlocksFragment]
+)
+
+/**
+ * One `page_section` block, as it lives in the homepage's `sections` field.
+ *
+ * The section body is Structured Text: it reuses `BlocksFragment` for every
+ * embed a body already accepts (including a columns block), and adds the two
+ * section-only embeds — a link card and a cta block. A cta block's action is a
+ * `single_block` link button, so its fields are selected inline. `reference` is
+ * deferred and deliberately absent.
+ */
+export const pageSectionFragment = graphql(
+  `
+    fragment PageSectionFragment on PageSectionRecord {
+      id
+      __typename
+      title
+      theme
+      background {
+        hex
+      }
+      content {
+        value
+        blocks {
+          ...BlocksFragment
+          ... on LinkCardRecord {
+            id
+            __typename
+            title
+            href
+            summary
+            links {
+              ...AnchorLinkFragment
+            }
+          }
+          ... on CtaBlockRecord {
+            id
+            __typename
+            title
+            text
+            action {
+              id
+              __typename
+              label
+              href
+              variant
+              size
+              openInNewTab
+            }
+          }
+        }
+      }
+    }
+  `,
+  [blocksFragment, anchorLinkFragment]
 )

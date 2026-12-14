@@ -179,6 +179,103 @@ export type ColumnsBlock = {
   columns: (RichText | null)[]
 }
 
+/**
+ * A standalone anchor: a label, a URL and an optional new-tab flag.
+ *
+ * Used as an embed inside other blocks (a `link_card`'s link row, the hero's
+ * meta row is a separate block because it carries no href), and registered in
+ * the content registry so it can also be embedded in a body.
+ */
+export type AnchorLinkBlock = {
+  kind: "anchorLink"
+  id: string
+  /** The visible label. */
+  label: string
+  /** Absolute or site-relative URL. */
+  href: string
+  /** Whether the link opens in a new tab. */
+  openInNewTab: boolean
+}
+
+/** One short string inside a `meta_item`, rendered in the hero's dot-separated row. */
+export type MetaItemBlock = {
+  kind: "metaItem"
+  id: string
+  /** The short string, e.g. "Women's - D1, D2". */
+  text: string
+}
+
+/**
+ * A bordered side panel: a heading that may link out, a one-line summary, and a
+ * short row of gold-underlined links.
+ *
+ * The motivating case is the two team cards in the homepage's "Forward With
+ * Honor" band, but nothing here is team-specific. `href` is optional: with no
+ * value the heading is plain text.
+ */
+export type LinkCardBlock = {
+  kind: "linkCard"
+  id: string
+  /** The card heading, e.g. "Men's Team". */
+  title: string
+  /** Where the heading links, or null when it does not. */
+  href: string | null
+  /** One short supporting line, or null. */
+  summary: string | null
+  /** Up to four labelled links, rendered as a row. */
+  links: AnchorLinkBlock[]
+}
+
+/**
+ * A single call to action in a panel: a heading, optional copy, and one button.
+ *
+ * Deliberately generic — the same shape serves a newsletter, a volunteer call or
+ * a donation. The button is a shared `link_button`, so there is one way to build
+ * a button and its variant carries the styling.
+ */
+export type CtaBlock = {
+  kind: "ctaBlock"
+  id: string
+  /** The panel heading. */
+  title: string
+  /** Supporting copy, or null. */
+  text: string | null
+  /** The single call-to-action button. */
+  action: LinkButtonBlock
+}
+
+/** The band treatment of a page section. */
+export type PageSectionTheme = "light" | "dark"
+
+/**
+ * One CMS-authored section of a page: an optional heading over a body of prose
+ * and embedded blocks.
+ *
+ * A `page_section` is a block, not a record: it exists once per page with
+ * page-specific content, so it cannot be referenced from a link field. Sections
+ * reach the page through an ordered Modular Content field, not a link.
+ *
+ * The body is ordinary rich text, so the section composes from the same embeds
+ * any body accepts — `link_card`, `cta_block`, `link_button`, the media blocks
+ * and `columns_block` — plus the section's own `title`, `theme` and optional
+ * `background` override.
+ */
+export type PageSectionBlock = {
+  kind: "pageSection"
+  id: string
+  /** The section heading, or null when the editor left it empty. */
+  title: string | null
+  /** The section body, or null when the editor left it empty. */
+  content: RichText | null
+  /** The band treatment; text colour follows it. */
+  theme: PageSectionTheme
+  /**
+   * A hex colour overriding the theme's band background, or null. Text colour
+   * still follows `theme`, so the value must keep that text at 4.5:1.
+   */
+  background: string | null
+}
+
 /** Any block embedded in a record's structured text. */
 export type ContentBlock =
   | InlineImageBlock
@@ -187,6 +284,11 @@ export type ContentBlock =
   | LinkButtonBlock
   | ColumnsBlock
   | ExternalMediaBlock
+  | LinkCardBlock
+  | CtaBlock
+  | PageSectionBlock
+  | AnchorLinkBlock
+  | MetaItemBlock
 
 /** The discriminant every block carries. */
 export type ContentBlockKind = ContentBlock["kind"]
@@ -215,7 +317,7 @@ export type HomepageHero = {
   /** The secondary call to action, or null when the hero has only one. */
   secondaryAction: LinkButtonBlock | null
   /** Up to four short strings, rendered in a dot-separated row. */
-  meta: string[]
+  meta: MetaItemBlock[]
 }
 
 /**

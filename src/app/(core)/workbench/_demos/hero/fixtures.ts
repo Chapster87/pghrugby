@@ -2,6 +2,7 @@ import type {
   ExternalMediaBlock,
   HomepageHero,
   LinkButtonBlock,
+  MetaItemBlock,
 } from "@/content/model"
 
 /**
@@ -62,6 +63,17 @@ const imageMedia: ExternalMediaBlock = {
   priority: true,
 }
 
+/** A meta item fixture: one short string in the hero's dot-separated row. */
+function metaItem(id: string, text: string): MetaItemBlock {
+  return { kind: "metaItem", id, text }
+}
+
+const defaultMeta: MetaItemBlock[] = [
+  metaItem("hero-meta-womens", "Women's - D1, D2"),
+  metaItem("hero-meta-mens", "Men's - D1, D3, D4"),
+  metaItem("hero-meta-pittsburgh", "Pittsburgh, PA"),
+]
+
 /** Every hero variant worth eyeballing, keyed by name. */
 export const heroVariants = {
   video: {
@@ -76,7 +88,7 @@ export const heroVariants = {
       href: "/mens-schedule",
       variant: "secondary",
     }),
-    meta: ["Women's - D1, D2", "Men's - D1, D3, D4", "Pittsburgh, PA"],
+    meta: defaultMeta,
   } satisfies HomepageHero,
   imageSingleAction: {
     id: "hero-image-single",
@@ -86,7 +98,7 @@ export const heroVariants = {
     media: imageMedia,
     primaryAction: button("hero-image-primary"),
     secondaryAction: null,
-    meta: ["Women's - D1, D2", "Men's - D1, D3, D4", "Pittsburgh, PA"],
+    meta: defaultMeta,
   } satisfies HomepageHero,
   minimal: {
     id: "hero-minimal",
