@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T15:36:06.548Z",
+  "updatedAt": "2026-12-11T04:46:43.306Z",
   "rows": {
     "new:datocms:page:womens-club": {
       "status": "todo"
@@ -9,7 +9,7 @@
       "status": "done"
     },
     "new:static:/contact": {
-      "status": "attention-needed"
+      "status": "done"
     },
     "new:datocms:page:home": {
       "status": "done"
