@@ -5,6 +5,7 @@ import ctaBlockDemo from "./cta-block"
 import dialogDemo from "./dialog"
 import externalMediaDemo from "./external-media"
 import formControlsDemo from "./form-controls"
+import heroDemo from "./hero"
 import linkCardDemo from "./link-card"
 import pageSectionDemo from "./page-section"
 
@@ -22,6 +23,7 @@ export const demos: Demo[] = [
   contentBlocksDemo,
   columnsDemo,
   externalMediaDemo,
+  heroDemo,
   linkCardDemo,
   ctaBlockDemo,
   pageSectionDemo,
