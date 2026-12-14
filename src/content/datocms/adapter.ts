@@ -628,9 +628,11 @@ export function toContentBlock(record: DatoBlockRecord): ContentBlock | null {
         title: readOptionalText(record.title),
         content: toRichText(record.content),
         theme: narrowPageSectionTheme(record.theme),
-        // A colour is a functional value, so stega is stripped before it reaches
-        // an inline style.
-        background: readFunctionalString(record.background),
+        // The colour comes back as a `{ hex }` object; stega can ride on any
+        // string inside it, so strip the hex before it reaches an inline style.
+        background: record.background?.hex
+          ? stripStega(record.background.hex)
+          : null,
       }
     }
 

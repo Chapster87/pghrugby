@@ -1203,7 +1203,7 @@ describe("toContentBlock — page section", () => {
       toContentBlock({
         __typename: "PageSectionRecord",
         id: "section-1",
-        background: "#222222\u200B",
+        background: { hex: "#222222\u200B" },
         content: document,
       })
     ).toMatchObject({ background: "#222222" })

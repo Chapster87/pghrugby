@@ -163,8 +163,8 @@ export type DatoPageSectionBlock = {
   title?: string | null
   /** A `light` / `dark` select value, or null when unset. */
   theme?: string | null
-  /** A hex colour overriding the band background, or null. */
-  background?: string | null
+  /** The band colour override, or null. DatoCMS returns a colour object. */
+  background?: { hex?: string | null } | null
   /** The section body, or null when the editor left it empty. */
   content?: DatoStructuredText | null
 }

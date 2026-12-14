@@ -230,7 +230,9 @@ export const pageSectionFragment = graphql(
       __typename
       title
       theme
-      background
+      background {
+        hex
+      }
       content {
         value
         blocks {

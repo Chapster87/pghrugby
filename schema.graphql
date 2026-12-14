@@ -1,3 +1,29 @@
+"""Block of type Anchor link (anchor_link)"""
+type AnchorLinkRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  href: String
+  id: ItemId!
+  label: String
+  openInNewTab: BooleanType!
+}
+
 union ArticleModelContentBlocksField = ColumnsBlockRecord | ExternalImageBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | VideoBlockRecord
 
 type ArticleModelContentField {
@@ -321,6 +347,35 @@ input CreatedAtFilter {
   Filter records with the specified field defined (i.e. with any value) or not
   """
   exists: BooleanType
+}
+
+"""Block of type CTA block (cta_block)"""
+type CtaBlockRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  action: LinkButtonRecord
+  id: ItemId!
+  text(
+    """Process content as markdown"""
+    markdown: Boolean
+  ): String
+  title: String
 }
 
 scalar CustomData
@@ -961,7 +1016,6 @@ input HomepageHeroModelFilter {
   _status: StatusFilter
   _updatedAt: UpdatedAtFilter
   _isValid: BooleanFilter
-  metaItems: JsonFilter
   name: StringFilter
   subline: TextFilter
   title: StringFilter
@@ -994,7 +1048,7 @@ enum HomepageHeroModelOrderBy {
   title_DESC
 }
 
-"""Record of type Homepage hero (homepage_hero)"""
+"""Record of type 🦸 Homepage Heros (homepage_hero)"""
 type HomepageHeroRecord implements RecordInterface {
   _createdAt: DateTime!
 
@@ -1016,7 +1070,7 @@ type HomepageHeroRecord implements RecordInterface {
   _updatedAt: DateTime!
   id: ItemId!
   media: ExternalMediaBlockRecord
-  metaItems: [HomepageHeroModelMetaItemsField!]!
+  metaItems: [MetaItemRecord!]!
   name: String
   primaryAction: LinkButtonRecord
   secondaryAction: LinkButtonRecord
@@ -1037,10 +1091,6 @@ type HomepageModelContentField {
 }
 
 union HomepageModelModularContentBlockField = ExternalImageBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | VideoBlockRecord
-
-union HomepageModelSectionsField = PageSectionRecord
-
-union HomepageHeroModelMetaItemsField = MetaItemRecord
 
 union HomepageOldModelModularContentBlockField = ImageBlockRecord | ImageGalleryBlockRecord | VideoBlockRecord
 
@@ -1125,7 +1175,7 @@ type HomepageRecord implements RecordInterface {
   metaRobots: JsonField
   metaTitle: String
   modularContentBlock: [HomepageModelModularContentBlockField!]!
-  sections: [HomepageModelSectionsField!]!
+  sections: [PageSectionRecord!]!
   seoAnalysis: JsonField
   slug: String
   structuredData: JsonField
@@ -3235,6 +3285,36 @@ type LinkButtonRecord implements RecordInterface {
   variant: String
 }
 
+"""Block of type Link card (link_card)"""
+type LinkCardRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  href: String
+  id: ItemId!
+  links: [AnchorLinkRecord!]!
+  summary(
+    """Process content as markdown"""
+    markdown: Boolean
+  ): String
+  title: String
+}
+
 """Specifies how to filter Single-link fields"""
 input LinkFilter {
   """
@@ -3343,6 +3423,30 @@ type MembershipRecord implements RecordInterface {
     """Process content as markdown"""
     markdown: Boolean
   ): String
+}
+
+"""Block of type Meta item (meta_item)"""
+type MetaItemRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  id: ItemId!
+  text: String
 }
 
 scalar MetaTagAttributes
@@ -3581,6 +3685,42 @@ type PageRecord implements RecordInterface {
     """Process content as markdown"""
     markdown: Boolean
   ): String
+}
+
+union PageSectionModelContentBlocksField = ColumnsBlockRecord | CtaBlockRecord | ExternalImageBlockRecord | ExternalMediaBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | LinkButtonRecord | LinkCardRecord | VideoBlockRecord
+
+type PageSectionModelContentField {
+  blocks: [PageSectionModelContentBlocksField!]!
+  inlineBlocks: [String!]!
+  links: [PageRecord!]!
+  value: JsonField!
+}
+
+"""Block of type Page section (page_section)"""
+type PageSectionRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  background: ColorField
+  content: PageSectionModelContentField
+  id: ItemId!
+  theme: String
+  title: String
 }
 
 """Specifies how to filter by parent (tree-like collections only)"""
@@ -4936,6 +5076,14 @@ input UploadCreatedAtFilter {
   gte: DateTime
 }
 
+"""Specifies how to filter by default custom data"""
+input UploadCustomDataFilter {
+  """
+  Filter uploads with the default custom data present (neither null, nor an empty object)
+  """
+  isPresent: BooleanType
+}
+
 """Specifies how to filter by filename"""
 input UploadFilenameFilter {
   """Filter uploads based on a regular expression"""
@@ -4961,6 +5109,7 @@ input UploadFilter {
   width: UploadWidthFilter
   alt: UploadAltFilter
   title: UploadTitleFilter
+  customData: UploadCustomDataFilter
   notes: UploadNotesFilter
   md5: UploadMd5Filter
   path: UploadPathFilter
@@ -5593,143 +5742,4 @@ type WpCategoryRecord implements RecordInterface {
 type focalPoint {
   x: FloatType!
   y: FloatType!
-}
-"""Block of type Link card (link_card)"""
-type LinkCardRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  href: String
-  id: ItemId!
-  links: [LinkCardModelLinksField!]!
-  summary: String
-  title: String
-}
-
-union LinkCardModelLinksField = AnchorLinkRecord
-
-"""Block of type CTA block (cta_block)"""
-type CtaBlockRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  action: LinkButtonRecord
-  id: ItemId!
-  text: String
-  title: String
-}
-
-union PageSectionModelContentBlocksField = ColumnsBlockRecord | CtaBlockRecord | ExternalImageBlockRecord | ExternalMediaBlockRecord | ImageBlockRecord | ImageGalleryBlockRecord | LinkButtonRecord | LinkCardRecord | VideoBlockRecord
-
-type PageSectionModelContentField {
-  blocks: [PageSectionModelContentBlocksField!]!
-  inlineBlocks: [String!]!
-  links: [PageRecord!]!
-  value: JsonField!
-}
-
-"""Block of type Page section (page_section)"""
-type PageSectionRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  background: String
-  content: PageSectionModelContentField
-  id: ItemId!
-  theme: String
-  title: String
-}
-"""Block of type Anchor link (anchor_link)"""
-type AnchorLinkRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  href: String
-  id: ItemId!
-  label: String
-  openInNewTab: BooleanType
-}
-
-"""Block of type Meta item (meta_item)"""
-type MetaItemRecord implements RecordInterface {
-  _createdAt: DateTime!
-
-  """Editing URL"""
-  _editingUrl: String
-  _firstPublishedAt: DateTime!
-  _isValid: BooleanType!
-  _modelApiKey: String!
-  _publicationScheduledAt: DateTime
-  _publishedAt: DateTime!
-
-  """Generates SEO and Social card meta tags to be used in your frontend"""
-  _seoMetaTags(
-    """The locale to use to fetch the field's content"""
-    locale: SiteLocale
-  ): [Tag!]!
-  _status: ItemStatus!
-  _unpublishingScheduledAt: DateTime
-  _updatedAt: DateTime!
-  id: ItemId!
-  text: String
 }
