@@ -72,3 +72,28 @@
 .alignRight {
   text-align: right;
 }
+
+/* Playoff rows: flagged in ForgeCMS with is_playoff + playoff_round. */
+.playoffRow td {
+  background-color: var(--color-gold-100);
+}
+
+.playoffRow td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-gold);
+}
+
+.playoffBadge {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+  color: var(--color-grey-900);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: normal;
+}

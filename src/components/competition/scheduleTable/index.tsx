@@ -17,6 +17,24 @@ interface FormattedMatch {
   awayTeamScore: number
   homeTeamLogo: string
   awayTeamLogo: string
+  isPlayoff: boolean
+  playoffRound: string | null
+}
+
+/** Display labels for ForgeCMS `playoff_round` select values. */
+const PLAYOFF_ROUND_LABELS: Record<string, string> = {
+  midwest_play_in: "Midwest Play-In",
+  midwest_quarterfinal: "Midwest Quarterfinal",
+  midwest_semifinal: "Midwest Semifinal",
+  midwest_championship: "Midwest Championship",
+  national_semifinal: "National Semifinal",
+  national_championship: "National Championship",
+}
+
+/** Turns a `playoff_round` value into its label, falling back to the raw value. */
+function playoffRoundLabel(round: string | null): string {
+  if (!round) return "Playoff"
+  return PLAYOFF_ROUND_LABELS[round] ?? round
 }
 
 interface ScheduleTableProps {
@@ -56,6 +74,8 @@ export default async function ScheduleTable({
       awayTeamScore: awayScore,
       homeTeamLogo: match.home_team?.team_logo?.url ?? "",
       awayTeamLogo: match.away_team?.team_logo?.url ?? "",
+      isPlayoff: match.is_playoff === true,
+      playoffRound: match.playoff_round ?? null,
     }
   })
 
@@ -106,8 +126,18 @@ export default async function ScheduleTable({
                 : "Draw"
 
             return (
-              <tr key={match.id}>
+              <tr
+                key={match.id}
+                data-playoff={match.isPlayoff ? "true" : undefined}
+                data-playoff-round={match.playoffRound ?? undefined}
+                className={clsx({ [s.playoffRow]: match.isPlayoff })}
+              >
                 <td className={clsx(s.date, s.alignCenter)}>
+                  {match.isPlayoff && (
+                    <span className={s.playoffBadge}>
+                      {playoffRoundLabel(match.playoffRound)}
+                    </span>
+                  )}
                   {new Date(match.eventDateTime).toLocaleDateString("en-US", {
                     month: "short",
                     day: "numeric",
@@ -124,7 +154,12 @@ export default async function ScheduleTable({
                         alt={`${match.homeTeam} logo`}
                         width={26}
                         height={26}
-                        style={{ marginRight: "8px" }}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          objectFit: "contain",
+                          marginRight: "8px",
+                        }}
                       />
                     )}
                   </div>
@@ -153,7 +188,12 @@ export default async function ScheduleTable({
                         alt={`${match.awayTeam} logo`}
                         width={26}
                         height={26}
-                        style={{ marginRight: "8px" }}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          objectFit: "contain",
+                          marginRight: "8px",
+                        }}
                       />
                     )}
                     {match.awayTeam}

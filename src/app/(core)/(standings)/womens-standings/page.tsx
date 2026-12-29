@@ -37,13 +37,13 @@ export default function WomensStandings() {
         <StandingsTable
           leagueSlug="midwest-womens-rugby"
           divisionSlug="div_1"
-          seasonYear={2025}
+          seasonYear={2026}
           seasonName="Fall"
         />
         <StandingsTable
           leagueSlug="midwest-womens-rugby"
-          divisionSlug="div_2"
-          seasonYear={2025}
+          divisionSlug="division_2"
+          seasonYear={2026}
           seasonName="Fall"
         />
       </div>
