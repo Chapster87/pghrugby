@@ -124,7 +124,12 @@ export default async function ScheduleTable({
                         alt={`${match.homeTeam} logo`}
                         width={26}
                         height={26}
-                        style={{ marginRight: "8px" }}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          objectFit: "contain",
+                          marginRight: "8px",
+                        }}
                       />
                     )}
                   </div>
@@ -153,7 +158,12 @@ export default async function ScheduleTable({
                         alt={`${match.awayTeam} logo`}
                         width={26}
                         height={26}
-                        style={{ marginRight: "8px" }}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          objectFit: "contain",
+                          marginRight: "8px",
+                        }}
                       />
                     )}
                     {match.awayTeam}

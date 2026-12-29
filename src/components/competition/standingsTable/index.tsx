@@ -120,7 +120,12 @@ export async function StandingsTable({
                         alt={`${teamData.team_name} logo`}
                         width={26}
                         height={26}
-                        style={{ marginRight: "8px" }}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          objectFit: "contain",
+                          marginRight: "8px",
+                        }}
                       />
                     )}
                     {teamData.team_name}
