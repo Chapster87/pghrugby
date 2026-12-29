@@ -37,13 +37,13 @@ export default function WomensSchedule() {
         <ScheduleTable
           league="Women's"
           division="D1"
-          seasonYear={2025}
+          seasonYear={2026}
           seasonName="Fall"
         />
         <ScheduleTable
           league="Women's"
           division="D2"
-          seasonYear={2025}
+          seasonYear={2026}
           seasonName="Fall"
         />
       </div>
