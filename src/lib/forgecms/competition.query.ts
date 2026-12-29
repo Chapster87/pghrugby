@@ -22,6 +22,8 @@ export const matchesQuery = `
           event_name
           match_date_time
           match_type
+          is_playoff
+          playoff_round
           slug
           home_team_score
           away_team_score
@@ -74,6 +76,8 @@ export interface ForgeCmsMatch {
   event_name: string
   match_date_time: string
   match_type: string
+  is_playoff?: boolean | null
+  playoff_round?: string | null
   slug: string
   home_team_score: number | null
   away_team_score: number | null
