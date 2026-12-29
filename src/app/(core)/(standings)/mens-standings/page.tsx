@@ -37,21 +37,21 @@ export default function MensStandings() {
         <StandingsTable
           leagueSlug="midwest-mens-rugby"
           divisionSlug="div_1"
-          seasonYear={2025}
+          seasonYear={2026}
           seasonName="Fall"
         />
-        {/* <StandingsTable
-        leagueSlug="midwest_mens_rugby"
-        divisionSlug="D3"
-        seasonYear={2025}
-        seasonName="Fall"
-      />
-      <StandingsTable
-        leagueSlug="midwest_mens_rugby"
-        divisionSlug="D4"
-        seasonYear={2025}
-        seasonName="Fall"
-      /> */}
+        <StandingsTable
+          leagueSlug="midwest-mens-rugby"
+          divisionSlug="division_3"
+          seasonYear={2026}
+          seasonName="Fall"
+        />
+        <StandingsTable
+          leagueSlug="midwest-mens-rugby"
+          divisionSlug="division_4"
+          seasonYear={2026}
+          seasonName="Fall"
+        />
       </div>
     </div>
   )
