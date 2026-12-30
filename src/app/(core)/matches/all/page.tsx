@@ -1,81 +1,68 @@
 import type { Metadata, ResolvingMetadata } from "next"
-import Heading from "@components/typography/heading"
 import contentStyles from "@/styles/content.module.css"
-import {
-  ForgeCmsMatch,
-  findNextUpcomingMatch,
-  getAllMatches,
-  sortMatchesByDate,
-} from "@/lib/forgecms/competition.query"
-import { MatchCountdown } from "@/components/competition/countdown"
+import { ForgeCmsMatch, getAllMatches } from "@/lib/forgecms/competition.query"
+import MatchArchive, { type ArchiveMatch } from "./_components/match-archive"
 import s from "./styles.module.css"
 
-interface FormattedMatch {
-  id: string
-  eventDateTime: string
-  league: string
-  division: string
-  season: string
-  matchType: string
-  homeTeam: string
-  awayTeam: string
-  name: string
-  homeTeamScore: number
-  awayTeamScore: number
-  winningTeam: string
-}
+const FORGE_PREFIX = "Pittsburgh Forge"
 
-const MEN_S_D1_FALL_2025 = {
-  league: "Men's",
-  division: "D1",
-  seasonYear: 2025,
-  seasonName: "Fall",
-} as const
+/** Format a ForgeCMS match into the archive's display shape. */
+function toArchiveMatch(match: ForgeCmsMatch): ArchiveMatch {
+  const homeScore =
+    typeof match.home_team_score === "number" ? match.home_team_score : null
+  const awayScore =
+    typeof match.away_team_score === "number" ? match.away_team_score : null
 
-const WOMEN_S_D1_FALL_2025 = {
-  league: "Women's",
-  division: "D1",
-  seasonYear: 2025,
-  seasonName: "Fall",
-} as const
+  const homeName = match.home_team?.team_name || "TBD"
+  const awayName = match.away_team?.team_name || "TBD"
+  const homeIsForge = homeName.startsWith(FORGE_PREFIX)
+  const awayIsForge = awayName.startsWith(FORGE_PREFIX)
+  const forgeSide: ArchiveMatch["forgeSide"] = homeIsForge
+    ? "home"
+    : awayIsForge
+    ? "away"
+    : null
 
-/** Capitalize a ForgeCMS `match_type` value ("competitive" -> "Competitive"). */
-const capitalizeMatchType = (matchType: string) =>
-  matchType.charAt(0).toUpperCase() + matchType.slice(1)
+  // Result is from the Forge side's point of view so every row in the archive
+  // reads the same way regardless of whether the club was home or away.
+  let result: ArchiveMatch["result"] = null
+  if (forgeSide && homeScore !== null && awayScore !== null) {
+    const forgeScore = forgeSide === "home" ? homeScore : awayScore
+    const oppositionScore = forgeSide === "home" ? awayScore : homeScore
+    result =
+      forgeScore > oppositionScore
+        ? "W"
+        : forgeScore < oppositionScore
+        ? "L"
+        : "D"
+  }
 
-/** Format a ForgeCMS match into the archive list's display shape. */
-function formatMatch(match: ForgeCmsMatch): FormattedMatch {
-  const homeScore = match.home_team_score ?? 0
-  const awayScore = match.away_team_score ?? 0
-
-  const winningTeam =
-    homeScore > awayScore
-      ? match.home_team?.team_name
-      : homeScore < awayScore
-      ? match.away_team?.team_name
-      : "Draw"
+  const league = match.league?.short_name || match.league?.name || "Other"
+  const division = match.division?.short_name || ""
 
   return {
     id: match.id,
-    eventDateTime: new Date(match.match_date_time).toLocaleString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-    }),
-    league: match.league?.name || "Unknown League",
-    division: match.division?.name || "Unknown Division",
-    season: match.season
-      ? `${match.season.season} ${match.season.year}`
-      : "Unknown Season",
-    matchType: capitalizeMatchType(match.match_type || "Unknown Type"),
-    homeTeam: match.home_team?.team_name || "TBD",
-    awayTeam: match.away_team?.team_name || "TBD",
-    name: match.event_name,
-    homeTeamScore: homeScore,
-    awayTeamScore: awayScore,
-    winningTeam: winningTeam || "TBD",
+    dateISO: match.match_date_time,
+    eventName: match.event_name,
+    season:
+      match.season?.display_name ||
+      (match.season
+        ? `${match.season.season} ${match.season.year}`
+        : "Unknown season"),
+    seasonYear: match.season?.year ?? 0,
+    league,
+    competition: division ? `${league} ${division}` : league,
+    isFriendly: match.match_type === "friendly",
+    isPlayoff: match.is_playoff === true,
+    playoffRound: match.playoff_round ?? null,
+    homeTeam: homeName,
+    awayTeam: awayName,
+    homeLogo: match.home_team?.team_logo?.url ?? "",
+    awayLogo: match.away_team?.team_logo?.url ?? "",
+    homeScore,
+    awayScore,
+    forgeSide,
+    result,
   }
 }
 
@@ -93,7 +80,7 @@ export async function generateMetadata(
   return {
     title: "All Club Matches | Pittsburgh Forge Rugby Club",
     description:
-      "A archive listing of all club matches for the Pittsburgh Forge Rugby Club.",
+      "Match archive of every Pittsburgh Forge Rugby Club fixture, grouped by season and filterable by side and competition.",
     alternates: {
       canonical: url.toString(),
     },
@@ -103,39 +90,14 @@ export async function generateMetadata(
   } satisfies Metadata
 }
 
-export default async function MensSchedule() {
+export default async function AllMatchesPage() {
   const matches = await getAllMatches()
-
-  const formattedSchedule = sortMatchesByDate(matches).map(formatMatch)
-
-  const mensCountdownMatch = findNextUpcomingMatch(matches, MEN_S_D1_FALL_2025)
-  const womensCountdownMatch = findNextUpcomingMatch(
-    matches,
-    WOMEN_S_D1_FALL_2025
-  )
+  const archiveMatches = matches.map(toArchiveMatch)
 
   return (
     <div className={contentStyles.main}>
-      <div className={`${contentStyles.contentBlock} ${s.mensScheduleMain}`}>
-        <Heading level="h1">All Pittsburgh Forge Rugby Club Matches</Heading>
-
-        <MatchCountdown match={mensCountdownMatch} />
-        <MatchCountdown match={womensCountdownMatch} />
-
-        <ul>
-          {formattedSchedule.map((match) => (
-            <li key={match.id}>
-              <strong>{match.eventDateTime}</strong>: {match.name} (
-              {match.homeTeam} vs {match.awayTeam}) - {match.league},{" "}
-              {match.division}, {match.season}
-              <br />
-              <strong>Result:</strong> {match.homeTeamScore} -{" "}
-              {match.awayTeamScore}
-              <br />
-              <strong>Winner:</strong> {match.winningTeam}
-            </li>
-          ))}
-        </ul>
+      <div className={`${contentStyles.contentBlock} ${s.page}`}>
+        <MatchArchive matches={archiveMatches} />
       </div>
     </div>
   )
