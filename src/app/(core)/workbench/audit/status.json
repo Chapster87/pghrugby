@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T04:46:43.306Z",
+  "updatedAt": "2026-12-30T03:05:33.044Z",
   "rows": {
     "new:datocms:page:womens-club": {
       "status": "todo"
@@ -303,19 +303,19 @@
       "status": "done"
     },
     "new:forgecms:/matches/all": {
-      "status": "attention-needed"
+      "status": "done"
     },
     "new:forgecms:/mens-schedule": {
-      "status": "attention-needed"
+      "status": "done"
     },
     "new:forgecms:/womens-schedule": {
-      "status": "attention-needed"
+      "status": "done"
     },
     "new:forgecms:/mens-standings": {
-      "status": "attention-needed"
+      "status": "done"
     },
     "new:forgecms:/womens-standings": {
-      "status": "attention-needed"
+      "status": "done"
     },
     "new:forgecms:/calendar": {
       "status": "done"

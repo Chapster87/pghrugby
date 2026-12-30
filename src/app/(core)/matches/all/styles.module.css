@@ -1,0 +1,7 @@
+.page {
+  padding: 16px 16px 24px;
+
+  @media (--viewport-md-up) {
+    padding: 20px 24px 28px;
+  }
+}

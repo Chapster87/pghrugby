@@ -1,0 +1,644 @@
+.archive {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 4px 0 16px;
+  color: var(--color-grey-900);
+}
+
+.archive ::selection {
+  background-color: var(--color-gold);
+  color: var(--color-grey-900);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Masthead: the club record book cover. */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: 28px 32px 26px;
+  border-radius: 8px;
+  border-bottom: 4px solid var(--color-gold);
+  background-color: var(--color-grey-900);
+  color: var(--color-white);
+}
+
+.mastheadCopy {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-oswald);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.subline {
+  margin-top: 10px;
+  max-width: 48ch;
+  color: var(--color-grey-300);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.record {
+  display: flex;
+  gap: 36px;
+  margin: 0;
+}
+
+.recordItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 108px;
+}
+
+.recordLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-grey-400);
+}
+
+.recordValue {
+  margin: 0;
+  font-family: var(--font-oswald);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-white);
+}
+
+.recordWins {
+  color: var(--color-gold);
+}
+
+.recordDivider {
+  margin: 0 6px;
+  color: var(--color-grey-500);
+}
+
+.recordHint {
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-grey-400);
+}
+
+/* Filters */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: 8px;
+  background-color: var(--color-grey-100);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.controlLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-grey-600);
+}
+
+.segment {
+  display: inline-flex;
+  height: 40px;
+  border: 1px solid var(--color-grey-400);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.segmentButton {
+  height: 100%;
+  padding: 0 14px;
+  border-right: 1px solid var(--color-grey-300);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-grey-700);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.segmentButton:last-child {
+  border-right: 0;
+}
+
+.segmentButton:hover {
+  background-color: var(--color-grey-100);
+  color: var(--color-grey-900);
+}
+
+.segmentActive,
+.segmentActive:hover {
+  background-color: var(--color-grey-900);
+  color: var(--color-white);
+}
+
+.segmentButton:focus-visible {
+  outline: 2px solid var(--color-grey-900);
+  outline-offset: -3px;
+}
+
+.segmentActive:focus-visible {
+  outline-color: var(--color-gold-400);
+}
+
+.select {
+  appearance: none;
+  height: 40px;
+  min-width: 156px;
+  max-width: 100%;
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--color-grey-400);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23495057' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 8px;
+  color: var(--color-grey-900);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--color-grey-900);
+  outline-offset: 2px;
+  border-color: var(--color-grey-900);
+}
+
+.searchControl {
+  flex: 1 1 220px;
+}
+
+.searchField {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-grey-600);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border: 1px solid var(--color-grey-400);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  color: var(--color-grey-900);
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.searchInput::placeholder {
+  color: var(--color-grey-600);
+}
+
+.searchInput:focus-visible {
+  outline: 2px solid var(--color-grey-900);
+  outline-offset: 2px;
+  border-color: var(--color-grey-900);
+}
+
+.reset {
+  height: 40px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-grey-900);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.reset:hover:not(:disabled) {
+  color: var(--color-gold-800);
+}
+
+.reset:focus-visible {
+  outline: 2px solid var(--color-grey-900);
+  outline-offset: 2px;
+}
+
+.reset:disabled {
+  color: var(--color-grey-500);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* Result line */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 16px;
+  padding: 0 4px;
+}
+
+.summaryText {
+  font-size: 0.875rem;
+  color: var(--color-grey-700);
+}
+
+.summaryText strong {
+  color: var(--color-grey-900);
+  font-weight: 700;
+}
+
+.summaryRecord {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-grey-700);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Season ledger */
+.season {
+  margin-top: 32px;
+}
+
+.seasonHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px 8px;
+  border-bottom: 2px solid var(--color-grey-900);
+}
+
+.seasonTitle {
+  font-family: var(--font-oswald);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.seasonMeta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-grey-600);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.matchList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 104px minmax(0, 1fr) 36px;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 60px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--color-grey-200);
+}
+
+.match:hover {
+  background-color: var(--color-grey-100);
+}
+
+.playoffMatch {
+  background-color: var(--color-gold-100);
+}
+
+.playoffMatch:hover {
+  background-color: var(--color-gold-200);
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.date {
+  font-family: var(--font-oswald);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-grey-900);
+  white-space: nowrap;
+}
+
+.matchMeta {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--color-grey-600);
+}
+
+.playoffTag {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--color-gold);
+  color: var(--color-grey-900);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.homeTeam {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.awayTeam {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.teamName {
+  min-width: 0;
+}
+
+.logo {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-oswald);
+  font-size: 1.375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-grey-600);
+}
+
+.scoreNumber {
+  line-height: 1;
+}
+
+.winningScore {
+  color: var(--color-grey-900);
+  font-weight: 600;
+}
+
+.scoreDash {
+  color: var(--color-grey-500);
+  font-weight: 400;
+}
+
+.noScore {
+  font-family: var(--font-noto-sans);
+  font-size: 0.75rem;
+  color: var(--color-grey-600);
+}
+
+.outcome {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.resultBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  font-family: var(--font-oswald);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.resultWin {
+  background-color: #e3f1e8;
+  color: #146c43;
+}
+
+.resultLoss {
+  background-color: var(--color-grey-200);
+  color: var(--color-grey-700);
+}
+
+.resultDraw {
+  background-color: var(--color-grey-200);
+  color: var(--color-grey-800);
+}
+
+.resultPending {
+  width: 28px;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--color-grey-600);
+}
+
+/* Empty and no-result states */
+.empty {
+  margin-top: 32px;
+  padding: 40px 24px;
+  border: 1px dashed var(--color-grey-400);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-family: var(--font-oswald);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.emptyCopy {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--color-grey-700);
+}
+
+.emptyAction {
+  margin-top: 16px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background-color: var(--color-gold);
+  color: var(--color-grey-900);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emptyAction:hover {
+  background-color: var(--color-gold-400);
+}
+
+.emptyAction:focus-visible {
+  outline: 2px solid var(--color-grey-900);
+  outline-offset: 2px;
+}
+
+/* Tablet */
+@media (--viewport-lg) {
+  .match {
+    grid-template-columns: 112px minmax(0, 1fr) 88px minmax(0, 1fr) 32px;
+    column-gap: 10px;
+  }
+
+  .team {
+    font-size: 0.875rem;
+  }
+}
+
+/* Phone: each fixture becomes a two-line scoreboard. */
+@media (--viewport-md) {
+  .masthead {
+    padding: 24px 20px 22px;
+    align-items: flex-start;
+  }
+
+  .record {
+    gap: 24px;
+  }
+
+  .recordValue {
+    font-size: 1.5rem;
+  }
+
+  .controls {
+    padding: 12px;
+  }
+
+  .searchControl {
+    flex-basis: 100%;
+  }
+
+  .match {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "when outcome"
+      "home scoreHome"
+      "away scoreAway";
+    row-gap: 6px;
+    column-gap: 12px;
+    min-height: 0;
+    padding: 14px 4px 16px;
+  }
+
+  .when {
+    grid-area: when;
+  }
+
+  .outcome {
+    grid-area: outcome;
+    align-self: start;
+  }
+
+  .homeTeam {
+    grid-area: home;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    text-align: left;
+  }
+
+  .awayTeam {
+    grid-area: away;
+  }
+
+  .score {
+    display: contents;
+  }
+
+  .scoreNumber {
+    justify-self: end;
+    font-size: 1.125rem;
+  }
+
+  .homeScore {
+    grid-area: scoreHome;
+  }
+
+  .awayScore {
+    grid-area: scoreAway;
+  }
+
+  .scoreDash {
+    display: none;
+  }
+
+  .noScore {
+    grid-area: scoreHome;
+    justify-self: end;
+  }
+}
