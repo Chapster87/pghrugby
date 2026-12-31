@@ -44,7 +44,7 @@ export const merchandiseVendors: MerchandiseVendor[] = [
     name: "World Rugby Shop",
     initials: "WRS",
     description:
-      "WRS is our main merch supplier. Match shorts and kits(when available) are sold here. There is also a wide selection of Forge branded apparel available.",
+      "WRS is our main merch supplier. Match shorts and kits (when available) are sold here. There is also a wide selection of Forge branded apparel available.",
     url: "https://www.worldrugbyshop.com/collections/pittsburgh-forge-rugby",
     linkLabel: "World Rugby Shop",
   },
