@@ -21,14 +21,21 @@ export default function VendorCard({ vendor }: { vendor: MerchandiseVendor }) {
   return (
     <article className={s.card}>
       <div className={s.logoSlot}>
-        <Image
-          src={vendor.logo.src}
-          alt={vendor.logo.alt}
-          width={vendor.logo.width}
-          height={vendor.logo.height}
-          sizes="(min-width: 1025px) 300px, (min-width: 769px) 45vw, 90vw"
-          className={s.logo}
-        />
+        <Link
+          href={vendor.url}
+          openInNewTab
+          className={s.logoLink}
+          aria-label={`Visit the ${vendor.name} store`}
+        >
+          <Image
+            src={vendor.logo.src}
+            alt={vendor.logo.alt}
+            width={vendor.logo.width}
+            height={vendor.logo.height}
+            sizes="(min-width: 1025px) 300px, (min-width: 769px) 45vw, 90vw"
+            className={s.logo}
+          />
+        </Link>
       </div>
 
       <div className={s.body}>

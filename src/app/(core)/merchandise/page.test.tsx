@@ -49,6 +49,16 @@ describe("MerchandisePage", () => {
     }
   })
 
+  it("links the logo and the CTA to the same storefront", () => {
+    // Two links per card: the logo anchor (named by aria-label) and the CTA
+    // button. The heading and description are not links.
+    expect((html.match(/<a /g) ?? []).length).toBe(merchandiseVendors.length * 2)
+
+    for (const vendor of merchandiseVendors) {
+      expect(html).toContain(`aria-label="Visit the ${vendor.name} store"`)
+    }
+  })
+
   it("links each vendor out to its storefront in a new tab", () => {
     for (const vendor of merchandiseVendors) {
       const anchor = html.match(

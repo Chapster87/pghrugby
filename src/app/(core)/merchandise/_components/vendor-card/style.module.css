@@ -1,7 +1,6 @@
 /* One vendor card: a light panel with the vendor logo band, the vendor's copy,
-   and its outbound button. Flat at rest; a complete inset gold outline is the
-   only state on hover/focus. The outline is always present (transparent at
-   rest) so it never shifts layout and never depends on card position. */
+   and its outbound button. Only the logo and the CTA link out to the store;
+   the heading and description stay plain text. */
 
 .card {
   display: flex;
@@ -12,15 +11,7 @@
   border: 1px solid var(--color-grey-300);
   border-radius: 8px;
   background-color: var(--color-white);
-  outline: 2px solid transparent;
-  outline-offset: -2px;
   overflow: hidden;
-  transition: outline-color 0.2s ease;
-
-  &:hover,
-  &:focus-within {
-    outline-color: var(--color-gold);
-  }
 }
 
 .logoSlot {
@@ -30,6 +21,17 @@
   padding: 16px 24px;
   border-bottom: 1px solid var(--color-grey-300);
   background-color: var(--color-grey-100);
+}
+
+.logoLink {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-grey-900);
+    outline-offset: 4px;
+  }
 }
 
 .logo {
