@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-06T03:40:29.057Z",
+  "generatedAt": "2026-12-31T02:36:31.279Z",
   "sources": {
-    "datocms": 88,
+    "datocms": 87,
     "forgecms": 6,
-    "nextjs": 9,
+    "nextjs": 10,
     "wordpress": 432
   },
   "redirects": [
@@ -218,6 +218,16 @@
       "permanent": true
     },
     {
+      "source": "/shop",
+      "destination": "/merchandise",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.html",
+      "destination": "/sitemap",
+      "permanent": true
+    },
+    {
       "source": "/social-links",
       "destination": "/links",
       "permanent": true
@@ -240,6 +250,17 @@
   ],
   "rows": [
     {
+      "id": "new:datocms:page:about",
+      "side": "new",
+      "source": "datocms",
+      "type": "page",
+      "url": "/about",
+      "title": "About Us",
+      "recordId": "EGBzYCtTTqaSPioutD0xKQ",
+      "mateId": "wp:page:/about",
+      "mateUrl": "/about"
+    },
+    {
       "id": "new:datocms:page:brendel-scholarship",
       "side": "new",
       "source": "datocms",
@@ -249,6 +270,17 @@
       "recordId": "ekTXa4wfQ9GmJ8KXzCKI0w",
       "mateId": "wp:page:/brendel-scholarship",
       "mateUrl": "/brendel-scholarship"
+    },
+    {
+      "id": "new:datocms:page:inclusivity",
+      "side": "new",
+      "source": "datocms",
+      "type": "page",
+      "url": "/inclusivity",
+      "title": "Inclusivity Statement",
+      "recordId": "Md35BFiGRTuCUjQnVH-GLw",
+      "mateId": "wp:page:/inclusivity",
+      "mateUrl": "/inclusivity"
     },
     {
       "id": "new:datocms:page:club-bylaws",
@@ -271,17 +303,6 @@
       "recordId": "bx1fKc7FRd2_-AjIHEezgw",
       "mateId": "wp:page:/womens-club",
       "mateUrl": "/womens-club"
-    },
-    {
-      "id": "new:datocms:page:about",
-      "side": "new",
-      "source": "datocms",
-      "type": "page",
-      "url": "/about",
-      "title": "About Us",
-      "recordId": "EGBzYCtTTqaSPioutD0xKQ",
-      "mateId": "wp:page:/about",
-      "mateUrl": "/about"
     },
     {
       "id": "new:static:/contact",
@@ -367,28 +388,6 @@
       "recordId": "UyhNWz92QNm73kVtP40WLQ",
       "mateId": "wp:page:/player/womens-player",
       "mateUrl": "/player/womens-player"
-    },
-    {
-      "id": "new:datocms:page:merchandise",
-      "side": "new",
-      "source": "datocms",
-      "type": "page",
-      "url": "/merchandise",
-      "title": "Pittsburgh Forge Merchandise",
-      "recordId": "Mub9Lpp0To2G0X2ayKFSoQ",
-      "mateId": "wp:page:/merchandise",
-      "mateUrl": "/merchandise"
-    },
-    {
-      "id": "new:datocms:page:inclusivity",
-      "side": "new",
-      "source": "datocms",
-      "type": "page",
-      "url": "/inclusivity",
-      "title": "Inclusivity Statement",
-      "recordId": "Md35BFiGRTuCUjQnVH-GLw",
-      "mateId": "wp:page:/inclusivity",
-      "mateUrl": "/inclusivity"
     },
     {
       "id": "new:datocms:page:style-guide",
@@ -1290,6 +1289,16 @@
       "title": "Checkout Success"
     },
     {
+      "id": "new:static:/merchandise",
+      "side": "new",
+      "source": "nextjs",
+      "type": "static",
+      "url": "/merchandise",
+      "title": "Pittsburgh Forge Merchandise",
+      "mateId": "wp:page:/merchandise",
+      "mateUrl": "/merchandise"
+    },
+    {
       "id": "new:forgecms:/matches/all",
       "side": "new",
       "source": "forgecms",
@@ -1405,7 +1414,7 @@
       "wpId": 5062,
       "decision": "keep",
       "target": "/merchandise",
-      "mateId": "new:datocms:page:merchandise",
+      "mateId": "new:static:/merchandise",
       "mateUrl": "/merchandise"
     },
     {

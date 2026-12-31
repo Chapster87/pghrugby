@@ -18,7 +18,7 @@ export default defineConfig({
   resolve: { alias: resolveAlias },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
     exclude: ["**/node_modules/**", "**/dist/**", "**/*.integration.test.ts"],
   },
 })

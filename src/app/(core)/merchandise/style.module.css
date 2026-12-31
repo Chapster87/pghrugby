@@ -1,0 +1,55 @@
+.page ::selection {
+  background-color: var(--color-gold);
+  color: var(--color-grey-900);
+}
+
+/* Masthead: the page title and intro sit over a gold rule that separates them
+   from the vendor list. */
+.header {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.pageHeading {
+  margin: 0 0 8px;
+}
+
+.introText {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--color-grey-700);
+}
+
+/* Vendor cards: one column on small screens, two from tablet, three across the
+   sidebar measure on desktop. */
+.vendorGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (--viewport-md-up) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (--viewport-lg-up) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vendorItem {
+  display: flex;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--color-grey-300);
+  border-radius: 8px;
+  color: var(--color-grey-700);
+  text-align: center;
+}
