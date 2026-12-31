@@ -290,6 +290,9 @@
     "new:static:/membership": {
       "status": "done"
     },
+    "new:static:/merchandise": {
+      "status": "done"
+    },
     "new:static:/sitemap": {
       "status": "attention-needed"
     },

@@ -3,7 +3,7 @@
   "sources": {
     "datocms": 87,
     "forgecms": 6,
-    "nextjs": 9,
+    "nextjs": 10,
     "wordpress": 432
   },
   "redirects": [
@@ -1289,6 +1289,16 @@
       "title": "Checkout Success"
     },
     {
+      "id": "new:static:/merchandise",
+      "side": "new",
+      "source": "nextjs",
+      "type": "static",
+      "url": "/merchandise",
+      "title": "Pittsburgh Forge Merchandise",
+      "mateId": "wp:page:/merchandise",
+      "mateUrl": "/merchandise"
+    },
+    {
       "id": "new:forgecms:/matches/all",
       "side": "new",
       "source": "forgecms",
@@ -1402,7 +1412,10 @@
       "url": "/merchandise",
       "title": "Pittsburgh Forge Merchandise",
       "wpId": 5062,
-      "decision": "undecided"
+      "decision": "keep",
+      "target": "/merchandise",
+      "mateId": "new:static:/merchandise",
+      "mateUrl": "/merchandise"
     },
     {
       "id": "wp:page:/minutes",

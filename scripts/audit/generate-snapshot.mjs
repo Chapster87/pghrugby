@@ -238,6 +238,7 @@ function buildNewSiteRows(datocms) {
     { url: "/contact", title: "Contact Us" },
     { url: "/links", title: "Links" },
     { url: "/membership", title: "Club Membership" },
+    { url: "/merchandise", title: "Pittsburgh Forge Merchandise" },
     { url: "/sitemap", title: "Sitemap" },
     { url: "/styleguide", title: "Style Guide" },
     { url: "/checkout", title: "Checkout" },
