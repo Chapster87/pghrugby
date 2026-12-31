@@ -1,0 +1,36 @@
+.pageHeading {
+  margin-bottom: 8px;
+}
+
+.intro {
+  margin-bottom: 32px;
+}
+
+.introText {
+  max-width: 65ch;
+  color: var(--color-grey-700);
+}
+
+/* Vendor cards: one column on small screens, two from tablet, three across the
+   sidebar measure on desktop. */
+.vendorGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (--viewport-md-up) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (--viewport-lg-up) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vendorItem {
+  display: flex;
+}

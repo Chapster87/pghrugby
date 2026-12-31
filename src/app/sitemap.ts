@@ -94,6 +94,7 @@ const staticRoutes: StaticRoute[] = [
   { path: "/mens-standings", changeFrequency: "weekly", priority: 0.6 },
   { path: "/womens-standings", changeFrequency: "weekly", priority: 0.6 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/merchandise", changeFrequency: "monthly", priority: 0.6 },
   { path: "/links", changeFrequency: "monthly", priority: 0.5 },
   { path: "/sitemap", changeFrequency: "monthly", priority: 0.3 },
 ]
