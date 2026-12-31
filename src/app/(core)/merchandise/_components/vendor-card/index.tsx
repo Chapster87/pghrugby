@@ -9,31 +9,26 @@ import type { MerchandiseVendor } from "../../_data/vendors"
 import s from "./style.module.css"
 
 /**
- * One merchandise vendor: its logo (or a fallback badge), what it carries, and
- * an outbound button to its storefront.
+ * One merchandise vendor: its logo, what it carries, and an outbound button to
+ * its storefront.
  *
  * The call-to-action always opens in a new tab — the store is off-site, so the
  * visitor keeps the club page behind them.
  *
- * @param vendor - The vendor's copy, destination URL and optional logo asset
+ * @param vendor - The vendor's copy, destination URL and logo asset
  */
 export default function VendorCard({ vendor }: { vendor: MerchandiseVendor }) {
   return (
     <article className={s.card}>
       <div className={s.logoSlot}>
-        {vendor.logo ? (
-          <Image
-            src={vendor.logo.src}
-            alt={vendor.logo.alt}
-            fill
-            sizes="(min-width: 1025px) 320px, 90vw"
-            className={s.logo}
-          />
-        ) : (
-          <span className={s.fallbackBadge} aria-hidden="true">
-            {vendor.initials}
-          </span>
-        )}
+        <Image
+          src={vendor.logo.src}
+          alt={vendor.logo.alt}
+          width={vendor.logo.width}
+          height={vendor.logo.height}
+          sizes="(min-width: 1025px) 300px, (min-width: 769px) 45vw, 90vw"
+          className={s.logo}
+        />
       </div>
 
       <div className={s.body}>

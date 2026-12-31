@@ -42,6 +42,13 @@ describe("MerchandisePage", () => {
     }
   })
 
+  it("renders each vendor logo with a descriptive alt", () => {
+    for (const vendor of merchandiseVendors) {
+      expect(html).toContain(`alt="${vendor.logo.alt}"`)
+      expect(html).toContain(encodeURIComponent(vendor.logo.src))
+    }
+  })
+
   it("links each vendor out to its storefront in a new tab", () => {
     for (const vendor of merchandiseVendors) {
       const anchor = html.match(

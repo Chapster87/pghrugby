@@ -1,58 +1,42 @@
-/* One vendor card: an anvil-black panel with a logo band, the vendor's copy,
-   and its outbound button. Flat at rest; the gold border and button focus ring
-   are the only states. */
+/* One vendor card: a light panel with the vendor logo band, the vendor's copy,
+   and its outbound button. Flat at rest; the gold border and soft halo are the
+   only state on hover/focus. */
 
 .card {
   display: flex;
   flex-direction: column;
   gap: 16px;
   height: 100%;
-  padding: 24px;
-  border: 1px solid var(--color-grey-700);
+  padding-bottom: 24px;
+  border: 1px solid var(--color-grey-300);
   border-radius: 8px;
-  background-color: var(--color-grey-900);
-  color: var(--color-white);
-  transition: border-color 0.2s ease;
+  background-color: var(--color-white);
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 
-  &:has(.cta:hover),
-  &:has(.cta:focus-visible) {
+  &:hover,
+  &:focus-within {
     border-color: var(--color-gold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 }
 
 .logoSlot {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 96px;
-  border-radius: 4px;
-  background-color: var(--color-grey-800);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-grey-300);
+  background-color: var(--color-grey-100);
 }
 
 .logo {
+  display: block;
+  width: 100%;
+  height: 152px;
   object-fit: contain;
-  padding: 8px;
-}
-
-/* The initials tile stands in for a vendor logo until #232 supplies one. */
-.fallbackBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 64px;
-  height: 64px;
-  padding: 0 12px;
-  border-radius: 12px;
-  background-color: var(--color-gold);
-  color: var(--color-black);
-  font-family: var(--font-oswald), "Helvetica Neue", Helvetica, Arial,
-    sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
 .body {
@@ -60,25 +44,26 @@
   flex: 1;
   flex-direction: column;
   gap: 8px;
+  padding: 0 24px;
 }
 
 .name {
   margin: 0;
-  color: var(--color-white);
+  color: var(--color-grey-900);
 }
 
 .description {
   margin: 0;
-  color: var(--color-grey-300);
+  color: var(--color-grey-700);
 }
 
 .cta {
   justify-content: center;
-  width: 100%;
-  margin-top: auto;
+  width: calc(100% - 48px);
+  margin: auto 24px 0;
 
   &:focus-visible {
-    outline: 2px solid var(--color-white);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-grey-900);
+    outline-offset: 2px;
   }
 }

@@ -6,27 +6,26 @@
  * WordPress page (wp id 5062). All purchases are fulfilled off-site, so each
  * vendor is an outbound link and nothing here touches checkout.
  *
- * The `logo` field is the owner's supplied asset slot (ticket #232). Until a
- * logo is provided the vendor card falls back to an initial badge, so the page
- * renders complete today.
+ * The logo files are the same assets the legacy page served, copied from the
+ * live WordPress theme into `public/images/merch/`.
  */
 export type MerchandiseVendor = {
-  /** Stable key for the list and the fallback badge. */
+  /** Stable key for the list. */
   id: string
   /** Vendor heading, e.g. "World Rugby Shop". */
   name: string
-  /** Short monogram shown in the badge until a logo asset is supplied. */
-  initials: string
   /** What this store carries for the Forge. */
   description: string
   /** External storefront URL. */
   url: string
   /** Label for the outbound call-to-action button. */
   linkLabel: string
-  /** Owner-supplied logo asset, rendered in place of the initial badge. */
-  logo?: {
+  /** Vendor logo, shown at the top of the card. */
+  logo: {
     src: string
     alt: string
+    width: number
+    height: number
   }
 }
 
@@ -42,28 +41,45 @@ export const merchandiseVendors: MerchandiseVendor[] = [
   {
     id: "world-rugby-shop",
     name: "World Rugby Shop",
-    initials: "WRS",
     description:
       "WRS is our main merch supplier. Match shorts and kits (when available) are sold here. There is also a wide selection of Forge branded apparel available.",
     url: "https://www.worldrugbyshop.com/collections/pittsburgh-forge-rugby",
     linkLabel: "World Rugby Shop",
+    logo: {
+      // The dark-lettering variant: the `-light` file's white lettering
+      // disappears on the light card surface.
+      src: "/images/merch/world-rugby-shop.png",
+      alt: "World Rugby Shop logo",
+      width: 452,
+      height: 326,
+    },
   },
   {
     id: "steamroller-rugby-supply",
     name: "Steamroller Rugby Supply",
-    initials: "SRS",
     description:
       "SRS store offers more custom items with wider use of embroidery on things like names and the club crest.",
     url: "https://www.steamrollerrugby.com/pittsburgh-forge-rugby/",
     linkLabel: "Steamroller Store",
+    logo: {
+      src: "/images/merch/steamroller-rugby-supply.png",
+      alt: "Steamroller Rugby Supply logo",
+      width: 500,
+      height: 326,
+    },
   },
   {
     id: "threadless",
     name: "Threadless",
-    initials: "TL",
     description:
       "Threadless is a supplier for putting club made custom designs on merchandise and tees. We try to update with new designs regularly.",
     url: "https://pghrugby.threadless.com/",
     linkLabel: "Threadless Store",
+    logo: {
+      src: "/images/merch/threadless.png",
+      alt: "Threadless logo",
+      width: 500,
+      height: 326,
+    },
   },
 ]
