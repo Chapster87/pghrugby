@@ -53,21 +53,27 @@ export async function generateMetadata(
 export default function MerchandisePage() {
   return (
     <SidebarLayout>
-      <div className={contentStyles.contentBlock}>
-        <div className={s.intro}>
+      <div className={`${contentStyles.contentBlock} ${s.page}`}>
+        <header className={s.header}>
           <Heading level="h1" className={s.pageHeading}>
             {merchandiseTitle}
           </Heading>
           <Text className={s.introText}>{merchandiseIntro}</Text>
-        </div>
+        </header>
 
-        <ul className={s.vendorGrid}>
-          {merchandiseVendors.map((vendor) => (
-            <li key={vendor.id} className={s.vendorItem}>
-              <VendorCard vendor={vendor} />
-            </li>
-          ))}
-        </ul>
+        {merchandiseVendors.length === 0 ? (
+          <p className={s.empty}>
+            Merchandise links are being updated — check back soon.
+          </p>
+        ) : (
+          <ul className={s.vendorGrid}>
+            {merchandiseVendors.map((vendor) => (
+              <li key={vendor.id} className={s.vendorItem}>
+                <VendorCard vendor={vendor} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </SidebarLayout>
   )

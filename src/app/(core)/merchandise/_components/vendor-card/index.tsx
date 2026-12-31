@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { ExternalLink } from "lucide-react"
 
 import Link from "@components/link"
 import Heading from "@components/typography/heading"
@@ -50,6 +51,7 @@ export default function VendorCard({ vendor }: { vendor: MerchandiseVendor }) {
         className={s.cta}
       >
         {vendor.linkLabel}
+        <ExternalLink size={16} aria-hidden="true" />
       </Link>
     </article>
   )
